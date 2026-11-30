@@ -1,0 +1,3802 @@
+{
+    "visual": {
+        "name": "ProjectGanttChart",
+        "displayName": "Project Gantt Chart",
+        "guid": "ProjectGanttChart59B60B7F15B848B5AEF2EF9A0E888DF6",
+        "visualClassName": "Visual",
+        "version": "2.0.0.0",
+        "description": "Fully interactive Gantt chart for project schedules: activity bars, P6-style predecessor/successor dependency lines (FS, SS, SF and FF with lags), P6-style baseline bars, total float colouring and slack lines. v2.0 draws the WBS hierarchy exactly as P6's WBS tree - from explicit parent links when a WBS Parent Code column is bound, otherwise from delimiter-insensitive code parsing (level separators '.', '\\', '/' or '-') in natural order. Supports pan/zoom, tooltips, row selection and slicers on any of the bound fields.",
+        "supportUrl": "https://www.mpdatalabs.com",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "MP DATALABS PTY. LTD.",
+        "email": "mark.prior@mpdatalabs.com"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {},
+    "capabilities": {
+        "dataRoles": [
+            {
+                "displayName": "Activity ID",
+                "name": "activityId",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Activity Name",
+                "name": "activityName",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Start Date/Time",
+                "name": "startDate",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Finish Date/Time",
+                "name": "finishDate",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Successor details",
+                "name": "successors",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Predecessor details",
+                "name": "predecessors",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Budgeted Labour Units",
+                "name": "labourUnits",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Total Float",
+                "name": "totalFloat",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Baseline Start Date/Time",
+                "name": "baselineStartDate",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Baseline Finish Date/Time",
+                "name": "baselineFinishDate",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Activity Type",
+                "name": "activityType",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "WBS",
+                "description": "WBS element code of the activity's WBS. With no WBS Parent Code bound, the hierarchy is derived from these codes: level separators '.', '\\', '/' or '-' are all recognised and normalised (1-2/3 groups under 1.2).",
+                "name": "wbsCode",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "WBS Parent Code",
+                "description": "The WBS code of the PARENT element (e.g. a self-join on P6's WBS parent ID). When bound, the visual draws the tree from these explicit parent links - exactly P6's WBS tree: codes stay opaque (10-20 remains one element) and intermediate elements with no activities still show. Blank = top-level element.",
+                "name": "wbsParentCode",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Group by value",
+                "name": "groupValue",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "% Complete",
+                "name": "percentComplete",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Detail columns",
+                "description": "Any fields, in the order added - each becomes an extra column in the left detail pane. To show a field that already fills another well (Labour, Float, % Complete, ...) as a column without adding it here again, switch its toggle on in the Detail pane card.",
+                "name": "details",
+                "kind": "Grouping"
+            }
+        ],
+        "objects": {
+            "display": {
+                "displayName": "Display",
+                "properties": {
+                    "showActivityIds": {
+                        "displayName": "Activity IDs",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showActivityNames": {
+                        "displayName": "Activity names",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showDependencies": {
+                        "displayName": "Dependency arrows",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "traceOnSelect": {
+                        "displayName": "Trace dependencies on selection",
+                        "description": "Clicking an activity filters the chart to its dependency network, up to the configured trace depth in each direction (forward through successors, backward through predecessors). Click it again, click outside the visual, or use the toolbar chip to restore the full schedule.",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "traceDepth": {
+                        "displayName": "Trace depth (levels)",
+                        "description": "How far to walk the dependency network from a selected activity, in each direction. 1 = direct relationships only; 2 = one more hop either way; All = the full network.",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "1",
+                                    "displayName": "1 level"
+                                },
+                                {
+                                    "value": "2",
+                                    "displayName": "2 levels"
+                                },
+                                {
+                                    "value": "all",
+                                    "displayName": "All levels"
+                                }
+                            ]
+                        }
+                    },
+                    "showBaselineBars": {
+                        "displayName": "Baseline bars",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showFloatSlack": {
+                        "displayName": "Total float slack lines",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "floatUnit": {
+                        "displayName": "Float unit (plain numbers)",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "d",
+                                    "displayName": "Days"
+                                },
+                                {
+                                    "value": "h",
+                                    "displayName": "Hours"
+                                }
+                            ]
+                        }
+                    },
+                    "showTodayLine": {
+                        "displayName": "Today marker",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showBarLabels": {
+                        "displayName": "Duration labels on bars",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showProgressFill": {
+                        "displayName": "Progress fill on bars",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showProgressLabels": {
+                        "displayName": "% Complete labels",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "progressLabelPosition": {
+                        "displayName": "% Complete label position",
+                        "description": "Where the % Complete value is drawn: right of the bar, inside its right edge (adapts to zoom - moves outside on bars too short for both labels), or merged with the centred duration label.",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "outside",
+                                    "displayName": "Right of bar"
+                                },
+                                {
+                                    "value": "inside",
+                                    "displayName": "Inside bar (right edge)"
+                                },
+                                {
+                                    "value": "combined",
+                                    "displayName": "With duration label"
+                                }
+                            ]
+                        }
+                    },
+                    "showTooltip": {
+                        "displayName": "Hover tooltips",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showActivityCount": {
+                        "displayName": "Activity count",
+                        "description": "Shows a small chip with the number of activities currently in the visual. It updates on every data refresh, so slicers and other filters shrink or grow the number; while a dependency trace is active it shows the size of the traced network instead.",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "colorByFloat": {
+                        "displayName": "Colour bars by total float",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "colorRemaining": {
+                        "displayName": "Colour remaining work",
+                        "description": "P6-style actual/remaining bars: the completed (actual) portion of each bar keeps its colour and the remaining portion is drawn in the Remaining work color. A complete activity is fully coloured, a not-started one fully remaining-coloured; activities without a % Complete value keep their normal colour.",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "sortBy": {
+                        "displayName": "Sort activities by",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "order",
+                                    "displayName": "Data order"
+                                },
+                                {
+                                    "value": "start",
+                                    "displayName": "Start date"
+                                },
+                                {
+                                    "value": "id",
+                                    "displayName": "Activity ID"
+                                }
+                            ]
+                        }
+                    },
+                    "groupBy": {
+                        "displayName": "Group activities by",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "none",
+                                    "displayName": "No grouping"
+                                },
+                                {
+                                    "value": "wbs",
+                                    "displayName": "WBS hierarchy (P6 WBS tree)"
+                                },
+                                {
+                                    "value": "column",
+                                    "displayName": "Group by value column"
+                                }
+                            ]
+                        }
+                    },
+                    "summaryBarMode": {
+                        "displayName": "WBS summary bars",
+                        "description": "Where the P6-style summary bar (a half-height strip with end markers, spanning the rolled-up start/finish of the group) is drawn on group header rows: only while the band is collapsed, only while it is expanded, in both states, or not at all.",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "collapsed",
+                                    "displayName": "When collapsed"
+                                },
+                                {
+                                    "value": "expanded",
+                                    "displayName": "When expanded"
+                                },
+                                {
+                                    "value": "always",
+                                    "displayName": "Always (both states)"
+                                },
+                                {
+                                    "value": "never",
+                                    "displayName": "Never"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "detailPane": {
+                "displayName": "Detail pane",
+                "properties": {
+                    "showStartDate": {
+                        "displayName": "Start Date/Time",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showFinishDate": {
+                        "displayName": "Finish Date/Time",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showLabourUnits": {
+                        "displayName": "Budgeted Labour Units",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showTotalFloat": {
+                        "displayName": "Total Float",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showBaselineStart": {
+                        "displayName": "Baseline Start Date/Time",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showBaselineFinish": {
+                        "displayName": "Baseline Finish Date/Time",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showActivityType": {
+                        "displayName": "Activity Type",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showWbs": {
+                        "displayName": "WBS",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showWbsParent": {
+                        "displayName": "WBS Parent Code",
+                        "description": "Shows the field bound to the WBS Parent Code well as a column in the left detail pane, without adding it to the Detail columns well again.",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showGroupValue": {
+                        "displayName": "Group by value",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showPercentComplete": {
+                        "displayName": "% Complete",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showSuccessors": {
+                        "displayName": "Successor details",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showPredecessors": {
+                        "displayName": "Predecessor details",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "columnId": {
+                "displayName": "ID column",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnName": {
+                "displayName": "Activity column",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetailSelect": {
+                "displayName": "Detail column",
+                "description": "Holds the position of the detail-pane column that the single 'Detail column' group in the Columns card is currently formatting.",
+                "properties": {
+                    "selected": {
+                        "displayName": "Column",
+                        "description": "1-based position of the detail-pane column being formatted (mirrored schedule wells first, then Detail columns well fields).",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "1",
+                                    "displayName": "Column 1"
+                                },
+                                {
+                                    "value": "2",
+                                    "displayName": "Column 2"
+                                },
+                                {
+                                    "value": "3",
+                                    "displayName": "Column 3"
+                                },
+                                {
+                                    "value": "4",
+                                    "displayName": "Column 4"
+                                },
+                                {
+                                    "value": "5",
+                                    "displayName": "Column 5"
+                                },
+                                {
+                                    "value": "6",
+                                    "displayName": "Column 6"
+                                },
+                                {
+                                    "value": "7",
+                                    "displayName": "Column 7"
+                                },
+                                {
+                                    "value": "8",
+                                    "displayName": "Column 8"
+                                },
+                                {
+                                    "value": "9",
+                                    "displayName": "Column 9"
+                                },
+                                {
+                                    "value": "10",
+                                    "displayName": "Column 10"
+                                },
+                                {
+                                    "value": "11",
+                                    "displayName": "Column 11"
+                                },
+                                {
+                                    "value": "12",
+                                    "displayName": "Column 12"
+                                },
+                                {
+                                    "value": "13",
+                                    "displayName": "Column 13"
+                                },
+                                {
+                                    "value": "14",
+                                    "displayName": "Column 14"
+                                },
+                                {
+                                    "value": "15",
+                                    "displayName": "Column 15"
+                                },
+                                {
+                                    "value": "16",
+                                    "displayName": "Column 16"
+                                },
+                                {
+                                    "value": "17",
+                                    "displayName": "Column 17"
+                                },
+                                {
+                                    "value": "18",
+                                    "displayName": "Column 18"
+                                },
+                                {
+                                    "value": "19",
+                                    "displayName": "Column 19"
+                                },
+                                {
+                                    "value": "20",
+                                    "displayName": "Column 20"
+                                },
+                                {
+                                    "value": "21",
+                                    "displayName": "Column 21"
+                                },
+                                {
+                                    "value": "22",
+                                    "displayName": "Column 22"
+                                },
+                                {
+                                    "value": "23",
+                                    "displayName": "Column 23"
+                                },
+                                {
+                                    "value": "24",
+                                    "displayName": "Column 24"
+                                },
+                                {
+                                    "value": "25",
+                                    "displayName": "Column 25"
+                                },
+                                {
+                                    "value": "26",
+                                    "displayName": "Column 26"
+                                },
+                                {
+                                    "value": "27",
+                                    "displayName": "Column 27"
+                                },
+                                {
+                                    "value": "28",
+                                    "displayName": "Column 28"
+                                },
+                                {
+                                    "value": "29",
+                                    "displayName": "Column 29"
+                                },
+                                {
+                                    "value": "30",
+                                    "displayName": "Column 30"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail1": {
+                "displayName": "Detail column 1",
+                "description": "The first extra column of the left detail pane (mirrored schedule wells in Detail-pane-card order, then the Detail columns well fields).",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail2": {
+                "displayName": "Detail column 2",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail3": {
+                "displayName": "Detail column 3",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail4": {
+                "displayName": "Detail column 4",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail5": {
+                "displayName": "Detail column 5",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail6": {
+                "displayName": "Detail column 6",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail7": {
+                "displayName": "Detail column 7",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail8": {
+                "displayName": "Detail column 8",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail9": {
+                "displayName": "Detail column 9",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail10": {
+                "displayName": "Detail column 10",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail11": {
+                "displayName": "Detail column 11",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail12": {
+                "displayName": "Detail column 12",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail13": {
+                "displayName": "Detail column 13",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail14": {
+                "displayName": "Detail column 14",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail15": {
+                "displayName": "Detail column 15",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail16": {
+                "displayName": "Detail column 16",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail17": {
+                "displayName": "Detail column 17",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail18": {
+                "displayName": "Detail column 18",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail19": {
+                "displayName": "Detail column 19",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail20": {
+                "displayName": "Detail column 20",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail21": {
+                "displayName": "Detail column 21",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail22": {
+                "displayName": "Detail column 22",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail23": {
+                "displayName": "Detail column 23",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail24": {
+                "displayName": "Detail column 24",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail25": {
+                "displayName": "Detail column 25",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail26": {
+                "displayName": "Detail column 26",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail27": {
+                "displayName": "Detail column 27",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail28": {
+                "displayName": "Detail column 28",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail29": {
+                "displayName": "Detail column 29",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "columnDetail30": {
+                "displayName": "Detail column 30",
+                "properties": {
+                    "width": {
+                        "displayName": "Width (px)",
+                        "description": "Fixed pixel width of this column. 0 = auto-fit to content.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontSize": {
+                        "displayName": "Header font size (px)",
+                        "description": "Default follows the Timeline font size (+1 px); set 0 to keep following it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerFontColor": {
+                        "displayName": "Header font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBgColor": {
+                        "displayName": "Header background color",
+                        "description": "Leave empty for no background.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "headerBold": {
+                        "displayName": "Bold header",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerAlign": {
+                        "displayName": "Header alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFontColor": {
+                        "displayName": "Value font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueAlign": {
+                        "displayName": "Value alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "gridlines": {
+                "displayName": "Gridlines",
+                "properties": {
+                    "showTimeGridlines": {
+                        "displayName": "Vertical time lines",
+                        "description": "A vertical line at every timeline tick (years, months, weeks, days or hours depending on the zoom), spanning the full height of the rows in the gantt area.",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showRowGridlines": {
+                        "displayName": "Horizontal row lines",
+                        "description": "A horizontal line at every row boundary, running continuously across BOTH the left detail pane and the gantt area so each activity's row stays visible as one line end to end.",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "gridLineWidth": {
+                        "displayName": "Line width (px)",
+                        "description": "Stroke width of the gridlines in both directions (0.5 to 4).",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "style": {
+                "displayName": "Style",
+                "properties": {
+                    "barColor": {
+                        "displayName": "Bar color (positive float)",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "remainingColor": {
+                        "displayName": "Remaining work color",
+                        "description": "Colour of the remaining (not yet complete) portion of a bar when 'Colour remaining work' is on.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "criticalColor": {
+                        "displayName": "Critical color (negative float)",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "warningColor": {
+                        "displayName": "Zero-float color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "baselineColor": {
+                        "displayName": "Baseline bar color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "curtainColor": {
+                        "displayName": "Curtain color",
+                        "description": "Colour of the translucent date-range band created by right-clicking in the gantt area and choosing 'Insert curtain'. The band renders behind bars and dependency lines.",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "curtainOpacity": {
+                        "displayName": "Curtain opacity (%)",
+                        "description": "Fill transparency of the curtain band (5 to 90). Drag either edge of a curtain to resize it; right-click inside it to remove it.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "todayColor": {
+                        "displayName": "Today marker color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "gridColor": {
+                        "displayName": "Grid lines color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "dependencyColor": {
+                        "displayName": "Dependency arrows color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "layout": {
+                "displayName": "Layout",
+                "properties": {
+                    "rowHeight": {
+                        "displayName": "Row height (px)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "labelPaneWidth": {
+                        "displayName": "Label pane width (%)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "labelFontSize": {
+                        "displayName": "Label font size (px)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "axisFontSize": {
+                        "displayName": "Timeline font size (px)",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            }
+        },
+        "dataViewMappings": [
+            {
+                "categorical": {
+                    "categories": {
+                        "select": [
+                            {
+                                "bind": {
+                                    "to": "activityId"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "activityName"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "startDate"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "finishDate"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "successors"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "predecessors"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "labourUnits"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "totalFloat"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "baselineStartDate"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "baselineFinishDate"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "activityType"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "wbsCode"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "wbsParentCode"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "groupValue"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "percentComplete"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "details"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "top": {}
+                        }
+                    }
+                }
+            }
+        ],
+        "privileges": []
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
