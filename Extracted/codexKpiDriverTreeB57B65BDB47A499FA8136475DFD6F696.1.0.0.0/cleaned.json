@@ -1,0 +1,912 @@
+{
+    "visual": {
+        "name": "codexKpiDriverTree",
+        "displayName": "Codex KPI Driver Tree",
+        "guid": "codexKpiDriverTreeB57B65BDB47A499FA8136475DFD6F696",
+        "visualClassName": "Visual",
+        "version": "1.0.0.0",
+        "description": "An authored KPI decomposition: the headline at the root, each declared branch with its value, share of its parent and variance against a comparison. The tree is declared by the report author; nothing is inferred.",
+        "supportUrl": "https://nexuscodex.nexus/support",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "Nexus Codex",
+        "email": "harmsolo@nexuscodex.nexus"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {
+        "en-US": {
+            "Visual_Short_Description": "Codex KPI Driver Tree",
+            "Visual_Landing_Message": "Add Node, Parent and Value to draw the KPI tree you declare: one row per node, a blank Parent for the headline.",
+            "Role_Node": "Node",
+            "Role_Node_Desc": "Unique id of each branch (one row per node), e.g. Drivers[Node]",
+            "Role_Parent": "Parent",
+            "Role_Parent_Desc": "Id of the parent node; blank for the headline (the root), e.g. Drivers[Parent]",
+            "Role_Label": "Label",
+            "Role_Label_Desc": "Optional text shown for the node instead of its id",
+            "Role_Operator": "Operator",
+            "Role_Operator_Desc": "Optional: + (children add to the node), x (children multiply to it) or none",
+            "Role_Value": "Value",
+            "Role_Value_Desc": "The value of each node, e.g. a SWITCH measure on SELECTEDVALUE(Drivers[Node])",
+            "Role_Comparison": "Comparison",
+            "Role_Comparison_Desc": "Optional: target, budget or prior period per node; variance = Value - Comparison",
+            "Role_Direction": "Direction",
+            "Role_Direction_Desc": "Optional: 1 when higher is better, -1 when lower is better, 0 neutral (per node)",
+            "Role_Sort": "Sort",
+            "Role_Sort_Desc": "Optional: branches are ordered by this measure, largest first",
+            "Role_Tooltips": "Tooltips",
+            "Role_Tooltips_Desc": "Extra fields shown in the hover tooltip",
+            "Tree_Card": "Tree",
+            "Tree_Style": "Style",
+            "Style_Cards": "Branch cards",
+            "Style_Icicle": "To-scale icicle",
+            "Style_Drivers": "Sum and product drivers",
+            "Tree_InitialDepth": "Levels open at start",
+            "Tree_MaxDepth": "Deepest level drawn",
+            "Tree_MaxBranches": "Branches per node",
+            "Tree_Order": "Branch order",
+            "Order_Auto": "Sort measure, else data order",
+            "Order_Data": "Data order",
+            "Order_ValueDesc": "Value, largest first",
+            "Order_LabelAsc": "Label, A to Z",
+            "Tree_Share": "Share shown",
+            "Share_Parent": "Share of parent",
+            "Share_Root": "Share of headline",
+            "Share_Off": "Off",
+            "Tree_BlankParent": "Blank parent value",
+            "BlankParent_Blank": "Leave blank",
+            "BlankParent_Compute": "Compute from children (labelled)",
+            "Tree_CheckOperators": "Flag branches that do not add up",
+            "Variance_Card": "Variance",
+            "Variance_Show": "Show variance",
+            "Variance_Direction": "Default direction",
+            "Direction_Higher": "Higher is better",
+            "Direction_Lower": "Lower is better",
+            "Direction_Neutral": "Neutral (no good or bad)",
+            "Variance_Form": "Show as",
+            "VarForm_Both": "Difference and percent",
+            "VarForm_Percent": "Percent",
+            "VarForm_Absolute": "Difference",
+            "Variance_Label": "Comparison name",
+            "Variance_Favourable": "Favourable colour",
+            "Variance_Unfavourable": "Unfavourable colour",
+            "Nodes_Card": "Nodes",
+            "Nodes_Accent": "Accent colour",
+            "Nodes_Card_Color": "Card colour",
+            "Nodes_Connector": "Connector colour",
+            "Text_Card": "Labels and values",
+            "Text_FontFamily": "Font family",
+            "Text_LabelSize": "Label size",
+            "Text_ValueSize": "Value size",
+            "Text_LabelColor": "Label colour",
+            "Text_ValueColor": "Value colour",
+            "Background_Show": "Show background",
+            "ContentPadding_Card": "Content padding",
+            "ContentPadding_Top": "Top",
+            "ContentPadding_Right": "Right",
+            "ContentPadding_Bottom": "Bottom",
+            "ContentPadding_Left": "Left",
+            "Setup_Title": "Set up the KPI tree",
+            "Setup_NoFields": "Add Node (a unique id per row), Parent (the id of each row's parent, blank for the headline) and Value (the measure for each node).",
+            "Setup_NeedNode": "Add a field to Node: the unique id of each branch in your driver table.",
+            "Setup_NeedParent": "Add a field to Parent: for each {0}, the id of its parent, left blank for the headline.",
+            "Setup_NeedValue": "Add a measure to Value: the number shown for each {0}.",
+            "Setup_NoRows": "Every {0} in the data is blank, so there is no node to draw.",
+            "Empty_NoRows": "No data for the current filters",
+            "Value_Blank": "(Blank)",
+            "Value_Text": "Not a number",
+            "Value_NotFinite": "Not a finite number",
+            "Value_OutOfRange": "Out of range",
+            "Derived_Sum_Prefix": "\u03a3 ",
+            "Derived_Product_Prefix": "\u03a0 ",
+            "Variance_Vs": " vs {0}",
+            "Chip_One": "+1 more",
+            "Chip_Many": "+{0} more",
+            "Chip_Short": "+{0}",
+            "Chip_TipTitle": "Branches not shown",
+            "Chip_TipMore": "and {0} more",
+            "Tip_Note": "Note",
+            "Tip_DerivedSum": "No value of its own: the sum of its branches, computed by the visual",
+            "Tip_DerivedProduct": "No value of its own: the product of its branches, computed by the visual",
+            "Tip_ParentMissing": "{0} (not in the data)",
+            "Tip_ShareParent": "Share of parent",
+            "Tip_ShareRoot": "Share of headline",
+            "Tip_Variance": "Variance",
+            "Tip_Direction": "Direction",
+            "Tip_Status": "Status",
+            "Status_Good": "Favourable",
+            "Status_Bad": "Unfavourable",
+            "Status_Zero": "No change",
+            "Status_Neutral": "Not rated (no good or bad direction)",
+            "Tip_Check": "Check",
+            "Tip_NotChecked": "Not checked: the node or a branch has no number",
+            "Tip_MismatchSum": "Branches add to {0}",
+            "Tip_MismatchProduct": "Branches multiply to {0}",
+            "Tip_MismatchSumOut": "Branches add to a total outside the range this visual can show",
+            "Tip_MismatchProductOut": "Branches multiply to a value outside the range this visual can show",
+            "Tip_Branches": "Branches",
+            "Tip_NotNumber": "Not a number: {0}",
+            "Op_Sum": "+ (branches add up to it)",
+            "Op_Product": "\u00d7 (branches multiply to it)",
+            "Op_None": "None (no arithmetic link)",
+            "Notice_Truncated": "{0} rows received, the most this visual takes: any rows beyond them may not have been received.",
+            "Notice_BlankIds_One": "1 row has a blank Node and is not drawn.",
+            "Notice_BlankIds_Many": "{0} rows have a blank Node and are not drawn.",
+            "Notice_Duplicate_One": "Node {0} appears on {1} rows; the first is drawn.",
+            "Notice_Duplicate_Many": "{0} Node ids appear on more than one row; the first row of each is drawn.",
+            "Notice_Cycle_One": "Parent links loop ({0}); {1} nodes on or below it are not drawn.",
+            "Notice_Cycle_Many": "{2} parent loops, e.g. {0}; {1} nodes on or below them are not drawn.",
+            "Notice_Roots": "{0} headlines (blank Parent): drawn as separate trees.",
+            "Notice_NoRoot": "No row has a blank Parent, so there is no headline.",
+            "Notice_Orphan_One": "{0}: Parent {1} is not in the data; drawn as its own tree.",
+            "Notice_Orphan_Many": "{0} nodes name a Parent that is not in the data; each is drawn as its own tree.",
+            "Notice_TextValues_One": "1 Value is text, shown as Not a number.",
+            "Notice_TextValues_Many": "{0} Values are text, shown as Not a number.",
+            "Notice_NonFinite_One": "1 Value is not a finite number.",
+            "Notice_NonFinite_Many": "{0} Values are not finite numbers.",
+            "Notice_Blank_One": "1 node has a blank Value, shown as (Blank), not 0.",
+            "Notice_Blank_Many": "{0} nodes have a blank Value, shown as (Blank), not 0.",
+            "Notice_CmpText_One": "1 Comparison is not a number: no variance for it.",
+            "Notice_CmpText_Many": "{0} Comparisons are not numbers: no variance for them.",
+            "Notice_Direction_One": "1 Direction is not a number: the default direction is used.",
+            "Notice_Direction_Many": "{0} Directions are not numbers: the default direction is used.",
+            "Notice_DirectionNoCmp": "Direction has no effect until a Comparison is added.",
+            "Notice_Operator_One": "1 Operator is not +, \u00d7 or none: treated as none.",
+            "Notice_Operator_Many": "{0} Operators are not +, \u00d7 or none: treated as none.",
+            "Notice_Mismatch_One": "1 branch does not add up to its node (dashed outline).",
+            "Notice_Mismatch_Many": "{0} branches do not add up to their node (dashed outline).",
+            "Notice_Derived_One": "1 value marked \u03a3/\u03a0 is computed from its branches, not your measure.",
+            "Notice_Derived_Many": "{0} values marked \u03a3/\u03a0 are computed from their branches, not your measure.",
+            "Notice_OutOfRange_One": "1 value computed from its branches is outside the range this visual can show.",
+            "Notice_OutOfRange_Many": "{0} values computed from their branches are outside the range this visual can show.",
+            "Notice_BelowLimit": "{0} nodes sit below level {1} and are not drawn (Deepest level drawn).",
+            "Notice_NeedOperator": "Add an Operator field to draw + and \u00d7 on the forks.",
+            "Notice_Fit": "Showing {0} of {1} levels to fit; use + to open a branch.",
+            "Notice_ScaleOver": "Some branches add to more than their node: widths there are relative to the branches.",
+            "Notice_ScaleNone": "Hatched blocks are not to scale (\u00d7 node, blank, text or negative values).",
+            "Notice_ScaleForest": "Separate trees share the width equally, not to scale.",
+            "Notice_Scroll": "The tree is drawn smaller to fit; enlarge the visual to read it.",
+            "Notice_More": "+{0} more notices",
+            "Aria_Tree": "KPI tree of {0} by {1}",
+            "Aria_Chip": "{0} more branches: {1}",
+            "Aria_Collapsed": "collapsed, {0} branches",
+            "Aria_BelowLimit": "{0} nodes below the deepest level drawn"
+        }
+    },
+    "capabilities": {
+        "dataRoles": [
+            {
+                "name": "node",
+                "displayName": "Node",
+                "displayNameKey": "Role_Node",
+                "kind": "Grouping",
+                "description": "Unique id of each branch (one row per node), e.g. Drivers[Node]",
+                "descriptionKey": "Role_Node_Desc"
+            },
+            {
+                "name": "parent",
+                "displayName": "Parent",
+                "displayNameKey": "Role_Parent",
+                "kind": "Grouping",
+                "description": "Id of the parent node; blank for the headline (the root), e.g. Drivers[Parent]",
+                "descriptionKey": "Role_Parent_Desc"
+            },
+            {
+                "name": "label",
+                "displayName": "Label",
+                "displayNameKey": "Role_Label",
+                "kind": "Grouping",
+                "description": "Optional text shown for the node instead of its id",
+                "descriptionKey": "Role_Label_Desc"
+            },
+            {
+                "name": "operator",
+                "displayName": "Operator",
+                "displayNameKey": "Role_Operator",
+                "kind": "Grouping",
+                "description": "Optional: + (children add to the node), x (children multiply to it) or none",
+                "descriptionKey": "Role_Operator_Desc"
+            },
+            {
+                "name": "value",
+                "displayName": "Value",
+                "displayNameKey": "Role_Value",
+                "kind": "Measure",
+                "description": "The value of each node, e.g. a SWITCH measure on SELECTEDVALUE(Drivers[Node])",
+                "descriptionKey": "Role_Value_Desc"
+            },
+            {
+                "name": "comparison",
+                "displayName": "Comparison",
+                "displayNameKey": "Role_Comparison",
+                "kind": "Measure",
+                "description": "Optional: target, budget or prior period per node; variance = Value - Comparison",
+                "descriptionKey": "Role_Comparison_Desc"
+            },
+            {
+                "name": "direction",
+                "displayName": "Direction",
+                "displayNameKey": "Role_Direction",
+                "kind": "Measure",
+                "description": "Optional: 1 when higher is better, -1 when lower is better, 0 neutral (per node)",
+                "descriptionKey": "Role_Direction_Desc"
+            },
+            {
+                "name": "sort",
+                "displayName": "Sort",
+                "displayNameKey": "Role_Sort",
+                "kind": "Measure",
+                "description": "Optional: branches are ordered by this measure, largest first",
+                "descriptionKey": "Role_Sort_Desc"
+            },
+            {
+                "name": "tooltips",
+                "displayName": "Tooltips",
+                "displayNameKey": "Role_Tooltips",
+                "kind": "Measure",
+                "description": "Extra fields shown in the hover tooltip",
+                "descriptionKey": "Role_Tooltips_Desc"
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "node": {
+                            "max": 1
+                        },
+                        "parent": {
+                            "max": 1
+                        },
+                        "label": {
+                            "max": 1
+                        },
+                        "operator": {
+                            "max": 1
+                        },
+                        "value": {
+                            "max": 1
+                        },
+                        "comparison": {
+                            "max": 1
+                        },
+                        "direction": {
+                            "max": 1
+                        },
+                        "sort": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "categorical": {
+                    "categories": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "node"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "parent"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "label"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "operator"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "top": {
+                                "count": 30000
+                            }
+                        }
+                    },
+                    "values": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "value"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "comparison"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "direction"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "sort"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "tooltips"
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        ],
+        "supportsHighlight": false,
+        "supportsKeyboardFocus": true,
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "supportsMultiVisualSelection": true,
+        "tooltips": {
+            "supportedTypes": {
+                "default": true,
+                "canvas": true
+            },
+            "roles": [
+                "tooltips"
+            ]
+        },
+        "privileges": [],
+        "suppressDefaultTitle": true,
+        "objects": {
+            "tree": {
+                "displayName": "Tree",
+                "displayNameKey": "Tree_Card",
+                "properties": {
+                    "style": {
+                        "displayName": "Style",
+                        "displayNameKey": "Tree_Style",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Branch cards",
+                                    "displayNameKey": "Style_Cards",
+                                    "value": "cards"
+                                },
+                                {
+                                    "displayName": "To-scale icicle",
+                                    "displayNameKey": "Style_Icicle",
+                                    "value": "icicle"
+                                },
+                                {
+                                    "displayName": "Sum and product drivers",
+                                    "displayNameKey": "Style_Drivers",
+                                    "value": "drivers"
+                                }
+                            ]
+                        }
+                    },
+                    "initialDepth": {
+                        "displayName": "Levels open at start",
+                        "displayNameKey": "Tree_InitialDepth",
+                        "type": {
+                            "numeric": true
+                        },
+                        "description": "How many levels are drawn at start, the headline counted as level 1; the visual draws fewer when they do not fit"
+                    },
+                    "maxDepth": {
+                        "displayName": "Deepest level drawn",
+                        "displayNameKey": "Tree_MaxDepth",
+                        "type": {
+                            "numeric": true
+                        },
+                        "description": "The deepest level drawn, the headline counted as level 1; nodes below it are not drawn and their parent says how many sit below"
+                    },
+                    "maxBranches": {
+                        "displayName": "Branches per node",
+                        "displayNameKey": "Tree_MaxBranches",
+                        "type": {
+                            "numeric": true
+                        },
+                        "description": "Children shown under one node before the rest are summarised as +n more"
+                    },
+                    "order": {
+                        "displayName": "Branch order",
+                        "displayNameKey": "Tree_Order",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Sort measure, else data order",
+                                    "displayNameKey": "Order_Auto",
+                                    "value": "auto"
+                                },
+                                {
+                                    "displayName": "Data order",
+                                    "displayNameKey": "Order_Data",
+                                    "value": "data"
+                                },
+                                {
+                                    "displayName": "Value, largest first",
+                                    "displayNameKey": "Order_ValueDesc",
+                                    "value": "valueDesc"
+                                },
+                                {
+                                    "displayName": "Label, A to Z",
+                                    "displayNameKey": "Order_LabelAsc",
+                                    "value": "labelAsc"
+                                }
+                            ]
+                        }
+                    },
+                    "share": {
+                        "displayName": "Share shown",
+                        "displayNameKey": "Tree_Share",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Share of parent",
+                                    "displayNameKey": "Share_Parent",
+                                    "value": "parent"
+                                },
+                                {
+                                    "displayName": "Share of headline",
+                                    "displayNameKey": "Share_Root",
+                                    "value": "root"
+                                },
+                                {
+                                    "displayName": "Off",
+                                    "displayNameKey": "Share_Off",
+                                    "value": "off"
+                                }
+                            ]
+                        }
+                    },
+                    "blankParent": {
+                        "displayName": "Blank parent value",
+                        "displayNameKey": "Tree_BlankParent",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Leave blank",
+                                    "displayNameKey": "BlankParent_Blank",
+                                    "value": "blank"
+                                },
+                                {
+                                    "displayName": "Compute from children (labelled)",
+                                    "displayNameKey": "BlankParent_Compute",
+                                    "value": "compute"
+                                }
+                            ]
+                        },
+                        "description": "When a parent has no value of its own: leave it blank, or show the sum (or product for x) of its children, labelled as computed"
+                    },
+                    "checkOperators": {
+                        "displayName": "Flag branches that do not add up",
+                        "displayNameKey": "Tree_CheckOperators",
+                        "type": {
+                            "bool": true
+                        },
+                        "description": "With an Operator bound, mark a + or x node whose children do not add (or multiply) to its value"
+                    }
+                }
+            },
+            "variance": {
+                "displayName": "Variance",
+                "displayNameKey": "Variance_Card",
+                "properties": {
+                    "show": {
+                        "displayName": "Show variance",
+                        "displayNameKey": "Variance_Show",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "direction": {
+                        "displayName": "Default direction",
+                        "displayNameKey": "Variance_Direction",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Higher is better",
+                                    "displayNameKey": "Direction_Higher",
+                                    "value": "higher"
+                                },
+                                {
+                                    "displayName": "Lower is better",
+                                    "displayNameKey": "Direction_Lower",
+                                    "value": "lower"
+                                },
+                                {
+                                    "displayName": "Neutral (no good or bad)",
+                                    "displayNameKey": "Direction_Neutral",
+                                    "value": "neutral"
+                                }
+                            ]
+                        },
+                        "description": "Used for nodes without a Direction value"
+                    },
+                    "form": {
+                        "displayName": "Show as",
+                        "displayNameKey": "Variance_Form",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Difference and percent",
+                                    "displayNameKey": "VarForm_Both",
+                                    "value": "both"
+                                },
+                                {
+                                    "displayName": "Percent",
+                                    "displayNameKey": "VarForm_Percent",
+                                    "value": "percent"
+                                },
+                                {
+                                    "displayName": "Difference",
+                                    "displayNameKey": "VarForm_Absolute",
+                                    "value": "absolute"
+                                }
+                            ]
+                        }
+                    },
+                    "comparisonLabel": {
+                        "displayName": "Comparison name",
+                        "displayNameKey": "Variance_Label",
+                        "type": {
+                            "text": true
+                        },
+                        "description": "Shown after the variance, e.g. vs Budget; blank uses the Comparison field name"
+                    },
+                    "favourableColor": {
+                        "displayName": "Favourable colour",
+                        "displayNameKey": "Variance_Favourable",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "unfavourableColor": {
+                        "displayName": "Unfavourable colour",
+                        "displayNameKey": "Variance_Unfavourable",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "nodes": {
+                "displayName": "Nodes",
+                "displayNameKey": "Nodes_Card",
+                "properties": {
+                    "accentColor": {
+                        "displayName": "Accent colour",
+                        "displayNameKey": "Nodes_Accent",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "cardColor": {
+                        "displayName": "Card colour",
+                        "displayNameKey": "Nodes_Card_Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "connectorColor": {
+                        "displayName": "Connector colour",
+                        "displayNameKey": "Nodes_Connector",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "text": {
+                "displayName": "Labels and values",
+                "displayNameKey": "Text_Card",
+                "properties": {
+                    "fontFamily": {
+                        "displayName": "Font family",
+                        "displayNameKey": "Text_FontFamily",
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "labelFontSize": {
+                        "displayName": "Label size",
+                        "displayNameKey": "Text_LabelSize",
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "valueFontSize": {
+                        "displayName": "Value size",
+                        "displayNameKey": "Text_ValueSize",
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "labelColor": {
+                        "displayName": "Label colour",
+                        "displayNameKey": "Text_LabelColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueColor": {
+                        "displayName": "Value colour",
+                        "displayNameKey": "Text_ValueColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "codexTheme": {
+                "displayName": "Nexus Codex Theme",
+                "properties": {
+                    "mode": {
+                        "displayName": "Mode",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Automatic",
+                                    "value": "auto"
+                                },
+                                {
+                                    "displayName": "Dark",
+                                    "value": "dark"
+                                },
+                                {
+                                    "displayName": "Light",
+                                    "value": "light"
+                                },
+                                {
+                                    "displayName": "Neon",
+                                    "value": "neon"
+                                }
+                            ]
+                        },
+                        "description": "Automatic follows your Background colour; Dark and Light force the Codex look. 'neon' is retired and reads as Dark + Neon Glow."
+                    },
+                    "surfaceTransparency": {
+                        "displayName": "Surface Transparency",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "neon": {
+                        "displayName": "Neon Glow",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "neonColor": {
+                        "displayName": "Flare Colour",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "neonScope": {
+                        "displayName": "Neon Applies To",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Flare colour only",
+                                    "value": "flare"
+                                },
+                                {
+                                    "displayName": "All selected colours",
+                                    "value": "all"
+                                }
+                            ]
+                        }
+                    },
+                    "glowStrength": {
+                        "displayName": "Glow Strength",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "background": {
+                "displayName": "Background",
+                "properties": {
+                    "show": {
+                        "displayName": "Show background",
+                        "displayNameKey": "Background_Show",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "backgroundColor": {
+                        "displayName": "Background Colour",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "transparency": {
+                        "displayName": "Transparency",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "titleSettings": {
+                "displayName": "Visual Title",
+                "properties": {
+                    "showTitle": {
+                        "displayName": "Show Title",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleText": {
+                        "displayName": "Title Text",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "titleFontFamily": {
+                        "displayName": "Font Family",
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "titleFontSize": {
+                        "displayName": "Font Size",
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "titleBold": {
+                        "displayName": "Bold",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleItalic": {
+                        "displayName": "Italic",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleUnderline": {
+                        "displayName": "Underline",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleAlign": {
+                        "displayName": "Alignment",
+                        "type": {
+                            "formatting": {
+                                "alignment": true
+                            }
+                        }
+                    },
+                    "titleColor": {
+                        "displayName": "Font Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "contentPadding": {
+                "displayName": "Content padding",
+                "displayNameKey": "ContentPadding_Card",
+                "properties": {
+                    "top": {
+                        "displayName": "Top",
+                        "displayNameKey": "ContentPadding_Top",
+                        "description": "Space between the visual's edge and its content (top side, px, 0 to 64)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "right": {
+                        "displayName": "Right",
+                        "displayNameKey": "ContentPadding_Right",
+                        "description": "Space between the visual's edge and its content (right side, px, 0 to 64)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "bottom": {
+                        "displayName": "Bottom",
+                        "displayNameKey": "ContentPadding_Bottom",
+                        "description": "Space between the visual's edge and its content (bottom side, px, 0 to 64)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "left": {
+                        "displayName": "Left",
+                        "displayNameKey": "ContentPadding_Left",
+                        "description": "Space between the visual's edge and its content (left side, px, 0 to 64)",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "licence": {
+                "displayName": "Licence",
+                "properties": {
+                    "key": {
+                        "displayName": "Suite key",
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "general": {
+                "properties": {
+                    "formatString": {
+                        "type": {
+                            "formatting": {
+                                "formatString": true
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}

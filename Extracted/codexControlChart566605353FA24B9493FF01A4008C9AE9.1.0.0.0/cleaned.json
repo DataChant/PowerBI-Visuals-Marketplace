@@ -1,0 +1,848 @@
+{
+    "visual": {
+        "name": "codexControlChart",
+        "displayName": "Codex Control Chart",
+        "guid": "codexControlChart566605353FA24B9493FF01A4008C9AE9",
+        "visualClassName": "Visual",
+        "version": "1.0.0.0",
+        "description": "An XmR (individuals and moving range) chart whose limits come from a baseline or phase you declare, so a real shift stands apart from ordinary week-to-week variation.",
+        "supportUrl": "https://nexuscodex.nexus/support",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "Nexus Codex",
+        "email": "harmsolo@nexuscodex.nexus"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {
+        "en-US": {
+            "Visual_Short_Description": "XmR control chart with declared baseline and phases",
+            "Visual_Landing_Message": "Add a date to Axis and a measure to Values to draw the control chart.",
+            "Role_Axis": "Axis",
+            "Role_Axis_Desc": "Date or ordered period, one point per row in time order (e.g. Date[Week start])",
+            "Role_Values": "Values",
+            "Role_Values_Desc": "The measure charted, one value per point (e.g. Releases per week)",
+            "Role_Phase": "Phase",
+            "Role_Phase_Desc": "Optional text naming each point's phase; a new phase starts where it changes (e.g. Date[Phase] as First)",
+            "Role_Tooltips": "Tooltips",
+            "Role_Tooltips_Desc": "Extra fields shown in the hover tooltip",
+            "Chart_Card": "Control chart",
+            "Chart_Style": "Style",
+            "Style_Held": "Baseline held",
+            "Style_Phases": "Stepped phase bands",
+            "Style_Imr": "Individuals and moving range",
+            "Chart_BaselinePhase": "Baseline phase (blank = first phase)",
+            "Chart_BaselinePoints": "Baseline points without a Phase field",
+            "Chart_FirmPoints": "Values for firm limits",
+            "Chart_LowerFloor": "Floor the lower limit at zero",
+            "Floor_Auto": "Auto (when no value is negative)",
+            "Floor_On": "Always",
+            "Floor_Off": "Never",
+            "Signals_Card": "Signals",
+            "Signals_Color": "Signal colour",
+            "Signals_RuleRun": "Flag a run on one side of the mean",
+            "Signals_RunLength": "Run length",
+            "Signals_RuleTwoOfThree": "Flag 2 of 3 beyond 2\u03c3",
+            "Signals_RuleFourOfFive": "Flag 4 of 5 beyond 1\u03c3",
+            "Lines_Card": "Lines",
+            "Lines_SeriesColor": "Series colour",
+            "Lines_LineWidth": "Line width",
+            "Lines_ShowPoints": "Point markers",
+            "Lines_LimitColor": "Limit line colour",
+            "Lines_CentreColor": "Mean line colour",
+            "Lines_BandColor": "Phase band colour",
+            "Lines_ShowLimitLabels": "Limit values",
+            "DataLabels_Card": "Data labels",
+            "DataLabels_Show": "Data labels",
+            "DataLabels_Density": "Label density",
+            "DataLabels_Density_Desc": "How many values get a label, 0 to 100%. At 0% only flagged points are labelled; at 100% every point that has room. Flagged points are labelled first, and a label never covers another label, a line or a marker.",
+            "Axes_Card": "Axes",
+            "Axes_ShowX": "Date labels",
+            "Axes_ShowY": "Value axis",
+            "Axes_FontSize": "Font size",
+            "Axes_FallbackDecimals": "Fallback value decimals",
+            "Axes_FallbackDecimals_Desc": "Used for chart values only when Power BI supplies no number format. Limits can show extra digits when needed.",
+            "Axes_Color": "Label colour",
+            "ContentPadding_Card": "Content padding",
+            "ContentPadding_Top": "Top",
+            "ContentPadding_Right": "Right",
+            "ContentPadding_Bottom": "Bottom",
+            "ContentPadding_Left": "Left",
+            "Background_Show": "Show background",
+            "Setup_Title": "Control chart",
+            "Setup_NoFields": "Add a date to Axis and a measure to Values.",
+            "Setup_NeedValues": "Add a measure to Values to chart against {0}.",
+            "Setup_NeedAxis": "Add a date or period to Axis to chart {0} over time.",
+            "Setup_NoRows": "No rows to chart: every Axis value is blank or filtered out.",
+            "Setup_NoNumbers": "{0} has no numeric values in this selection. Blank and text values are gaps, never zero.",
+            "Setup_NoFields_Short": "Add Axis and Values",
+            "Setup_NeedValues_Short": "Add Values",
+            "Setup_NeedAxis_Short": "Add Axis",
+            "Setup_NoRows_Short": "No rows to chart",
+            "Setup_NoNumbers_Short": "No numbers",
+            "Head_NoneBeyond": "No {units} beyond the limits",
+            "Head_Beyond_One": "1 {unit} beyond the limits",
+            "Head_Beyond_Many": "{0} {units} beyond the limits",
+            "Head_NoneBeyondPhase": "No {units} beyond their phase limits",
+            "Head_BeyondPhase_One": "1 {unit} beyond its phase limits",
+            "Head_BeyondPhase_Many": "{0} {units} beyond their phase limits",
+            "Head_Pattern": " \u00b7 {0} more by pattern",
+            "Head_BaselineShort": "Baseline too short for limits",
+            "Head_FromPhase": "Limits from {0}, held",
+            "Head_FromPhaseProvisional": "Limits from {0}, held (provisional)",
+            "Head_FromPoints": "Limits from {units} {0}\u2013{1}, held",
+            "Head_FromPointsProvisional": "Limits from {units} {0}\u2013{1}, held (provisional)",
+            "Head_RunAbove": "{0} in a row above the mean",
+            "Head_RunBelow": "{0} in a row below the mean",
+            "Chip_Name": "{0}, {1}",
+            "Chip_Limits": "Mean {0} \u00b7 UCL {1}",
+            "Chip_TooShort": "Too short for limits",
+            "Phase_All": "All {units}",
+            "Foot_Provisional_One": "Phase {0} limits provisional",
+            "Foot_Provisional_Many": "Phases {0} limits provisional",
+            "Label_Ucl": "UCL {0}",
+            "Label_Lcl": "LCL {0}",
+            "Label_Mean": "Mean {0}",
+            "Label_Baseline": "BASELINE",
+            "Label_RunFrom": "from {0}",
+            "Caption_MovingRange": "Moving range",
+            "Blank_Category": "(Blank)",
+            "Notice_Truncated": "The chart may be limited to the first {0} rows; filter the report to chart the rest.",
+            "Notice_BlankDates_One": "1 row with a blank date is not charted.",
+            "Notice_BlankDates_Many": "{0} rows with a blank date are not charted.",
+            "Notice_Blank_One": "1 blank value is a gap, not zero: it breaks the line and moving range; pattern rules count the plotted values either side.",
+            "Notice_Blank_Many": "{0} blank values are gaps, not zero: they break the line and moving range; pattern rules count the plotted values either side.",
+            "Notice_Text_One": "1 text value is a gap, not zero: it breaks the line and moving range; pattern rules count the plotted values either side.",
+            "Notice_Text_Many": "{0} text values are gaps, not zero: they break the line and moving range; pattern rules count the plotted values either side.",
+            "Notice_NonFinite_One": "1 value is not a finite number and is a gap.",
+            "Notice_NonFinite_Many": "{0} values are not finite numbers and are gaps.",
+            "Notice_PhaseEmpty_Phases": "Phase is bound but blank on every row, so all {units} form one phase.",
+            "Notice_PhaseEmpty_Held": "Phase is bound but blank on every row; limits come from the first {0} {units}.",
+            "Notice_AddPhase": "Add a Phase field to step the limits; all {units} form one phase.",
+            "Notice_BlankPhase_One": "1 row with a blank phase joins the phase before it.",
+            "Notice_BlankPhase_Many": "{0} rows with a blank phase join the phase before them.",
+            "Notice_BaselineMissing": "No phase is named \u201c{0}\u201d; limits come from the first phase.",
+            "Notice_BaselineShort": "The baseline has {0} and {1}; limits need at least {2} and {3}.",
+            "Notice_PhaseShort_One": "Phase {0} has fewer than {1} values (or 2 moving ranges): no limits, {units} not judged.",
+            "Notice_PhaseShort_Many": "Phases {0} have fewer than {1} values (or 2 moving ranges): no limits, {units} not judged.",
+            "Notice_More": "+{0} more notices",
+            "Tip_Mean": "Mean",
+            "Tip_Ucl": "Upper limit",
+            "Tip_Lcl": "Lower limit",
+            "Tip_LclFloored": "None (floored at zero)",
+            "Tip_LimitsFrom": "Limits from",
+            "Tip_FromBaseline": "Baseline, {0}",
+            "Tip_FromBaselineProvisional": "Baseline, {0} (provisional)",
+            "Tip_FromPhase": "This phase, {0}",
+            "Tip_FromPhaseProvisional": "This phase, {0} (provisional)",
+            "Tip_NoLimits": "None (too few values)",
+            "Tip_MovingRange": "Moving range",
+            "Tip_MrGap": "None (gap before this point)",
+            "Tip_MrHidden": "Moving range hidden at this size",
+            "Tip_MrNoValue": "None (no value)",
+            "Tip_MrPhaseStart": "None (first value of its phase)",
+            "Tip_Signal": "Signal",
+            "Tip_NoSignal": "None",
+            "Tip_NotNumber": "Not a number (\u201c{0}\u201d)",
+            "Tip_NotFinite": "Not a finite number",
+            "Tip_NoValue": "(Blank)",
+            "Signal_Above": "Above the upper limit",
+            "Signal_Below": "Below the lower limit",
+            "Signal_RunAbove": "Part of a run of {0} or more above the mean",
+            "Signal_RunBelow": "Part of a run of {0} or more below the mean",
+            "Signal_TwoOfThree": "2 of 3 beyond 2\u03c3",
+            "Signal_FourOfFive": "4 of 5 beyond 1\u03c3",
+            "Signal_MrAbove": "Moving range above its limit",
+            "Aria_Role": "control chart",
+            "Aria_Summary": "Control chart of {0} by {1}. {2} beyond the limits.",
+            "Aria_SummaryPhases": "Control chart of {0} by {1} in {2}. {3} beyond their phase limits.",
+            "Aria_Keys": "Use the arrow keys to move between points, Enter to select, Escape to clear.",
+            "Aria_MrHidden": "Moving range hidden at this size.",
+            "Aria_Point": "{0}: {1}. Signal: {2}.",
+            "Unit_One_points": "point",
+            "Unit_Many_points": "points",
+            "Unit_One_weeks": "week",
+            "Unit_Many_weeks": "weeks",
+            "Unit_One_days": "day",
+            "Unit_Many_days": "days",
+            "Unit_One_months": "month",
+            "Unit_Many_months": "months",
+            "Aria_PointPhase": "{0}: {1}. Phase {2}, limits from {3}. Signal: {4}.",
+            "Chart_Sigma": "Sigma multiplier",
+            "Chart_Sigma_Desc": "Limits at mean \u00b1 this many sigma (3 is the convention)",
+            "Chart_BaselinePhase_Placeholder": "First phase",
+            "Head_BaselineFlat": "Baseline has no variation; limits not drawn",
+            "Chip_Flat": "No variation: no limits",
+            "Chip_LimitsSigma": "Mean {0} \u00b7 UCL ({2}\u03c3) {1}",
+            "Label_UclSigma": "UCL ({1}\u03c3) {0}",
+            "Label_LclSigma": "LCL ({1}\u03c3) {0}",
+            "Label_MrUcl": "MR UCL {0}",
+            "Label_MrUclSigma": "MR UCL ({1}\u03c3) {0}",
+            "Tip_UclSigma": "Upper limit ({0}\u03c3)",
+            "Tip_LclSigma": "Lower limit ({0}\u03c3)",
+            "Tip_NoVariation": "None (no variation)",
+            "Tip_MrFirst": "None (first value)",
+            "Notice_BaselineFlat": "The baseline has no variation (every value is equal), so limits are not drawn and no {unit} is judged.",
+            "Notice_PhaseFlat_One": "Phase {0} has no variation: no limits, {units} not judged.",
+            "Notice_PhaseFlat_Many": "Phases {0} have no variation: no limits, {units} not judged.",
+            "Notice_BlankPhaseLead_One": "1 row with a blank phase comes before the first named phase and joins it.",
+            "Notice_BlankPhaseLead_Many": "{0} rows with a blank phase come before the first named phase and join it.",
+            "Unit_Million": "{0}M",
+            "Unit_Billion": "{0}B",
+            "Unit_Trillion": "{0}T",
+            "Count_Values_One": "1 value",
+            "Count_Values_Many": "{0} values",
+            "Count_Ranges_One": "1 moving range",
+            "Count_Ranges_Many": "{0} moving ranges",
+            "Count_Phases_One": "1 phase",
+            "Count_Phases_Many": "{0} phases",
+            "Count_Units_One": "1 {unit}",
+            "Count_Units_Many": "{0} {units}",
+            "Head_LimitsTooLarge": "Limits cannot be computed: they exceed the largest number a chart can hold",
+            "Notice_LimitsTooLarge": "The limits exceed the largest number a chart can hold, so they cannot be computed: no limits are drawn and no {unit} is judged.",
+            "Notice_PhaseTooLarge_One": "Phase {0}: limits exceed the largest number a chart can hold and cannot be computed; {units} not judged.",
+            "Notice_PhaseTooLarge_Many": "Phases {0}: limits exceed the largest number a chart can hold and cannot be computed; {units} not judged.",
+            "Chip_TooLarge": "Limits cannot be computed",
+            "Tip_LimitsTooLarge": "None (limits cannot be computed)",
+            "Tip_TooLarge": "Beyond the largest number a chart can hold",
+            "Limit_Tied": "{0} (equal to display precision)"
+        }
+    },
+    "capabilities": {
+        "dataRoles": [
+            {
+                "name": "axis",
+                "displayName": "Axis",
+                "displayNameKey": "Role_Axis",
+                "kind": "Grouping",
+                "description": "Date or ordered period, one point per row in time order (e.g. Date[Week start])",
+                "descriptionKey": "Role_Axis_Desc"
+            },
+            {
+                "name": "values",
+                "displayName": "Values",
+                "displayNameKey": "Role_Values",
+                "kind": "Measure",
+                "description": "The measure charted, one value per point (e.g. Releases per week)",
+                "descriptionKey": "Role_Values_Desc"
+            },
+            {
+                "name": "phase",
+                "displayName": "Phase",
+                "displayNameKey": "Role_Phase",
+                "kind": "Measure",
+                "description": "Optional text naming each point's phase; a new phase starts where it changes (e.g. Date[Phase] as First)",
+                "descriptionKey": "Role_Phase_Desc"
+            },
+            {
+                "name": "tooltips",
+                "displayName": "Tooltips",
+                "displayNameKey": "Role_Tooltips",
+                "kind": "Measure",
+                "description": "Extra fields shown in the hover tooltip",
+                "descriptionKey": "Role_Tooltips_Desc"
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "axis": {
+                            "max": 1
+                        },
+                        "values": {
+                            "max": 1
+                        },
+                        "phase": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "categorical": {
+                    "categories": {
+                        "for": {
+                            "in": "axis"
+                        },
+                        "dataReductionAlgorithm": {
+                            "top": {
+                                "count": 30000
+                            }
+                        }
+                    },
+                    "values": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "values"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "phase"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "tooltips"
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "general": {
+                "properties": {
+                    "formatString": {
+                        "type": {
+                            "formatting": {
+                                "formatString": true
+                            }
+                        }
+                    }
+                }
+            },
+            "chart": {
+                "displayName": "Control chart",
+                "displayNameKey": "Chart_Card",
+                "properties": {
+                    "style": {
+                        "displayName": "Style",
+                        "displayNameKey": "Chart_Style",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Baseline held",
+                                    "displayNameKey": "Style_Held",
+                                    "value": "held"
+                                },
+                                {
+                                    "displayName": "Stepped phase bands",
+                                    "displayNameKey": "Style_Phases",
+                                    "value": "phases"
+                                },
+                                {
+                                    "displayName": "Individuals and moving range",
+                                    "displayNameKey": "Style_Imr",
+                                    "value": "imr"
+                                }
+                            ]
+                        }
+                    },
+                    "baselinePhase": {
+                        "displayName": "Baseline phase (blank = first phase)",
+                        "displayNameKey": "Chart_BaselinePhase",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "baselinePoints": {
+                        "displayName": "Baseline points without a Phase field",
+                        "displayNameKey": "Chart_BaselinePoints",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "firmPoints": {
+                        "displayName": "Values for firm limits",
+                        "displayNameKey": "Chart_FirmPoints",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "lowerFloor": {
+                        "displayName": "Floor the lower limit at zero",
+                        "displayNameKey": "Chart_LowerFloor",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Auto (when no value is negative)",
+                                    "displayNameKey": "Floor_Auto",
+                                    "value": "auto"
+                                },
+                                {
+                                    "displayName": "Always",
+                                    "displayNameKey": "Floor_On",
+                                    "value": "on"
+                                },
+                                {
+                                    "displayName": "Never",
+                                    "displayNameKey": "Floor_Off",
+                                    "value": "off"
+                                }
+                            ]
+                        }
+                    },
+                    "sigma": {
+                        "displayName": "Sigma multiplier",
+                        "displayNameKey": "Chart_Sigma",
+                        "description": "Limits at mean \u00b1 this many sigma (3 is the convention)",
+                        "descriptionKey": "Chart_Sigma_Desc",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "signals": {
+                "displayName": "Signals",
+                "displayNameKey": "Signals_Card",
+                "properties": {
+                    "signalColor": {
+                        "displayName": "Signal colour",
+                        "displayNameKey": "Signals_Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "ruleRun": {
+                        "displayName": "Flag a run on one side of the mean",
+                        "displayNameKey": "Signals_RuleRun",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "runLength": {
+                        "displayName": "Run length",
+                        "displayNameKey": "Signals_RunLength",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "ruleTwoOfThree": {
+                        "displayName": "Flag 2 of 3 beyond 2\u03c3",
+                        "displayNameKey": "Signals_RuleTwoOfThree",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "ruleFourOfFive": {
+                        "displayName": "Flag 4 of 5 beyond 1\u03c3",
+                        "displayNameKey": "Signals_RuleFourOfFive",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "lines": {
+                "displayName": "Lines",
+                "displayNameKey": "Lines_Card",
+                "properties": {
+                    "seriesColor": {
+                        "displayName": "Series colour",
+                        "displayNameKey": "Lines_SeriesColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "lineWidth": {
+                        "displayName": "Line width",
+                        "displayNameKey": "Lines_LineWidth",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "showPoints": {
+                        "displayName": "Point markers",
+                        "displayNameKey": "Lines_ShowPoints",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "limitColor": {
+                        "displayName": "Limit line colour",
+                        "displayNameKey": "Lines_LimitColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "centreColor": {
+                        "displayName": "Mean line colour",
+                        "displayNameKey": "Lines_CentreColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "bandColor": {
+                        "displayName": "Phase band colour",
+                        "displayNameKey": "Lines_BandColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "showLimitLabels": {
+                        "displayName": "Limit values",
+                        "displayNameKey": "Lines_ShowLimitLabels",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "dataLabels": {
+                "displayName": "Data labels",
+                "displayNameKey": "DataLabels_Card",
+                "properties": {
+                    "show": {
+                        "displayName": "Data labels",
+                        "displayNameKey": "DataLabels_Show",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "density": {
+                        "displayName": "Label density",
+                        "displayNameKey": "DataLabels_Density",
+                        "description": "How many values get a label, 0 to 100%. At 0% only flagged points are labelled; at 100% every point that has room. Flagged points are labelled first, and a label never covers another label, a line or a marker.",
+                        "descriptionKey": "DataLabels_Density_Desc",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "axes": {
+                "displayName": "Axes",
+                "displayNameKey": "Axes_Card",
+                "properties": {
+                    "showX": {
+                        "displayName": "Date labels",
+                        "displayNameKey": "Axes_ShowX",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showY": {
+                        "displayName": "Value axis",
+                        "displayNameKey": "Axes_ShowY",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "axisFontSize": {
+                        "displayName": "Font size",
+                        "displayNameKey": "Axes_FontSize",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "fallbackDecimals": {
+                        "displayName": "Fallback value decimals",
+                        "displayNameKey": "Axes_FallbackDecimals",
+                        "description": "Used for chart values only when Power BI supplies no number format. Limits can show extra digits when needed.",
+                        "descriptionKey": "Axes_FallbackDecimals_Desc",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Automatic",
+                                    "value": "auto"
+                                },
+                                {
+                                    "displayName": "0",
+                                    "value": "0"
+                                },
+                                {
+                                    "displayName": "1",
+                                    "value": "1"
+                                },
+                                {
+                                    "displayName": "2",
+                                    "value": "2"
+                                },
+                                {
+                                    "displayName": "3",
+                                    "value": "3"
+                                },
+                                {
+                                    "displayName": "4",
+                                    "value": "4"
+                                },
+                                {
+                                    "displayName": "5",
+                                    "value": "5"
+                                },
+                                {
+                                    "displayName": "6",
+                                    "value": "6"
+                                }
+                            ]
+                        }
+                    },
+                    "axisColor": {
+                        "displayName": "Label colour",
+                        "displayNameKey": "Axes_Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "codexTheme": {
+                "displayName": "Nexus Codex Theme",
+                "properties": {
+                    "mode": {
+                        "displayName": "Mode",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Automatic",
+                                    "value": "auto"
+                                },
+                                {
+                                    "displayName": "Dark",
+                                    "value": "dark"
+                                },
+                                {
+                                    "displayName": "Light",
+                                    "value": "light"
+                                },
+                                {
+                                    "displayName": "Neon",
+                                    "value": "neon"
+                                }
+                            ]
+                        },
+                        "description": "Automatic follows your Background colour; Dark and Light force the Codex look. 'neon' is retired and reads as Dark + Neon Glow."
+                    },
+                    "surfaceTransparency": {
+                        "displayName": "Surface Transparency",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "neon": {
+                        "displayName": "Neon Glow",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "neonColor": {
+                        "displayName": "Flare Colour",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "neonScope": {
+                        "displayName": "Neon Applies To",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Flare colour only",
+                                    "value": "flare"
+                                },
+                                {
+                                    "displayName": "All selected colours",
+                                    "value": "all"
+                                }
+                            ]
+                        }
+                    },
+                    "glowStrength": {
+                        "displayName": "Glow Strength",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "background": {
+                "displayName": "Background",
+                "properties": {
+                    "show": {
+                        "displayName": "Show background",
+                        "displayNameKey": "Background_Show",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "backgroundColor": {
+                        "displayName": "Background Colour",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "transparency": {
+                        "displayName": "Transparency",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "titleSettings": {
+                "displayName": "Visual Title",
+                "properties": {
+                    "showTitle": {
+                        "displayName": "Show Title",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleText": {
+                        "displayName": "Title Text",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "titleFontFamily": {
+                        "displayName": "Font Family",
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "titleFontSize": {
+                        "displayName": "Font Size",
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "titleBold": {
+                        "displayName": "Bold",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleItalic": {
+                        "displayName": "Italic",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleUnderline": {
+                        "displayName": "Underline",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleAlign": {
+                        "displayName": "Alignment",
+                        "type": {
+                            "formatting": {
+                                "alignment": true
+                            }
+                        }
+                    },
+                    "titleColor": {
+                        "displayName": "Font Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "contentPadding": {
+                "displayName": "Content padding",
+                "displayNameKey": "ContentPadding_Card",
+                "properties": {
+                    "top": {
+                        "displayName": "Top",
+                        "displayNameKey": "ContentPadding_Top",
+                        "description": "Space between the visual's edge and its content (top side, px, 0 to 64)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "right": {
+                        "displayName": "Right",
+                        "displayNameKey": "ContentPadding_Right",
+                        "description": "Space between the visual's edge and its content (right side, px, 0 to 64)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "bottom": {
+                        "displayName": "Bottom",
+                        "displayNameKey": "ContentPadding_Bottom",
+                        "description": "Space between the visual's edge and its content (bottom side, px, 0 to 64)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "left": {
+                        "displayName": "Left",
+                        "displayNameKey": "ContentPadding_Left",
+                        "description": "Space between the visual's edge and its content (left side, px, 0 to 64)",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "licence": {
+                "displayName": "Licence",
+                "properties": {
+                    "key": {
+                        "displayName": "Suite key",
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            }
+        },
+        "supportsHighlight": false,
+        "supportsKeyboardFocus": true,
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "supportsMultiVisualSelection": true,
+        "tooltips": {
+            "supportedTypes": {
+                "default": true,
+                "canvas": true
+            },
+            "roles": [
+                "tooltips"
+            ]
+        },
+        "privileges": [],
+        "suppressDefaultTitle": true
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
