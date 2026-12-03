@@ -1,0 +1,3946 @@
+{
+    "visual": {
+        "name": "powerlibtimeline",
+        "displayName": "Event Timeline by PowerLib",
+        "guid": "powerlibtimelineF02BF01AA9A041E98E468462E49F2F64",
+        "visualClassName": "Visual",
+        "version": "1.0.0.0",
+        "description": "Gantt matrix with a chart above it on the same period scale.",
+        "supportUrl": "https://powerlib.dev/visuals/timeline/support",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "PowerLib",
+        "email": "hello@powerlib.dev"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {},
+    "capabilities": {
+        "dataRoles": [
+            {
+                "displayName": "Rows",
+                "name": "rows",
+                "kind": "Grouping",
+                "description": "Event or task hierarchy, outermost level first. Supports expand/collapse."
+            },
+            {
+                "displayName": "Columns",
+                "name": "columns",
+                "kind": "Grouping",
+                "description": "Period hierarchy (for example Year, Month, Day) or any other category."
+            },
+            {
+                "displayName": "Gantt value",
+                "name": "gantt",
+                "kind": "Measure",
+                "description": "A cell is filled when this measure is not blank for the row and period. Consecutive filled cells are drawn as one bar."
+            },
+            {
+                "displayName": "Chart values",
+                "name": "chart",
+                "kind": "Measure",
+                "description": "One series per measure on the chart above the Gantt. Read from the grand total of each period.",
+                "requiredTypes": [
+                    {
+                        "numeric": true
+                    },
+                    {
+                        "integer": true
+                    }
+                ]
+            },
+            {
+                "displayName": "Line values",
+                "name": "lines",
+                "kind": "Measure",
+                "description": "Measures always drawn as lines on the chart, whatever the chart type, after the Chart values. Read from the grand total of each period.",
+                "requiredTypes": [
+                    {
+                        "numeric": true
+                    },
+                    {
+                        "integer": true
+                    }
+                ]
+            },
+            {
+                "displayName": "Highlight",
+                "name": "highlight",
+                "kind": "Measure",
+                "description": "A period is highlighted when this measure is not blank and not 0 for it. A text such as #FFAA00 is used as the highlight colour; any other text (for example Holiday) names a kind of highlight with its own colour in the Highlight card."
+            },
+            {
+                "displayName": "Tooltips",
+                "name": "tooltips",
+                "kind": "Measure",
+                "description": "Extra measures shown on hover."
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "gantt": {
+                            "max": 1
+                        },
+                        "highlight": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "matrix": {
+                    "rows": {
+                        "for": {
+                            "in": "columns"
+                        },
+                        "dataReductionAlgorithm": {
+                            "window": {
+                                "count": 3000
+                            }
+                        }
+                    },
+                    "columns": {
+                        "for": {
+                            "in": "rows"
+                        },
+                        "dataReductionAlgorithm": {
+                            "top": {
+                                "count": 1000
+                            }
+                        }
+                    },
+                    "values": {
+                        "select": [
+                            {
+                                "bind": {
+                                    "to": "gantt"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "chart"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "lines"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "highlight"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "tooltips"
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "subTotals": {
+                "properties": {
+                    "rowSubtotals": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "perRowLevel": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "columnSubtotals": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "perColumnLevel": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "levelSubtotalEnabled": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "rowSubtotalsType": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "Top",
+                                    "displayName": "Top"
+                                },
+                                {
+                                    "value": "Bottom",
+                                    "displayName": "Bottom"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "chart": {
+                "properties": {
+                    "type": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "line",
+                                    "displayName": "Line"
+                                },
+                                {
+                                    "value": "area",
+                                    "displayName": "Area"
+                                },
+                                {
+                                    "value": "stackedArea",
+                                    "displayName": "Stacked area"
+                                },
+                                {
+                                    "value": "stackedArea100",
+                                    "displayName": "100% stacked area"
+                                },
+                                {
+                                    "value": "column",
+                                    "displayName": "Clustered column"
+                                },
+                                {
+                                    "value": "stackedColumn",
+                                    "displayName": "Stacked column"
+                                },
+                                {
+                                    "value": "stackedColumn100",
+                                    "displayName": "100% stacked column"
+                                },
+                                {
+                                    "value": "lineColumn",
+                                    "displayName": "Line and clustered column"
+                                },
+                                {
+                                    "value": "lineStackedColumn",
+                                    "displayName": "Line and stacked column"
+                                },
+                                {
+                                    "value": "lineStackedColumn100",
+                                    "displayName": "Line and 100% stacked column"
+                                }
+                            ]
+                        }
+                    },
+                    "layout": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "single",
+                                    "displayName": "One chart"
+                                },
+                                {
+                                    "value": "perMetric",
+                                    "displayName": "One chart per metric"
+                                }
+                            ]
+                        }
+                    },
+                    "colorScheme": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "default",
+                                    "displayName": "Visual default"
+                                },
+                                {
+                                    "value": "reportTheme",
+                                    "displayName": "Report theme"
+                                }
+                            ]
+                        }
+                    },
+                    "heightPct": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "movedSettings": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "movedSettings2": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "movedSettings3": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "lineWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "markers": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "markerShape": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "circle",
+                                    "displayName": "Circle"
+                                },
+                                {
+                                    "value": "square",
+                                    "displayName": "Square"
+                                },
+                                {
+                                    "value": "diamond",
+                                    "displayName": "Diamond"
+                                },
+                                {
+                                    "value": "triangle",
+                                    "displayName": "Triangle"
+                                }
+                            ]
+                        }
+                    },
+                    "markerSize": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "shade": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "areaTransparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "areaStacked": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "columnStacked": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "seriesType": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "same",
+                                    "displayName": "Same as chart"
+                                },
+                                {
+                                    "value": "line",
+                                    "displayName": "Line"
+                                },
+                                {
+                                    "value": "column",
+                                    "displayName": "Column"
+                                }
+                            ]
+                        }
+                    },
+                    "panelSpacing": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "headerSpacing": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "zoomShow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "seriesAxis": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto"
+                                },
+                                {
+                                    "value": "primary",
+                                    "displayName": "Primary"
+                                },
+                                {
+                                    "value": "secondary",
+                                    "displayName": "Secondary"
+                                }
+                            ]
+                        }
+                    },
+                    "seriesColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "legend": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "position": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "topLeft",
+                                    "displayName": "Top left"
+                                },
+                                {
+                                    "value": "topCenter",
+                                    "displayName": "Top center"
+                                },
+                                {
+                                    "value": "topRight",
+                                    "displayName": "Top right"
+                                },
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "top",
+                                    "displayName": "Top"
+                                }
+                            ]
+                        }
+                    },
+                    "overflow": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "cut",
+                                    "displayName": "Cut"
+                                },
+                                {
+                                    "value": "wrap",
+                                    "displayName": "Wrap"
+                                }
+                            ]
+                        }
+                    },
+                    "marker": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto"
+                                },
+                                {
+                                    "value": "square",
+                                    "displayName": "Square"
+                                },
+                                {
+                                    "value": "circle",
+                                    "displayName": "Circle"
+                                },
+                                {
+                                    "value": "line",
+                                    "displayName": "Line"
+                                },
+                                {
+                                    "value": "lineCircle",
+                                    "displayName": "Line with dot"
+                                }
+                            ]
+                        }
+                    },
+                    "seriesMarker": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto"
+                                },
+                                {
+                                    "value": "square",
+                                    "displayName": "Square"
+                                },
+                                {
+                                    "value": "circle",
+                                    "displayName": "Circle"
+                                },
+                                {
+                                    "value": "line",
+                                    "displayName": "Line"
+                                },
+                                {
+                                    "value": "lineCircle",
+                                    "displayName": "Line with dot"
+                                }
+                            ]
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "fontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "bold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "italic": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "underline": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "seriesLabels": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "maxWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "maxWidthText": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "leaderLines": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "matchColor": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "fontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "bold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "italic": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "underline": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "yAxis": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "position": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "maximum": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "minimum": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "panelMax": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "panelMin": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "panelFontColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "panelDisplayUnits": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto"
+                                },
+                                {
+                                    "value": "none",
+                                    "displayName": "None"
+                                },
+                                {
+                                    "value": "thousands",
+                                    "displayName": "Thousands"
+                                },
+                                {
+                                    "value": "millions",
+                                    "displayName": "Millions"
+                                },
+                                {
+                                    "value": "billions",
+                                    "displayName": "Billions"
+                                }
+                            ]
+                        }
+                    },
+                    "panelDecimals": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "fontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "bold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "italic": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "underline": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "displayUnits": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto"
+                                },
+                                {
+                                    "value": "none",
+                                    "displayName": "None"
+                                },
+                                {
+                                    "value": "thousands",
+                                    "displayName": "Thousands"
+                                },
+                                {
+                                    "value": "millions",
+                                    "displayName": "Millions"
+                                },
+                                {
+                                    "value": "billions",
+                                    "displayName": "Billions"
+                                }
+                            ]
+                        }
+                    },
+                    "valueDecimals": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "valueDecimalsText": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "switchPosition": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleShow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleText": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "titleStyle": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "title",
+                                    "displayName": "Show title only"
+                                },
+                                {
+                                    "value": "unit",
+                                    "displayName": "Show unit only"
+                                },
+                                {
+                                    "value": "both",
+                                    "displayName": "Show both"
+                                }
+                            ]
+                        }
+                    },
+                    "titleFontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "titleFontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "titleBold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleItalic": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleUnderline": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "y2Axis": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "maximum": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "minimum": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "fontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "bold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "italic": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "underline": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "displayUnits": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto"
+                                },
+                                {
+                                    "value": "none",
+                                    "displayName": "None"
+                                },
+                                {
+                                    "value": "thousands",
+                                    "displayName": "Thousands"
+                                },
+                                {
+                                    "value": "millions",
+                                    "displayName": "Millions"
+                                },
+                                {
+                                    "value": "billions",
+                                    "displayName": "Billions"
+                                }
+                            ]
+                        }
+                    },
+                    "valueDecimals": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "valueDecimalsText": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "titleShow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleText": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "titleStyle": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "title",
+                                    "displayName": "Show title only"
+                                },
+                                {
+                                    "value": "unit",
+                                    "displayName": "Show unit only"
+                                },
+                                {
+                                    "value": "both",
+                                    "displayName": "Show both"
+                                }
+                            ]
+                        }
+                    },
+                    "titleFontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "titleFontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "titleBold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleItalic": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleUnderline": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "panels": {
+                "properties": {
+                    "inView": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "inViewText": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "spacing": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "borderShow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "borderGridlines": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "horizontal",
+                                    "displayName": "Horizontal"
+                                },
+                                {
+                                    "value": "none",
+                                    "displayName": "None"
+                                }
+                            ]
+                        }
+                    },
+                    "borderColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "borderTransparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "borderStyle": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "solid",
+                                    "displayName": "Solid"
+                                },
+                                {
+                                    "value": "dashed",
+                                    "displayName": "Dashed"
+                                },
+                                {
+                                    "value": "dotted",
+                                    "displayName": "Dotted"
+                                }
+                            ]
+                        }
+                    },
+                    "borderWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "titleShow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleFontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "titleFontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "titleBold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleItalic": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleUnderline": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleSeriesColor": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "titleAlign": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "titleBgShow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleBgColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "titleBgTransparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "titleBgPadding": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "titleText": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "zoom": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "highlightLegend": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "position": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "topLeft",
+                                    "displayName": "Top left"
+                                },
+                                {
+                                    "value": "topCenter",
+                                    "displayName": "Top center"
+                                },
+                                {
+                                    "value": "topRight",
+                                    "displayName": "Top right"
+                                }
+                            ]
+                        }
+                    },
+                    "markerShape": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "square",
+                                    "displayName": "Square"
+                                },
+                                {
+                                    "value": "circle",
+                                    "displayName": "Circle"
+                                },
+                                {
+                                    "value": "line",
+                                    "displayName": "Line"
+                                },
+                                {
+                                    "value": "lineCircle",
+                                    "displayName": "Line with dot"
+                                }
+                            ]
+                        }
+                    },
+                    "markerSize": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "fontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "bold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "italic": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "underline": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "dividers": {
+                "properties": {
+                    "show1": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "color1": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "transparency1": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "width1": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "style1": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "solid",
+                                    "displayName": "Solid"
+                                },
+                                {
+                                    "value": "dashed",
+                                    "displayName": "Dashed"
+                                },
+                                {
+                                    "value": "dotted",
+                                    "displayName": "Dotted"
+                                }
+                            ]
+                        }
+                    },
+                    "extend1": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "connect1": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "show2": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "color2": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "transparency2": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "width2": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "style2": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "solid",
+                                    "displayName": "Solid"
+                                },
+                                {
+                                    "value": "dashed",
+                                    "displayName": "Dashed"
+                                },
+                                {
+                                    "value": "dotted",
+                                    "displayName": "Dotted"
+                                }
+                            ]
+                        }
+                    },
+                    "extend2": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "connect2": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "show3": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "color3": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "transparency3": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "width3": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "style3": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "solid",
+                                    "displayName": "Solid"
+                                },
+                                {
+                                    "value": "dashed",
+                                    "displayName": "Dashed"
+                                },
+                                {
+                                    "value": "dotted",
+                                    "displayName": "Dotted"
+                                }
+                            ]
+                        }
+                    },
+                    "extend3": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "connect3": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "lines": {
+                "properties": {
+                    "lineStyle": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "solid",
+                                    "displayName": "Solid"
+                                },
+                                {
+                                    "value": "dashed",
+                                    "displayName": "Dashed"
+                                },
+                                {
+                                    "value": "dotted",
+                                    "displayName": "Dotted"
+                                }
+                            ]
+                        }
+                    },
+                    "joinType": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "round",
+                                    "displayName": "Round"
+                                },
+                                {
+                                    "value": "bevel",
+                                    "displayName": "Bevel"
+                                },
+                                {
+                                    "value": "miter",
+                                    "displayName": "Miter"
+                                }
+                            ]
+                        }
+                    },
+                    "width": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "interpolation": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "linear",
+                                    "displayName": "Linear"
+                                },
+                                {
+                                    "value": "smooth",
+                                    "displayName": "Smooth"
+                                },
+                                {
+                                    "value": "step",
+                                    "displayName": "Step"
+                                }
+                            ]
+                        }
+                    },
+                    "smoothType": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "monotone",
+                                    "displayName": "Monotone"
+                                },
+                                {
+                                    "value": "cardinal",
+                                    "displayName": "Cardinal"
+                                }
+                            ]
+                        }
+                    },
+                    "tension": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "color": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "transparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "shade": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "seriesShow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "matchLine": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "color": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "transparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "stacked": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "markers": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "shape": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "circle",
+                                    "displayName": "Circle"
+                                },
+                                {
+                                    "value": "square",
+                                    "displayName": "Square"
+                                },
+                                {
+                                    "value": "diamond",
+                                    "displayName": "Diamond"
+                                },
+                                {
+                                    "value": "triangle",
+                                    "displayName": "Triangle"
+                                },
+                                {
+                                    "value": "x",
+                                    "displayName": "X"
+                                }
+                            ]
+                        }
+                    },
+                    "size": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "matchLine": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "color": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "transparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "borderShow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "borderColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "borderWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "seriesColumns": {
+                "properties": {
+                    "color": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "transparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "borderShow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "borderMatch": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "borderColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "borderTransparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "borderWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "categoryGap": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "seriesGap": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "stacked": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "dataLabels": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "seriesShow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "extremesIn": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "whole",
+                                    "displayName": "Whole date range"
+                                },
+                                {
+                                    "value": "view",
+                                    "displayName": "Current view"
+                                }
+                            ]
+                        }
+                    },
+                    "showFor": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "all",
+                                    "displayName": "All values"
+                                },
+                                {
+                                    "value": "highLow",
+                                    "displayName": "Highest and lowest"
+                                },
+                                {
+                                    "value": "high",
+                                    "displayName": "Highest only"
+                                },
+                                {
+                                    "value": "low",
+                                    "displayName": "Lowest only"
+                                }
+                            ]
+                        }
+                    },
+                    "orientation": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "horizontal",
+                                    "displayName": "Horizontal"
+                                },
+                                {
+                                    "value": "vertical",
+                                    "displayName": "Vertical"
+                                }
+                            ]
+                        }
+                    },
+                    "position": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto"
+                                },
+                                {
+                                    "value": "above",
+                                    "displayName": "Above"
+                                },
+                                {
+                                    "value": "below",
+                                    "displayName": "Below"
+                                },
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "insideEnd",
+                                    "displayName": "Inside end"
+                                },
+                                {
+                                    "value": "outsideEnd",
+                                    "displayName": "Outside end"
+                                },
+                                {
+                                    "value": "insideCenter",
+                                    "displayName": "Inside center"
+                                },
+                                {
+                                    "value": "insideBase",
+                                    "displayName": "Inside base"
+                                }
+                            ]
+                        }
+                    },
+                    "density": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "overflow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "optimize": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleShow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleFontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "titleFontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "titleBold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleItalic": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleUnderline": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "titleTransparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "valueShow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "valueFontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "valueFontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "valueBold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "valueItalic": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "valueUnderline": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "valueColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueTransparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "units": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto"
+                                },
+                                {
+                                    "value": "none",
+                                    "displayName": "None"
+                                },
+                                {
+                                    "value": "thousands",
+                                    "displayName": "Thousands"
+                                },
+                                {
+                                    "value": "millions",
+                                    "displayName": "Millions"
+                                },
+                                {
+                                    "value": "billions",
+                                    "displayName": "Billions"
+                                }
+                            ]
+                        }
+                    },
+                    "decimals": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "distance": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "blankText": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "bgShow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "bgColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "bgTransparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "layout": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "single",
+                                    "displayName": "Single line"
+                                },
+                                {
+                                    "value": "multi",
+                                    "displayName": "Multi-line"
+                                }
+                            ]
+                        }
+                    },
+                    "align": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "plotArea": {
+                "properties": {
+                    "color": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "transparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "gridlines": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "color": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "transparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "width": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "style": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "solid",
+                                    "displayName": "Solid"
+                                },
+                                {
+                                    "value": "dashed",
+                                    "displayName": "Dashed"
+                                },
+                                {
+                                    "value": "dotted",
+                                    "displayName": "Dotted"
+                                }
+                            ]
+                        }
+                    },
+                    "ganttLines": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "none",
+                                    "displayName": "None"
+                                },
+                                {
+                                    "value": "horizontal",
+                                    "displayName": "Horizontal"
+                                },
+                                {
+                                    "value": "vertical",
+                                    "displayName": "Vertical"
+                                },
+                                {
+                                    "value": "both",
+                                    "displayName": "Both"
+                                }
+                            ]
+                        }
+                    },
+                    "ganttColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "ganttTransparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "ganttWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "colHeaders": {
+                "properties": {
+                    "fontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "bold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "italic": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "underline": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "background": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "backgroundTransparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "dateFormat": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "d",
+                                    "displayName": "Day"
+                                },
+                                {
+                                    "value": "dm",
+                                    "displayName": "Day and month"
+                                },
+                                {
+                                    "value": "dmy",
+                                    "displayName": "Day, month and year"
+                                }
+                            ]
+                        }
+                    },
+                    "headerGap": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "showCaptions": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "caption1": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "caption2": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "caption3": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "caption4": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "captionHAlign": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "captionColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "captionVAlign": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "top",
+                                    "displayName": "Top"
+                                },
+                                {
+                                    "value": "middle",
+                                    "displayName": "Middle"
+                                },
+                                {
+                                    "value": "bottom",
+                                    "displayName": "Bottom"
+                                }
+                            ]
+                        }
+                    },
+                    "colIcons": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "colIconStyle": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "caret",
+                                    "displayName": "Caret"
+                                },
+                                {
+                                    "value": "box",
+                                    "displayName": "Plus/minus"
+                                }
+                            ]
+                        }
+                    },
+                    "colIconSize": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "colIconGap": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "condOn": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "condColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "iconsOn": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "icon": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "iconSize": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "iconColors": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "weather",
+                                    "displayName": "Weather colors"
+                                },
+                                {
+                                    "value": "single",
+                                    "displayName": "Single color"
+                                }
+                            ]
+                        }
+                    },
+                    "iconColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "iconMatch": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "rowHeaders": {
+                "properties": {
+                    "layout": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "compact",
+                                    "displayName": "Compact"
+                                },
+                                {
+                                    "value": "tabular",
+                                    "displayName": "Tabular"
+                                }
+                            ]
+                        }
+                    },
+                    "fontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "bold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "italic": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "underline": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "background": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "backgroundTransparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "width": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "indent": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "gapAfter": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "labelPad": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "wrap": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "maxLines": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "icons": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "iconStyle": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "caret",
+                                    "displayName": "Caret"
+                                },
+                                {
+                                    "value": "box",
+                                    "displayName": "Plus/minus"
+                                }
+                            ]
+                        }
+                    },
+                    "iconSize": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "iconGap": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "levelWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "levelWidthText": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "levelWidth1": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "levelWidth1Text": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "levelWidth2": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "levelWidth2Text": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "levelWidth3": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "levelWidth3Text": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "levelWidth4": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "levelWidth4Text": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "rowCaption1": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "rowCaption2": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "rowCaption3": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "rowCaption4": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "gantt": {
+                "properties": {
+                    "rowHeight": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "barColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "barTransparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "colorByFirstLevel": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "levelColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "barHeightPct": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "shape": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "bar",
+                                    "displayName": "Bar"
+                                },
+                                {
+                                    "value": "circle",
+                                    "displayName": "Circle"
+                                },
+                                {
+                                    "value": "square",
+                                    "displayName": "Square"
+                                },
+                                {
+                                    "value": "diamond",
+                                    "displayName": "Diamond"
+                                },
+                                {
+                                    "value": "triangle",
+                                    "displayName": "Triangle"
+                                }
+                            ]
+                        }
+                    },
+                    "markerSize": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "connectorPct": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "cornerRadius": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "mergeCells": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "parentBars": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "always",
+                                    "displayName": "Always"
+                                },
+                                {
+                                    "value": "collapsed",
+                                    "displayName": "When collapsed"
+                                },
+                                {
+                                    "value": "never",
+                                    "displayName": "Never"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "cellElements": {
+                "properties": {
+                    "bgOn": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "bgColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "bgTransparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "iconsOn": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "icon": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "iconPosition": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "iconSize": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "iconAuto": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "iconColors": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "weather",
+                                    "displayName": "Weather colors"
+                                },
+                                {
+                                    "value": "single",
+                                    "displayName": "Single color"
+                                }
+                            ]
+                        }
+                    },
+                    "iconColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "highlight": {
+                "properties": {
+                    "color": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "transparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "showKey": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "valueMap": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "valueColor1": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueColor2": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueColor3": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueColor4": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueColor5": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueColor6": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueColor7": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueColor8": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "columns": {
+                "properties": {
+                    "width": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "widthText": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "parentGap": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "freeze": {
+                "properties": {
+                    "freezeRows": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "freezeHeader": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "freezeBg": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "freezeShowEdge": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "freezeEdge": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "freezeEdgeTransparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "freezeEdgeWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "tooltip": {
+                "properties": {
+                    "dateFormat": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "interact": {
+                "properties": {
+                    "enableSelect": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "hoverColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "hoverTransparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "selectColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "selectTransparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "scrollToRow": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "overview": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "type": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "same",
+                                    "displayName": "Same as chart"
+                                },
+                                {
+                                    "value": "line",
+                                    "displayName": "Line"
+                                },
+                                {
+                                    "value": "area",
+                                    "displayName": "Area"
+                                },
+                                {
+                                    "value": "column",
+                                    "displayName": "Column"
+                                }
+                            ]
+                        }
+                    },
+                    "seriesType": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "same",
+                                    "displayName": "Same as chart"
+                                },
+                                {
+                                    "value": "line",
+                                    "displayName": "Line"
+                                },
+                                {
+                                    "value": "area",
+                                    "displayName": "Area"
+                                },
+                                {
+                                    "value": "column",
+                                    "displayName": "Column"
+                                }
+                            ]
+                        }
+                    },
+                    "seriesUseColor": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "seriesColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "lineWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "lineStyle": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "same",
+                                    "displayName": "Same as chart"
+                                },
+                                {
+                                    "value": "solid",
+                                    "displayName": "Solid"
+                                },
+                                {
+                                    "value": "dashed",
+                                    "displayName": "Dashed"
+                                },
+                                {
+                                    "value": "dotted",
+                                    "displayName": "Dotted"
+                                }
+                            ]
+                        }
+                    },
+                    "lineType": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "same",
+                                    "displayName": "Same as chart"
+                                },
+                                {
+                                    "value": "linear",
+                                    "displayName": "Linear"
+                                },
+                                {
+                                    "value": "smooth",
+                                    "displayName": "Smooth"
+                                },
+                                {
+                                    "value": "step",
+                                    "displayName": "Step"
+                                }
+                            ]
+                        }
+                    },
+                    "lineTransparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "colSpacing": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "colTransparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "colRadius": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "selectionColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "selectionTransparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "spaceToChart": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "hlShow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "hlShape": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "circle",
+                                    "displayName": "Circle"
+                                },
+                                {
+                                    "value": "triangle",
+                                    "displayName": "Triangle"
+                                }
+                            ]
+                        }
+                    },
+                    "hlSize": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "hlHighColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "hlLowColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "hlTransparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "hlValue": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "windowColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "windowTransparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "gridlines": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "constantLines": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "highlight": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "captionShow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "captionSeriesColor": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "captionFontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "captionFontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "captionBold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "captionItalic": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "captionUnderline": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "captionColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "captionHAlign": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "center",
+                                    "displayName": "Center"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "captionText": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "yConstantLine": {
+                "displayName": "Y-Axis Constant Line",
+                "objectCategory": 2,
+                "properties": {
+                    "show1": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "value1": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "axis1": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "primary",
+                                    "displayName": "Primary"
+                                },
+                                {
+                                    "value": "secondary",
+                                    "displayName": "Secondary"
+                                }
+                            ]
+                        }
+                    },
+                    "panel1": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "allPanels1": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "color1": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "transparency1": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "style1": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "dashed",
+                                    "displayName": "Dashed"
+                                },
+                                {
+                                    "value": "solid",
+                                    "displayName": "Solid"
+                                },
+                                {
+                                    "value": "dotted",
+                                    "displayName": "Dotted"
+                                }
+                            ]
+                        }
+                    },
+                    "width1": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "label1": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "labelText1": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "labelPosition1": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "show2": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "value2": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "axis2": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "primary",
+                                    "displayName": "Primary"
+                                },
+                                {
+                                    "value": "secondary",
+                                    "displayName": "Secondary"
+                                }
+                            ]
+                        }
+                    },
+                    "panel2": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "allPanels2": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "color2": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "transparency2": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "style2": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "dashed",
+                                    "displayName": "Dashed"
+                                },
+                                {
+                                    "value": "solid",
+                                    "displayName": "Solid"
+                                },
+                                {
+                                    "value": "dotted",
+                                    "displayName": "Dotted"
+                                }
+                            ]
+                        }
+                    },
+                    "width2": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "label2": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "labelText2": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "labelPosition2": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "show3": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "value3": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "axis3": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "primary",
+                                    "displayName": "Primary"
+                                },
+                                {
+                                    "value": "secondary",
+                                    "displayName": "Secondary"
+                                }
+                            ]
+                        }
+                    },
+                    "panel3": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "allPanels3": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "color3": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "transparency3": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "style3": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "dashed",
+                                    "displayName": "Dashed"
+                                },
+                                {
+                                    "value": "solid",
+                                    "displayName": "Solid"
+                                },
+                                {
+                                    "value": "dotted",
+                                    "displayName": "Dotted"
+                                }
+                            ]
+                        }
+                    },
+                    "width3": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "label3": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "labelText3": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "labelPosition3": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "xConstantLine": {
+                "displayName": "X-Axis Constant Line",
+                "objectCategory": 2,
+                "properties": {
+                    "show1": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "value1": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "allPanels1": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "panel1": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "color1": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "transparency1": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "style1": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "dashed",
+                                    "displayName": "Dashed"
+                                },
+                                {
+                                    "value": "solid",
+                                    "displayName": "Solid"
+                                },
+                                {
+                                    "value": "dotted",
+                                    "displayName": "Dotted"
+                                }
+                            ]
+                        }
+                    },
+                    "width1": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "label1": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "labelText1": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "labelPosition1": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "top",
+                                    "displayName": "Top"
+                                },
+                                {
+                                    "value": "bottom",
+                                    "displayName": "Bottom"
+                                }
+                            ]
+                        }
+                    },
+                    "show2": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "value2": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "allPanels2": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "panel2": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "color2": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "transparency2": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "style2": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "dashed",
+                                    "displayName": "Dashed"
+                                },
+                                {
+                                    "value": "solid",
+                                    "displayName": "Solid"
+                                },
+                                {
+                                    "value": "dotted",
+                                    "displayName": "Dotted"
+                                }
+                            ]
+                        }
+                    },
+                    "width2": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "label2": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "labelText2": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "labelPosition2": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "top",
+                                    "displayName": "Top"
+                                },
+                                {
+                                    "value": "bottom",
+                                    "displayName": "Bottom"
+                                }
+                            ]
+                        }
+                    },
+                    "show3": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "value3": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "allPanels3": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "panel3": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "color3": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "transparency3": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "style3": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "dashed",
+                                    "displayName": "Dashed"
+                                },
+                                {
+                                    "value": "solid",
+                                    "displayName": "Solid"
+                                },
+                                {
+                                    "value": "dotted",
+                                    "displayName": "Dotted"
+                                }
+                            ]
+                        }
+                    },
+                    "width3": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "label3": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "labelText3": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "labelPosition3": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "top",
+                                    "displayName": "Top"
+                                },
+                                {
+                                    "value": "bottom",
+                                    "displayName": "Bottom"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "rowState": {
+                "properties": {
+                    "collapsed": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "dataReductionCustomization": {
+                "properties": {
+                    "datesPerLoad": {
+                        "type": {
+                            "numeric": true
+                        },
+                        "suppressFormatPainterCopy": true
+                    },
+                    "eventLimit": {
+                        "type": {
+                            "numeric": true
+                        },
+                        "suppressFormatPainterCopy": true
+                    },
+                    "showWhileLoading": {
+                        "type": {
+                            "bool": true
+                        },
+                        "suppressFormatPainterCopy": true
+                    },
+                    "diagnostics": {
+                        "type": {
+                            "bool": true
+                        },
+                        "suppressFormatPainterCopy": true
+                    }
+                }
+            }
+        },
+        "supportsHighlight": false,
+        "supportsMultiVisualSelection": true,
+        "supportsKeyboardFocus": false,
+        "supportsLandingPage": true,
+        "tooltips": {
+            "supportedTypes": {
+                "default": true
+            },
+            "roles": [
+                "tooltips"
+            ]
+        },
+        "privileges": [],
+        "drilldown": {
+            "roles": [
+                "rows",
+                "columns"
+            ]
+        },
+        "expandCollapse": {
+            "roles": [
+                "columns"
+            ],
+            "addDataViewFlags": {
+                "defaultValue": true
+            }
+        },
+        "sorting": {
+            "default": {}
+        },
+        "dataReductionCustomization": {
+            "matrix": {
+                "rowCount": {
+                    "propertyIdentifier": {
+                        "objectName": "dataReductionCustomization",
+                        "propertyName": "datesPerLoad"
+                    },
+                    "defaultValue": 150
+                },
+                "columnCount": {
+                    "propertyIdentifier": {
+                        "objectName": "dataReductionCustomization",
+                        "propertyName": "eventLimit"
+                    },
+                    "defaultValue": 200
+                }
+            }
+        },
+        "subtotals": {
+            "matrix": {
+                "rowSubtotals": {
+                    "propertyIdentifier": {
+                        "objectName": "subTotals",
+                        "propertyName": "rowSubtotals"
+                    },
+                    "defaultValue": false
+                },
+                "rowSubtotalsPerLevel": {
+                    "propertyIdentifier": {
+                        "objectName": "subTotals",
+                        "propertyName": "perRowLevel"
+                    },
+                    "defaultValue": false
+                },
+                "columnSubtotals": {
+                    "propertyIdentifier": {
+                        "objectName": "subTotals",
+                        "propertyName": "columnSubtotals"
+                    },
+                    "defaultValue": true
+                },
+                "columnSubtotalsPerLevel": {
+                    "propertyIdentifier": {
+                        "objectName": "subTotals",
+                        "propertyName": "perColumnLevel"
+                    },
+                    "defaultValue": false
+                },
+                "levelSubtotalEnabled": {
+                    "propertyIdentifier": {
+                        "objectName": "subTotals",
+                        "propertyName": "levelSubtotalEnabled"
+                    },
+                    "defaultValue": true
+                },
+                "rowSubtotalsType": {
+                    "propertyIdentifier": {
+                        "objectName": "subTotals",
+                        "propertyName": "rowSubtotalsType"
+                    },
+                    "defaultValue": "Top"
+                }
+            }
+        }
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
