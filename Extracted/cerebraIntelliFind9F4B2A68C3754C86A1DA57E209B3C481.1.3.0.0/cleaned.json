@@ -1,0 +1,449 @@
+{
+    "visual": {
+        "name": "cerebraIntelliFind",
+        "displayName": "Cerebra IntelliFind v1.3.0.0",
+        "guid": "cerebraIntelliFind9F4B2A68C3754C86A1DA57E209B3C481",
+        "visualClassName": "Visual",
+        "version": "1.3.0.0",
+        "description": "Smart search, autocomplete, confirmed fuzzy matching and completeness-aware bulk lookup for Power BI.",
+        "supportUrl": "https://cerebra-consulting.com/pbi/",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "Cerebra Consulting Inc.",
+        "email": "pbisupport@cerebra-consulting.com"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {},
+    "capabilities": {
+        "dataRoles": [
+            {
+                "name": "recordId",
+                "displayName": "Record ID",
+                "kind": "Grouping",
+                "description": "Required. A unique text or safe whole-number identifier for each record. Use a composite key if IDs repeat."
+            },
+            {
+                "name": "label",
+                "displayName": "Display label",
+                "kind": "Grouping",
+                "description": "Optional name shown in results. Also searchable."
+            },
+            {
+                "name": "search",
+                "displayName": "Search fields",
+                "kind": "Grouping",
+                "description": "Up to six extra columns to search. Record ID and Display label are already searchable."
+            },
+            {
+                "name": "context",
+                "displayName": "Context fields",
+                "kind": "Grouping",
+                "description": "Up to two fields to distinguish similar results. These fields are displayed but not searched."
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "recordId": {
+                            "min": 1,
+                            "max": 1
+                        },
+                        "label": {
+                            "max": 1
+                        },
+                        "search": {
+                            "max": 6
+                        },
+                        "context": {
+                            "max": 2
+                        }
+                    }
+                ],
+                "table": {
+                    "rows": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "recordId"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "label"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "search"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "context"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "window": {
+                                "count": 10000
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "general": {
+                "displayName": "General",
+                "properties": {
+                    "filter": {
+                        "type": {
+                            "filter": true
+                        }
+                    }
+                }
+            },
+            "searchSettings": {
+                "displayName": "Search Settings",
+                "properties": {
+                    "displayMode": {
+                        "displayName": "Display Mode",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "compact",
+                                    "displayName": "Compact Search"
+                                },
+                                {
+                                    "value": "advanced",
+                                    "displayName": "Advanced Search"
+                                },
+                                {
+                                    "value": "bulk",
+                                    "displayName": "Bulk Lookup"
+                                }
+                            ]
+                        }
+                    },
+                    "matchMode": {
+                        "displayName": "Default matching mode",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "exact",
+                                    "displayName": "Exact"
+                                },
+                                {
+                                    "value": "contains",
+                                    "displayName": "Contains"
+                                },
+                                {
+                                    "value": "startsWith",
+                                    "displayName": "Starts With"
+                                }
+                            ]
+                        }
+                    },
+                    "minChars": {
+                        "displayName": "Minimum search characters",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "debounceMs": {
+                        "displayName": "Typing delay (ms)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "placeholder": {
+                        "displayName": "Search placeholder",
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "theme": {
+                "displayName": "Theme and Text",
+                "properties": {
+                    "mode": {
+                        "displayName": "Theme",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "light",
+                                    "displayName": "Light"
+                                },
+                                {
+                                    "value": "dark",
+                                    "displayName": "Dark"
+                                },
+                                {
+                                    "value": "powerbi",
+                                    "displayName": "Power BI Theme"
+                                }
+                            ]
+                        }
+                    },
+                    "fontFamily": {
+                        "displayName": "Font family",
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "fontSize": {
+                        "displayName": "Font size",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "searchBox": {
+                "displayName": "Search Box",
+                "properties": {
+                    "height": {
+                        "displayName": "Minimum input height",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "radius": {
+                        "displayName": "Corner radius",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "borderWidth": {
+                        "displayName": "Border width",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "showSearchIcon": {
+                        "displayName": "Search icon",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showClearButton": {
+                        "displayName": "Clear search button",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "suggestions": {
+                "displayName": "Suggestions",
+                "properties": {
+                    "maxResults": {
+                        "displayName": "Maximum suggestions",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "visibleRows": {
+                        "displayName": "List height in rows",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "rowHeight": {
+                        "displayName": "Minimum row height",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "fuzzy": {
+                "displayName": "Fuzzy Matching",
+                "properties": {
+                    "enabled": {
+                        "displayName": "Fuzzy matching",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "threshold": {
+                        "displayName": "Minimum similarity (%)",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "highlight": {
+                "displayName": "Match Highlight",
+                "properties": {
+                    "enabled": {
+                        "displayName": "Highlight matched text",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "color": {
+                        "displayName": "Highlight background",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "selection": {
+                "displayName": "Selected Items",
+                "properties": {
+                    "showChips": {
+                        "displayName": "Show selected items",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "maxRows": {
+                        "displayName": "Visible selection rows",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "colors": {
+                "displayName": "Custom Colors",
+                "properties": {
+                    "enabled": {
+                        "displayName": "Use custom colors",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "background": {
+                        "displayName": "Visual background",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "foreground": {
+                        "displayName": "Text",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "inputBackground": {
+                        "displayName": "Input background",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "border": {
+                        "displayName": "Border",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "accent": {
+                        "displayName": "Accent and focus",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "selectedBackground": {
+                        "displayName": "Selected item background",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "selectedText": {
+                        "displayName": "Selected item text",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "messages": {
+                "displayName": "Messages",
+                "properties": {
+                    "empty": {
+                        "displayName": "Empty search message",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "noResults": {
+                        "displayName": "No results message",
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "limits": {
+                "displayName": "Data and Selection Limits",
+                "properties": {
+                    "maxRows": {
+                        "displayName": "Maximum loaded rows",
+                        "description": "A local safety budget. Reaching this limit can make results incomplete.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "maxSelections": {
+                        "displayName": "Maximum selections",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            }
+        },
+        "privileges": [],
+        "supportsKeyboardFocus": true,
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "supportsHighlight": false
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}

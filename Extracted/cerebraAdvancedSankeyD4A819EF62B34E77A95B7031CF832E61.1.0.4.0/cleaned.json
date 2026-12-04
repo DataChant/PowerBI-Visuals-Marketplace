@@ -1,0 +1,983 @@
+{
+    "visual": {
+        "name": "cerebraAdvancedSankey",
+        "displayName": "Cerebra Advanced Sankey v1.0.4.0",
+        "guid": "cerebraAdvancedSankeyD4A819EF62B34E77A95B7031CF832E61",
+        "visualClassName": "Visual",
+        "version": "1.0.4.0",
+        "description": "Interactive network and multistage Sankey flows with proportional widths, return connections, and transparent data validation.",
+        "supportUrl": "https://cerebra-consulting.com/pbi/",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "Cerebra Consulting Inc.",
+        "email": "pbisupport@cerebra-consulting.com"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {},
+    "capabilities": {
+        "dataRoles": [
+            {
+                "name": "source",
+                "displayName": "Source",
+                "kind": "Grouping",
+                "description": "Network Flow: one source column. Leave empty for Multistage Flow."
+            },
+            {
+                "name": "destination",
+                "displayName": "Destination",
+                "kind": "Grouping",
+                "description": "Network Flow: one destination column. Leave empty for Multistage Flow."
+            },
+            {
+                "name": "category",
+                "displayName": "Category",
+                "kind": "Grouping",
+                "description": "Multistage Flow: add 2\u201312 stage columns in path order to this single well. Leave empty for Network Flow."
+            },
+            {
+                "name": "measure",
+                "displayName": "Measure",
+                "kind": "Measure",
+                "requiredTypes": [
+                    {
+                        "numeric": true
+                    }
+                ],
+                "description": "An additive flow measure, for example SUM(Amount)."
+            },
+            {
+                "name": "tooltips",
+                "displayName": "Tooltip fields",
+                "kind": "GroupingOrMeasure",
+                "description": "Optional additional categorical or numeric fields displayed in node and link tooltips."
+            },
+            {
+                "name": "previous",
+                "displayName": "Previous-period measure",
+                "kind": "Measure",
+                "requiredTypes": [
+                    {
+                        "numeric": true
+                    }
+                ],
+                "description": "Optional additive DAX measure evaluated for the previous reporting period. No automatic time shift."
+            },
+            {
+                "name": "target",
+                "displayName": "Target measure",
+                "kind": "Measure",
+                "requiredTypes": [
+                    {
+                        "numeric": true
+                    }
+                ],
+                "description": "Optional additive target DAX measure. Flow widths continue to use Measure."
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "source": {
+                            "max": 1
+                        },
+                        "destination": {
+                            "max": 1
+                        },
+                        "category": {
+                            "max": 12
+                        },
+                        "measure": {
+                            "max": 1
+                        },
+                        "tooltips": {
+                            "max": 10
+                        },
+                        "previous": {
+                            "max": 1
+                        },
+                        "target": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "categorical": {
+                    "categories": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "source"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "destination"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "category"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "tooltips"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "top": {
+                                "count": 10001
+                            }
+                        }
+                    },
+                    "values": {
+                        "select": [
+                            {
+                                "bind": {
+                                    "to": "measure"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "tooltips"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "previous"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "target"
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "flow": {
+                "displayName": "flow",
+                "properties": {
+                    "type": {
+                        "displayName": "Flow type",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "network",
+                                    "displayName": "Network Flow"
+                                },
+                                {
+                                    "value": "multistage",
+                                    "displayName": "Multistage Flow"
+                                }
+                            ]
+                        }
+                    },
+                    "alignment": {
+                        "displayName": "Network alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "left",
+                                    "displayName": "Left aligned"
+                                },
+                                {
+                                    "value": "justify",
+                                    "displayName": "Align sinks right"
+                                }
+                            ]
+                        }
+                    },
+                    "order": {
+                        "displayName": "Node order",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Minimize crossings"
+                                },
+                                {
+                                    "value": "name",
+                                    "displayName": "Name"
+                                },
+                                {
+                                    "value": "value",
+                                    "displayName": "Largest first"
+                                }
+                            ]
+                        }
+                    },
+                    "stageTitles": {
+                        "displayName": "Show stage titles",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "stageTitleSize": {
+                        "displayName": "Font size",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "stageTitleColor": {
+                        "displayName": "Font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "stageTitleFont": {
+                        "displayName": "Font family",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "Segoe UI",
+                                    "displayName": "Segoe UI"
+                                },
+                                {
+                                    "value": "Arial",
+                                    "displayName": "Arial"
+                                },
+                                {
+                                    "value": "Calibri",
+                                    "displayName": "Calibri"
+                                },
+                                {
+                                    "value": "Tahoma",
+                                    "displayName": "Tahoma"
+                                },
+                                {
+                                    "value": "Verdana",
+                                    "displayName": "Verdana"
+                                }
+                            ]
+                        }
+                    },
+                    "orientation": {
+                        "displayName": "Flow orientation",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "horizontal",
+                                    "displayName": "Horizontal"
+                                },
+                                {
+                                    "value": "vertical",
+                                    "displayName": "Vertical"
+                                }
+                            ]
+                        }
+                    },
+                    "manualPositions": {
+                        "displayName": "Allow manual node positioning",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "nodePositions": {
+                        "displayName": "Saved node positions",
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "nodes": {
+                "displayName": "nodes",
+                "properties": {
+                    "colorMode": {
+                        "displayName": "Node colors",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "category",
+                                    "displayName": "Category colors"
+                                },
+                                {
+                                    "value": "single",
+                                    "displayName": "Single color"
+                                },
+                                {
+                                    "value": "rules",
+                                    "displayName": "Data-driven rule"
+                                }
+                            ]
+                        }
+                    },
+                    "color": {
+                        "displayName": "Node color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "width": {
+                        "displayName": "Node width",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "padding": {
+                        "displayName": "Node spacing",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "borderWidth": {
+                        "displayName": "Border thickness",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "borderColor": {
+                        "displayName": "Border color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "opacity": {
+                        "displayName": "Node opacity (%)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "categoryColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "ruleMetric": {
+                        "displayName": "Rule measure",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "value",
+                                    "displayName": "Flow value"
+                                },
+                                {
+                                    "value": "share",
+                                    "displayName": "Share of flow (%)"
+                                },
+                                {
+                                    "value": "rank",
+                                    "displayName": "Rank (1 = largest)"
+                                }
+                            ]
+                        }
+                    },
+                    "ruleOperator": {
+                        "displayName": "Rule condition",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "gt",
+                                    "displayName": "Greater than"
+                                },
+                                {
+                                    "value": "lt",
+                                    "displayName": "Less than"
+                                },
+                                {
+                                    "value": "eq",
+                                    "displayName": "Equals"
+                                },
+                                {
+                                    "value": "between",
+                                    "displayName": "Within range (inclusive)"
+                                }
+                            ]
+                        }
+                    },
+                    "ruleThreshold": {
+                        "displayName": "Rule threshold",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "ruleUpper": {
+                        "displayName": "Rule upper bound",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "ruleColor": {
+                        "displayName": "Matching color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "ruleOtherwise": {
+                        "displayName": "Other color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "links": {
+                "displayName": "links",
+                "properties": {
+                    "colorMode": {
+                        "displayName": "Link colors",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "source",
+                                    "displayName": "Source"
+                                },
+                                {
+                                    "value": "destination",
+                                    "displayName": "Destination"
+                                },
+                                {
+                                    "value": "gradient",
+                                    "displayName": "Source to destination"
+                                },
+                                {
+                                    "value": "single",
+                                    "displayName": "Single color"
+                                },
+                                {
+                                    "value": "rules",
+                                    "displayName": "Data-driven rule"
+                                }
+                            ]
+                        }
+                    },
+                    "color": {
+                        "displayName": "Link color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "opacity": {
+                        "displayName": "Link opacity (%)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "curvature": {
+                        "displayName": "Curvature",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "sourceColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "destinationColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "gradientStart": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "gradientEnd": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "ruleMetric": {
+                        "displayName": "Rule measure",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "value",
+                                    "displayName": "Flow value"
+                                },
+                                {
+                                    "value": "share",
+                                    "displayName": "Share of flow (%)"
+                                },
+                                {
+                                    "value": "rank",
+                                    "displayName": "Rank (1 = largest)"
+                                }
+                            ]
+                        }
+                    },
+                    "ruleOperator": {
+                        "displayName": "Rule condition",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "gt",
+                                    "displayName": "Greater than"
+                                },
+                                {
+                                    "value": "lt",
+                                    "displayName": "Less than"
+                                },
+                                {
+                                    "value": "eq",
+                                    "displayName": "Equals"
+                                },
+                                {
+                                    "value": "between",
+                                    "displayName": "Within range (inclusive)"
+                                }
+                            ]
+                        }
+                    },
+                    "ruleThreshold": {
+                        "displayName": "Rule threshold",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "ruleUpper": {
+                        "displayName": "Rule upper bound",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "ruleColor": {
+                        "displayName": "Matching color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "ruleOtherwise": {
+                        "displayName": "Other color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "labels": {
+                "displayName": "labels",
+                "properties": {
+                    "show": {
+                        "displayName": "Show labels",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontSize": {
+                        "displayName": "Font size",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "color": {
+                        "displayName": "Font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "fontFamily": {
+                        "displayName": "Font family",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "Segoe UI",
+                                    "displayName": "Segoe UI"
+                                },
+                                {
+                                    "value": "Arial",
+                                    "displayName": "Arial"
+                                },
+                                {
+                                    "value": "Calibri",
+                                    "displayName": "Calibri"
+                                },
+                                {
+                                    "value": "Tahoma",
+                                    "displayName": "Tahoma"
+                                },
+                                {
+                                    "value": "Verdana",
+                                    "displayName": "Verdana"
+                                }
+                            ]
+                        }
+                    },
+                    "showValues": {
+                        "displayName": "Show node values",
+                        "description": "Displays max(inflow, outflow); unbalanced flows are explained in tooltips.",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "displayUnits": {
+                        "displayName": "Display units",
+                        "description": "Node labels only. Auto uses one scale for all nodes. Percentage measures are not abbreviated.",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "none",
+                                    "displayName": "None"
+                                },
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto"
+                                },
+                                {
+                                    "value": "thousands",
+                                    "displayName": "Thousands"
+                                },
+                                {
+                                    "value": "millions",
+                                    "displayName": "Millions"
+                                },
+                                {
+                                    "value": "billions",
+                                    "displayName": "Billions"
+                                },
+                                {
+                                    "value": "trillions",
+                                    "displayName": "Trillions"
+                                }
+                            ]
+                        }
+                    },
+                    "orientation": {
+                        "displayName": "Label orientation",
+                        "description": "Node captions and values: Auto, Horizontal or 90-degree Vertical. Horizontal is the default.",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto"
+                                },
+                                {
+                                    "value": "horizontal",
+                                    "displayName": "Horizontal"
+                                },
+                                {
+                                    "value": "vertical",
+                                    "displayName": "Vertical"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "tooltips": {
+                "displayName": "tooltips",
+                "properties": {
+                    "enabled": {
+                        "displayName": "Enable tooltips",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "canvas": {
+                "displayName": "canvas",
+                "properties": {
+                    "background": {
+                        "displayName": "Background",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "title": {
+                "displayName": "title",
+                "properties": {
+                    "text": {
+                        "displayName": "Header title text",
+                        "description": "Leave blank to use the selected Flow Type. Does not change the native General title.",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "fontSize": {
+                        "displayName": "Font size",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "color": {
+                        "displayName": "Font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "fontFamily": {
+                        "displayName": "Font family",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "Segoe UI",
+                                    "displayName": "Segoe UI"
+                                },
+                                {
+                                    "value": "Arial",
+                                    "displayName": "Arial"
+                                },
+                                {
+                                    "value": "Calibri",
+                                    "displayName": "Calibri"
+                                },
+                                {
+                                    "value": "Tahoma",
+                                    "displayName": "Tahoma"
+                                },
+                                {
+                                    "value": "Verdana",
+                                    "displayName": "Verdana"
+                                }
+                            ]
+                        }
+                    },
+                    "summarySize": {
+                        "displayName": "Font size",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "summaryColor": {
+                        "displayName": "Font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "summaryFont": {
+                        "displayName": "Font family",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "Segoe UI",
+                                    "displayName": "Segoe UI"
+                                },
+                                {
+                                    "value": "Arial",
+                                    "displayName": "Arial"
+                                },
+                                {
+                                    "value": "Calibri",
+                                    "displayName": "Calibri"
+                                },
+                                {
+                                    "value": "Tahoma",
+                                    "displayName": "Tahoma"
+                                },
+                                {
+                                    "value": "Verdana",
+                                    "displayName": "Verdana"
+                                }
+                            ]
+                        }
+                    },
+                    "buttonSize": {
+                        "displayName": "Button size (px)",
+                        "description": "Minimum button height. Width follows the label; a larger font can increase height to avoid clipping.",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "buttonFontSize": {
+                        "displayName": "Label font size",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "buttonText": {
+                        "displayName": "Button label text",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "buttonBackground": {
+                        "displayName": "Button background color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "showLinkLabels": {
+                        "displayName": "Show Flow Labels",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "linkLabelSize": {
+                        "displayName": "Font size",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "linkLabelColor": {
+                        "displayName": "Font color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "linkLabelFont": {
+                        "displayName": "Font family",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "Segoe UI",
+                                    "displayName": "Segoe UI"
+                                },
+                                {
+                                    "value": "Arial",
+                                    "displayName": "Arial"
+                                },
+                                {
+                                    "value": "Calibri",
+                                    "displayName": "Calibri"
+                                },
+                                {
+                                    "value": "Tahoma",
+                                    "displayName": "Tahoma"
+                                },
+                                {
+                                    "value": "Verdana",
+                                    "displayName": "Verdana"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "comparison": {
+                "displayName": "Comparisons",
+                "properties": {
+                    "mode": {
+                        "displayName": "Comparison",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "off",
+                                    "displayName": "Off"
+                                },
+                                {
+                                    "value": "previous",
+                                    "displayName": "Previous-period measure"
+                                },
+                                {
+                                    "value": "target",
+                                    "displayName": "Target measure"
+                                }
+                            ]
+                        }
+                    },
+                    "showLabels": {
+                        "displayName": "Show comparison in link labels",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showPercent": {
+                        "displayName": "Show percentage variance",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            }
+        },
+        "supportsHighlight": true,
+        "supportsKeyboardFocus": true,
+        "supportsMultiVisualSelection": true,
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "tooltips": {
+            "supportedTypes": {
+                "default": true,
+                "canvas": true
+            },
+            "roles": [
+                "tooltips"
+            ],
+            "supportEnhancedTooltips": true
+        },
+        "privileges": []
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
