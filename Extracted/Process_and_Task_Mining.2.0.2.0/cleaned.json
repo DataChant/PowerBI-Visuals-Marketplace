@@ -1,0 +1,627 @@
+{
+    "visual": {
+        "name": "oh-task-process-and-task-mining",
+        "displayName": "Optimus Hive: Process and Task Mining",
+        "guid": "Process_and_Task_Mining",
+        "visualClassName": "Visual",
+        "version": "2.0.2.0",
+        "description": "Optimius Hive Power BI visualization to represent the business variations of processes & task using activity & event logs",
+        "supportUrl": "https://optimushive.com/support/",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "AI Transitioning LLC",
+        "email": "sales@optimushive.com"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {},
+    "capabilities": {
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "dataRoles": [
+            {
+                "displayName": "Case Identifier",
+                "kind": "Grouping",
+                "name": "CaseID"
+            },
+            {
+                "displayName": "Solution (optional)",
+                "kind": "Grouping",
+                "name": "Solution"
+            },
+            {
+                "displayName": "Activity",
+                "kind": "Grouping",
+                "name": "Activity"
+            },
+            {
+                "displayName": "Start-Timestamp",
+                "kind": "Grouping",
+                "name": "Start"
+            },
+            {
+                "displayName": "End-Timestamp (Optional)",
+                "kind": "Grouping",
+                "name": "End"
+            },
+            {
+                "displayName": "Order by (Optional)",
+                "kind": "Grouping",
+                "name": "Order"
+            },
+            {
+                "displayName": "Cost (Optional)",
+                "kind": "Grouping",
+                "name": "Cost",
+                "requiredTypes": [
+                    {
+                        "numeric": true
+                    }
+                ]
+            }
+        ],
+        "objects": {
+            "general": {
+                "displayName": "General",
+                "displayNameKey": "formattingGeneral",
+                "properties": {
+                    "filter": {
+                        "type": {
+                            "filter": true
+                        }
+                    },
+                    "formatString": {
+                        "type": {
+                            "formatting": {
+                                "formatString": true
+                            }
+                        }
+                    }
+                }
+            },
+            "GraphLayout": {
+                "displayName": "Graph Layout",
+                "description": "Modify Graph Layout Options",
+                "properties": {
+                    "GraphFlow": {
+                        "displayName": "Graph Flow",
+                        "description": "Graph Flow options",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Top-Bottom",
+                                    "value": "TB"
+                                },
+                                {
+                                    "displayName": "Left-Right",
+                                    "value": "LR"
+                                },
+                                {
+                                    "displayName": "Bottom-Top",
+                                    "value": "BT"
+                                },
+                                {
+                                    "displayName": "Right-Left",
+                                    "value": "RL"
+                                }
+                            ]
+                        }
+                    },
+                    "DataRows": {
+                        "displayName": "Rows of Data",
+                        "description": "Number of rows of data to process",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Unlimited",
+                                    "value": "UL"
+                                },
+                                {
+                                    "displayName": "1,000",
+                                    "value": "1000"
+                                },
+                                {
+                                    "displayName": "10,000",
+                                    "value": "10000"
+                                },
+                                {
+                                    "displayName": "30,000",
+                                    "value": "30000"
+                                },
+                                {
+                                    "displayName": "50,000",
+                                    "value": "50000"
+                                }
+                            ]
+                        }
+                    },
+                    "DurationUnits": {
+                        "displayName": "Duration Units",
+                        "description": "Duration Units",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Sec",
+                                    "value": "Sec"
+                                },
+                                {
+                                    "displayName": "Min",
+                                    "value": "Min"
+                                },
+                                {
+                                    "displayName": "Hrs",
+                                    "value": "Hrs"
+                                },
+                                {
+                                    "displayName": "Days",
+                                    "value": "Days"
+                                },
+                                {
+                                    "displayName": "Weeks",
+                                    "value": "Weeks"
+                                },
+                                {
+                                    "displayName": "Months",
+                                    "value": "Months"
+                                },
+                                {
+                                    "displayName": "Quarters",
+                                    "value": "Quarters"
+                                },
+                                {
+                                    "displayName": "Years",
+                                    "value": "Years"
+                                }
+                            ]
+                        }
+                    },
+                    "DurationUnitsDec": {
+                        "displayName": "Duration Units Dec. Places",
+                        "description": "Duration Units Decimal Places",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "0",
+                                    "value": "0"
+                                },
+                                {
+                                    "displayName": "1",
+                                    "value": "1"
+                                },
+                                {
+                                    "displayName": "2",
+                                    "value": "2"
+                                },
+                                {
+                                    "displayName": "3",
+                                    "value": "3"
+                                },
+                                {
+                                    "displayName": "4",
+                                    "value": "4"
+                                },
+                                {
+                                    "displayName": "5",
+                                    "value": "5"
+                                }
+                            ]
+                        }
+                    },
+                    "VarPercent": {
+                        "displayName": "% of Variants",
+                        "description": "The Persentage of top variants to render initially",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "currency": {
+                        "displayName": "Currency",
+                        "description": "Symbol Displayed for Currency",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Dollar",
+                                    "value": "dollar"
+                                },
+                                {
+                                    "displayName": "Euro",
+                                    "value": "euro"
+                                },
+                                {
+                                    "displayName": "Indian Rupee",
+                                    "value": "irupee"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "ActivityStep": {
+                "displayName": "Activity Data Summary",
+                "description": "Activity Data Summary",
+                "properties": {
+                    "textcolor": {
+                        "displayName": "Text Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "minbackgroundcolor": {
+                        "displayName": "Min. Background Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "maxbackgroundcolor": {
+                        "displayName": "Max. Background Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "bordercolor": {
+                        "displayName": "Border Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "steppedLayoutIndentation": {
+                        "displayName": "Border Radius",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "sumduration": {
+                        "displayName": "Total Duration",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "meanduration": {
+                        "displayName": "Average Duration",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "maxduration": {
+                        "displayName": "Max Duration",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "totalcost": {
+                        "displayName": "Total Cost",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "meancost": {
+                        "displayName": "Average Cost",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "mincost": {
+                        "displayName": "Min Cost",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "maxcost": {
+                        "displayName": "Max Cost",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontSize": {
+                        "displayName": "Step Font Size",
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "outlineWeight": {
+                        "displayName": "Vertical Spacing",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "iconcolor": {
+                        "displayName": "Icon Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "maxwidth": {
+                        "displayName": "Max. Width (px)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "horizontalspacing": {
+                        "displayName": "Horizontal Spacing (px)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "verticalspacing": {
+                        "displayName": "Vertical Spacing (px)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "horizontallinespacing": {
+                        "displayName": "Line Spacing (%)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "verticallinespacing": {
+                        "displayName": "Line Spacing (%)",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "pathsettings": {
+                "displayName": "Path Settings",
+                "properties": {
+                    "mincolor": {
+                        "displayName": "Min. Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "maxcolor": {
+                        "displayName": "Max. Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "outlineweight": {
+                        "displayName": "Min. Thickness",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "gridVerticalweight": {
+                        "displayName": "Max. Thickness",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "endpoints": {
+                "displayName": "Endpoints Settings",
+                "properties": {
+                    "startcolor": {
+                        "displayName": "Start Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "startcolorborder": {
+                        "displayName": "Start Border Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "startcolortext": {
+                        "displayName": "Start Text Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "endcolor": {
+                        "displayName": "End Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "endcolorborder": {
+                        "displayName": "End Border Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "endcolortext": {
+                        "displayName": "End Text Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "countbox": {
+                "displayName": "Count Box",
+                "properties": {
+                    "show": {
+                        "displayName": "Show",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "countbgcolor": {
+                        "displayName": "Count Background Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "countbordercolor": {
+                        "displayName": "Count Border Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "counttextcolor": {
+                        "displayName": "Count Text Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "license": {
+                "displayName": "License",
+                "description": "Enter your Optimus Hive License Key to unlock full functionality",
+                "properties": {
+                    "licenseKey": {
+                        "displayName": "License Key",
+                        "description": "Optimus Hive License Key (e.g. OHIVE-YYYYMMDD-XXXX-XXXX)",
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            }
+        },
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "CaseID": {
+                            "max": 1
+                        },
+                        "Activity": {
+                            "max": 1
+                        },
+                        "Solution": {
+                            "max": 1
+                        },
+                        "Order": {
+                            "max": 1
+                        },
+                        "Cost": {
+                            "max": 1
+                        },
+                        "Start": {
+                            "max": 1
+                        },
+                        "End": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "table": {
+                    "rows": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "CaseID"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "Activity"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "Solution"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "Start"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "End"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "Cost"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "Order"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "window": {
+                                "count": 30000
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "privileges": []
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}

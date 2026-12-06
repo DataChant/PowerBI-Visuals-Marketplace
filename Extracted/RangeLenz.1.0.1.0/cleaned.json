@@ -1,0 +1,676 @@
+{
+    "visual": {
+        "name": "RangeLenz",
+        "displayName": "RangeLenz",
+        "guid": "RangeLenz",
+        "visualClassName": "Visual",
+        "version": "1.0.1.0",
+        "description": "RangeLenz time-range chart visual by Optimus Hive",
+        "supportUrl": "https://optimushive.com",
+        "gitHubUrl": "https://github.com/michaelotx/PowerBi-RangeLenz"
+    },
+    "author": {
+        "name": "Optimus Hive",
+        "email": "info@optimushive.com"
+    },
+    "apiVersion": "5.10.0",
+    "style": "style/visual.less",
+    "stringResources": {},
+    "capabilities": {
+        "dataRoles": [
+            {
+                "displayName": "Date",
+                "name": "Times",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Value",
+                "name": "Values",
+                "kind": "Measure"
+            },
+            {
+                "name": "Series",
+                "kind": "Grouping",
+                "displayName": "Bar Category (optional)",
+                "requiredTypes": [
+                    {
+                        "text": true
+                    }
+                ],
+                "preferredTypes": [
+                    {
+                        "text": true
+                    }
+                ]
+            },
+            {
+                "displayName": "Objective (optional)",
+                "name": "Objective",
+                "kind": "Measure"
+            }
+        ],
+        "objects": {
+            "general": {
+                "displayName": "General",
+                "properties": {
+                    "filter": {
+                        "type": {
+                            "filter": true
+                        }
+                    },
+                    "formatString": {
+                        "type": {
+                            "formatting": {
+                                "formatString": true
+                            }
+                        }
+                    }
+                }
+            },
+            "chartType": {
+                "displayName": "Chart Type",
+                "properties": {
+                    "lineChart": {
+                        "displayName": "Line",
+                        "description": "Off = Bar Chart, On = Line Chart",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "lineControls": {
+                "displayName": "Line Controls",
+                "properties": {
+                    "lineWidth": {
+                        "displayName": "Line Width",
+                        "description": "Stroke width of the line",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "lineColor": {
+                        "displayName": "Line Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "fillColorEnabled": {
+                        "displayName": "Fill Color Enabled",
+                        "description": "Enable area fill under the line",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fillColor": {
+                        "displayName": "Fill Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "dataPoint": {
+                "displayName": "Bar Controls",
+                "properties": {
+                    "reverseBars": {
+                        "displayName": "Reverse Bar Order",
+                        "description": "If true, the bar display order will be reversed",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "barWidth": {
+                        "displayName": "Bar Width",
+                        "description": "The size of the bars",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "colorMode": {
+                        "displayName": "Color Mode",
+                        "description": "Select color Mode Category Items / Gradient",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "1",
+                                    "displayName": "Category Items"
+                                },
+                                {
+                                    "value": "2",
+                                    "displayName": "Gradient"
+                                }
+                            ]
+                        }
+                    },
+                    "defaultColor": {
+                        "displayName": "Default color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "startColor": {
+                        "displayName": "Start color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "endColor": {
+                        "displayName": "End color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "startValue": {
+                        "displayName": "Start Value",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "endValue": {
+                        "displayName": "End Value",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "showLegends": {
+                        "displayName": "Legend",
+                        "description": "If true, Legends will be displayed",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "FontSize": {
+                        "displayName": "Font Size",
+                        "description": "Font Size of Legends",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "Position": {
+                        "displayName": "Position",
+                        "description": "The position of Legends",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "1",
+                                    "displayName": "Above"
+                                },
+                                {
+                                    "value": "2",
+                                    "displayName": "Below"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "yAxis": {
+                "displayName": "Y-Axis",
+                "properties": {
+                    "showYAxis": {
+                        "displayName": "Show",
+                        "description": "If true, the Y-Axis will be displayed",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "defaultColor": {
+                        "displayName": "Label color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "yAxisPosition": {
+                        "displayName": "Position",
+                        "description": "The position of the Y-Axis",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "1",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "2",
+                                    "displayName": "Right"
+                                },
+                                {
+                                    "value": "3",
+                                    "displayName": "Both"
+                                }
+                            ]
+                        }
+                    },
+                    "objectiveLineDisplay": {
+                        "displayName": "Objective Line",
+                        "description": "If true, then Objective Line will be displayed",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "objectiveSource": {
+                        "displayName": "Objective Source",
+                        "description": "Choose Fixed Value or calculate Objective from Data",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "fixed",
+                                    "displayName": "Fixed Value"
+                                },
+                                {
+                                    "value": "dataField",
+                                    "displayName": "Data Field (Objective Well)"
+                                },
+                                {
+                                    "value": "average",
+                                    "displayName": "Data Average"
+                                },
+                                {
+                                    "value": "median",
+                                    "displayName": "Data Median"
+                                },
+                                {
+                                    "value": "min",
+                                    "displayName": "Data Minimum"
+                                },
+                                {
+                                    "value": "max",
+                                    "displayName": "Data Maximum"
+                                }
+                            ]
+                        }
+                    },
+                    "objectiveDataAggregation": {
+                        "displayName": "Data Field Aggregation",
+                        "description": "How to aggregate the Objective data field",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "average",
+                                    "displayName": "Average"
+                                },
+                                {
+                                    "value": "max",
+                                    "displayName": "Maximum"
+                                },
+                                {
+                                    "value": "min",
+                                    "displayName": "Minimum"
+                                },
+                                {
+                                    "value": "median",
+                                    "displayName": "Median"
+                                },
+                                {
+                                    "value": "sum",
+                                    "displayName": "Sum"
+                                },
+                                {
+                                    "value": "last",
+                                    "displayName": "Latest"
+                                }
+                            ]
+                        }
+                    },
+                    "objectiveLineValue": {
+                        "displayName": "Objective Value",
+                        "description": "The value of objective Line",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "objectiveLinecolor": {
+                        "displayName": "Objective Line Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "objectiveRangeDisplay": {
+                        "displayName": "Objective Range (Above / Below)",
+                        "description": "Show Above and Below Objective lines and range",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "objectiveRangeMode": {
+                        "displayName": "Range Calculation",
+                        "description": "How Above and Below Objective values are calculated",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "offset",
+                                    "displayName": "Offset (+/- from Objective)"
+                                },
+                                {
+                                    "value": "percent",
+                                    "displayName": "Percentage (% from Objective)"
+                                },
+                                {
+                                    "value": "fixed",
+                                    "displayName": "Exact Values (Above & Below)"
+                                }
+                            ]
+                        }
+                    },
+                    "aboveObjectiveValue": {
+                        "displayName": "Above Objective Value",
+                        "description": "Upper objective threshold or offset above objective",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "aboveObjectiveColor": {
+                        "displayName": "Above Objective Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "belowObjectiveValue": {
+                        "displayName": "Below Objective Value",
+                        "description": "Lower objective threshold or offset below objective",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "belowObjectiveColor": {
+                        "displayName": "Below Objective Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "objectiveRangeShade": {
+                        "displayName": "Shade Objective Range",
+                        "description": "Shade the band between Above and Below Objective",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "objectiveRangeShadeColor": {
+                        "displayName": "Range Shade Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "valueLineDisplay": {
+                        "displayName": "Value Lines",
+                        "description": "If true, then value Lines will be displayed",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "valueLineColor": {
+                        "displayName": "Value Line Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "xAxis": {
+                "displayName": "X-Axis",
+                "properties": {
+                    "showXAxis": {
+                        "displayName": "Show",
+                        "description": "If true, the X-Axis will be displayed",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "defaultColor": {
+                        "displayName": "Label color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "xAxisPosition": {
+                        "displayName": "Position",
+                        "description": "The position of the X-Axis",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "1",
+                                    "displayName": "Bottom"
+                                },
+                                {
+                                    "value": "2",
+                                    "displayName": "Top"
+                                },
+                                {
+                                    "value": "3",
+                                    "displayName": "Both"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "quickset": {
+                "displayName": "Quickset",
+                "properties": {
+                    "show": {
+                        "displayName": "Show",
+                        "description": "Show or hide Quick Set options",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "quickSetBase": {
+                        "displayName": "Quick Set Base",
+                        "description": "Base selection to add/subtract from",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "1",
+                                    "displayName": "Start Selection"
+                                },
+                                {
+                                    "value": "2",
+                                    "displayName": "End Selection"
+                                }
+                            ]
+                        }
+                    },
+                    "position": {
+                        "displayName": "Position",
+                        "description": "Position of Quick Set bar",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "1",
+                                    "displayName": "Above"
+                                },
+                                {
+                                    "value": "2",
+                                    "displayName": "Below"
+                                }
+                            ]
+                        }
+                    },
+                    "all": {
+                        "displayName": "All",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "oneYear": {
+                        "displayName": "1Y",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "ytd": {
+                        "displayName": "YTD",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "sixMonths": {
+                        "displayName": "6M",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "threeMonths": {
+                        "displayName": "3M",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "oneMonth": {
+                        "displayName": "1M",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "oneWeek": {
+                        "displayName": "1W",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "oneDay": {
+                        "displayName": "1D",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "oneHour": {
+                        "displayName": "1H",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "license": {
+                "displayName": "License",
+                "properties": {
+                    "licenseKey": {
+                        "displayName": "License Key",
+                        "description": "Enter your Optimus Hive license key to unlock full features (or purchase via Microsoft AppSource)",
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            }
+        },
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "Times": {
+                            "max": 1
+                        },
+                        "Series": {
+                            "max": 1
+                        },
+                        "Values": {
+                            "max": 1
+                        },
+                        "Objective": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "categorical": {
+                    "categories": {
+                        "for": {
+                            "in": "Times"
+                        },
+                        "dataReductionAlgorithm": {
+                            "sample": {}
+                        }
+                    },
+                    "values": {
+                        "group": {
+                            "by": "Series",
+                            "select": [
+                                {
+                                    "for": {
+                                        "in": "Values"
+                                    }
+                                },
+                                {
+                                    "for": {
+                                        "in": "Objective"
+                                    }
+                                }
+                            ],
+                            "dataReductionAlgorithm": {
+                                "top": {}
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "sorting": {
+            "default": {}
+        },
+        "tooltips": {
+            "supportedTypes": {
+                "default": true,
+                "canvas": true
+            }
+        },
+        "supportsLandingPage": true,
+        "supportsKeyboardFocus": true,
+        "supportsSynchronizingFilterState": true,
+        "supportsMultiVisualSelection": true,
+        "privileges": []
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}

@@ -1,0 +1,961 @@
+{
+    "visual": {
+        "name": "codexVarianceWaterfall",
+        "displayName": "Codex Variance Waterfall",
+        "guid": "codexVarianceWaterfallC1D2E3F4A5B6C7D8E9F0A1B2C3D4E5F6",
+        "visualClassName": "Visual",
+        "version": "1.0.0.23",
+        "description": "Variance waterfall showing forecast-to-actual decomposition with cumulative running totals.",
+        "supportUrl": "https://nexuscodex.nexus/support",
+        "gitHubUrl": "https://github.com/Nexus-Codex-pbi/codex-variance-waterfall"
+    },
+    "author": {
+        "name": "Nexus Codex",
+        "email": "support@nexuscodex.nexus"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {
+        "en-US": {
+            "Visual_Short_Description": "Variance waterfall showing forecast-to-actual decomposition with cumulative running totals.",
+            "Visual_Long_Description": "Vertical and horizontal waterfall charts with start value, per-category variance bars, connector lines, and end totals. Sort by variance, category, or absolute value.",
+            "Role_Category": "Category",
+            "Role_StartValue": "Start Value",
+            "Role_Variance": "Variance",
+            "Empty_Title": "Add Category, Start Value, and Variance fields to build the waterfall.",
+            "Empty_NoOpening": "Start Value has no numeric opening balance for this selection \u2014 the waterfall cannot be based.",
+            "Overflow_Other": "Other",
+            "SM_State_PanelOff": "Small multiples are turned off, so the Panel field is not drawn.",
+            "SM_Hint_PanelOff": "Turn on Small multiples in the format pane to draw one bridge per Panel value, or remove the Panel field.",
+            "SM_Blank": "(Blank)",
+            "SM_Empty_Text": "(Empty text)",
+            "SM_State_NoRoom": "Too small to show the panels. Enlarge the visual or use smaller text.",
+            "SM_Note_Independent": "Independent scales: each panel has its own scale, so compare shapes, not bar lengths.",
+            "SM_Note_Shared": "Shared scale: bar lengths are comparable across panels.",
+            "SM_Hint_Overflow": "Raise Max panels in the format pane, or sum the rest into Other when the values add up.",
+            "SM_Panel_NoOpening": "No numeric opening balance for this panel.",
+            "SM_Panel_Inconsistent": "Start Value differs within this panel, so it has no single opening balance.",
+            "SM_Panel_Overflow": "Totals in this panel are too large to draw.",
+            "SM_Panel_OtherIncomplete": "Not summed: a hidden panel has no valid opening balance.",
+            "SM_Panel_Partial": "Some rows have no numeric value; totals are partial.",
+            "SM_Own_Scale": "own scale",
+            "SM_Tip_Panel": "Panel",
+            "SM_Tip_Folded": "Steps in Other",
+            "SM_Tip_NoValue": "No numeric value",
+            "SM_Tip_Change": "Change",
+            "SM_Tip_Note": "Note",
+            "SM_Tip_Partial": "An earlier step has no numeric value; this level is partial",
+            "Role_Panel": "Panel",
+            "Segment_Notice_Panels": "Partial data: more rows exist than this visual received, so panel totals cover only the rows received.",
+            "SM_Key_Baseline": "Bars show the running level after each driver; the line is the opening. The last bar is the closing, coloured by its direction from the opening.",
+            "SM_Panel_OtherOrder": "Not summed: the hidden panels list their steps in different orders.",
+            "SM_Panel_TooSmall": "Values are too small to show at this precision.",
+            "SM_Tip_PartialMark": " (partial)",
+            "SM_Tip_Missing": "Some rows in this panel have no numeric value",
+            "SM_Tip_Truncated": "more rows exist than this visual received",
+            "SM_Tip_Covered": "{0} of {1} summed panels have this step",
+            "SM_Key_Baseline_HC": "Bars show the running level after each driver; the dashed line is the opening. The solid bar is the closing; hatched bars are below the opening.",
+            "SM_Note_Shared_Except": "Shared scale: bar lengths are comparable across panels, except panels marked \"{0}\".",
+            "SM_Note_Summed": "{0} panels summed into Other (additive values).",
+            "SM_Note_Summed_One": "1 panel summed into Other (additive values).",
+            "SM_Note_NotSummed": "{0} panels over the limit could not be summed (see Other).",
+            "SM_Note_NotSummed_One": "1 panel over the limit could not be summed (see Other).",
+            "SM_Summary_Partial": "{0} to {1}, {2}, partial totals",
+            "SM_Kind_Number": "(number)",
+            "SM_Kind_Text": "(text)",
+            "SM_Kind_Boolean": "(true/false)",
+            "SM_Kind_Date": "(date)",
+            "SM_Kind_Other": "(value)",
+            "SM_Summary": "{0} to {1}, {2}",
+            "SM_Note_NotShown": "{0} of {1} panels not shown (Max panels {2}).",
+            "SM_Note_Omitted": "{0} rows omitted: no numeric value, so totals are partial.",
+            "SM_Note_Omitted_One": "1 row omitted: no numeric value, so totals are partial.",
+            "SM_Other_Panels": "{0} ({1} panels)",
+            "SM_Hidden_Steps": "{0} more steps not drawn; the header shows the full change.",
+            "SM_Hidden_Steps_One": "1 more step not drawn; the header shows the full change.",
+            "SM_Closing_Caption": "= {0}",
+            "SM_Panel_Group": "{0}: {1}",
+            "SM_Select_Panel": "Select panel {0}",
+            "SM_Sub_Range": "{0} \u2192 {1}",
+            "SM_Tip_Opening": "Opening",
+            "SM_Tip_Closing": "Closing",
+            "SM_Panel_PartialCoverage": "Not every summed panel has every step, so totals are partial.",
+            "SM_Names_InTooltip": "Step names are in each bar's tooltip.",
+            "SM_Scroll_Cue": "Scroll to see every panel.",
+            "SM_Compact_Key": "Too short to draw the bars: each panel shows its opening \u2192 closing and its net.",
+            "Pad_Card": "Content padding",
+            "Pad_Top": "Top",
+            "Pad_Right": "Right",
+            "Pad_Bottom": "Bottom",
+            "Pad_Left": "Left"
+        }
+    },
+    "capabilities": {
+        "dataRoles": [
+            {
+                "displayName": "Category",
+                "name": "category",
+                "kind": "Grouping",
+                "description": "Breakdown dimension (e.g. BatteryCode or Beat)"
+            },
+            {
+                "displayName": "Start Value",
+                "name": "startValue",
+                "kind": "Measure",
+                "description": "Opening total (e.g. forecast qty)"
+            },
+            {
+                "displayName": "Variance",
+                "name": "variance",
+                "kind": "Measure",
+                "description": "Per-category variance amount"
+            },
+            {
+                "displayName": "Panel",
+                "name": "panel",
+                "kind": "Grouping",
+                "description": "Small multiples: one bridge per value (e.g. Region)"
+            }
+        ],
+        "objects": {
+            "licence": {
+                "displayName": "Licence",
+                "properties": {
+                    "key": {
+                        "displayName": "Suite key",
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "waterfallSettings": {
+                "properties": {
+                    "positiveColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        },
+                        "displayName": "Positive Color"
+                    },
+                    "negativeColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        },
+                        "displayName": "Negative Color"
+                    },
+                    "totalColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        },
+                        "displayName": "Total Color"
+                    },
+                    "connectorLine": {
+                        "type": {
+                            "bool": true
+                        },
+                        "displayName": "Connector Line"
+                    },
+                    "connectorColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        },
+                        "displayName": "Connector Color"
+                    },
+                    "showEndTotal": {
+                        "type": {
+                            "bool": true
+                        },
+                        "displayName": "Show End Total"
+                    },
+                    "startLabel": {
+                        "type": {
+                            "text": true
+                        },
+                        "displayName": "Start Label"
+                    },
+                    "endLabel": {
+                        "type": {
+                            "text": true
+                        },
+                        "displayName": "End Label"
+                    },
+                    "barWidth": {
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayName": "Bar Width"
+                    },
+                    "orientation": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Vertical",
+                                    "value": "vertical"
+                                },
+                                {
+                                    "displayName": "Horizontal",
+                                    "value": "horizontal"
+                                }
+                            ]
+                        },
+                        "displayName": "Orientation"
+                    },
+                    "quantisedMode": {
+                        "displayName": "Quantised Bars",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                },
+                "displayName": "Waterfall Settings"
+            },
+            "sortSettings": {
+                "properties": {
+                    "sortBy": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Variance (High to Low)",
+                                    "value": "variance_desc"
+                                },
+                                {
+                                    "displayName": "Variance (Low to High)",
+                                    "value": "variance_asc"
+                                },
+                                {
+                                    "displayName": "Category (A-Z)",
+                                    "value": "category"
+                                },
+                                {
+                                    "displayName": "Absolute (High to Low)",
+                                    "value": "absolute_desc"
+                                }
+                            ]
+                        },
+                        "displayName": "Sort By"
+                    },
+                    "maxCategories": {
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayName": "Max Categories"
+                    }
+                },
+                "displayName": "Sort Settings"
+            },
+            "labelSettings": {
+                "properties": {
+                    "showValues": {
+                        "type": {
+                            "bool": true
+                        },
+                        "displayName": "Show Values"
+                    },
+                    "valuePosition": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Inside",
+                                    "value": "inside"
+                                },
+                                {
+                                    "displayName": "Outside",
+                                    "value": "outside"
+                                },
+                                {
+                                    "displayName": "Auto",
+                                    "value": "auto"
+                                }
+                            ]
+                        },
+                        "displayName": "Value Position"
+                    },
+                    "fontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        },
+                        "displayName": "Font Family"
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        },
+                        "displayName": "Font Size"
+                    },
+                    "bold": {
+                        "type": {
+                            "bool": true
+                        },
+                        "displayName": "Bold"
+                    },
+                    "italic": {
+                        "type": {
+                            "bool": true
+                        },
+                        "displayName": "Italic"
+                    },
+                    "underline": {
+                        "type": {
+                            "bool": true
+                        },
+                        "displayName": "Underline"
+                    },
+                    "displayUnits": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Auto",
+                                    "value": "auto"
+                                },
+                                {
+                                    "displayName": "None",
+                                    "value": "none"
+                                },
+                                {
+                                    "displayName": "Thousands",
+                                    "value": "thousands"
+                                },
+                                {
+                                    "displayName": "Millions",
+                                    "value": "millions"
+                                }
+                            ]
+                        },
+                        "displayName": "Display Units"
+                    },
+                    "decimalPlaces": {
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayName": "Decimal Places"
+                    },
+                    "valueFontColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        },
+                        "displayName": "Value Font Color"
+                    }
+                },
+                "displayName": "Label Settings"
+            },
+            "axisSettings": {
+                "properties": {
+                    "showAxisLabels": {
+                        "type": {
+                            "bool": true
+                        },
+                        "displayName": "Show Axis Labels"
+                    },
+                    "axisLabelColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        },
+                        "displayName": "Axis Label Color"
+                    },
+                    "axisLabelFontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        },
+                        "displayName": "Axis Label Font Family"
+                    },
+                    "axisLabelFontSize": {
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayName": "Axis Label Font Size"
+                    },
+                    "axisLabelBold": {
+                        "type": {
+                            "bool": true
+                        },
+                        "displayName": "Axis Label Bold"
+                    },
+                    "axisLabelItalic": {
+                        "type": {
+                            "bool": true
+                        },
+                        "displayName": "Axis Label Italic"
+                    },
+                    "axisLabelUnderline": {
+                        "type": {
+                            "bool": true
+                        },
+                        "displayName": "Axis Label Underline"
+                    },
+                    "gridlineColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        },
+                        "displayName": "Gridline Color"
+                    },
+                    "gridlineWidth": {
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayName": "Gridline Width"
+                    },
+                    "showGridlines": {
+                        "type": {
+                            "bool": true
+                        },
+                        "displayName": "Show Gridlines"
+                    },
+                    "axisLineColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        },
+                        "displayName": "Axis Line Color"
+                    },
+                    "showAxisTitles": {
+                        "type": {
+                            "bool": true
+                        },
+                        "displayName": "Show Axis Titles"
+                    },
+                    "xAxisTitle": {
+                        "type": {
+                            "text": true
+                        },
+                        "displayName": "X Axis Title"
+                    },
+                    "yAxisTitle": {
+                        "type": {
+                            "text": true
+                        },
+                        "displayName": "Y Axis Title"
+                    }
+                },
+                "displayName": "Axis Settings"
+            },
+            "background": {
+                "displayName": "Background",
+                "properties": {
+                    "show": {
+                        "displayName": "Show Background",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "backgroundColor": {
+                        "displayName": "Background Colour",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "transparency": {
+                        "displayName": "Transparency",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "titleSettings": {
+                "displayName": "Visual Title",
+                "properties": {
+                    "showTitle": {
+                        "displayName": "Show Title",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleText": {
+                        "displayName": "Title Text",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "titleFontFamily": {
+                        "displayName": "Font Family",
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "titleFontSize": {
+                        "displayName": "Font Size",
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "titleBold": {
+                        "displayName": "Bold",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleItalic": {
+                        "displayName": "Italic",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleUnderline": {
+                        "displayName": "Underline",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "titleAlign": {
+                        "displayName": "Alignment",
+                        "type": {
+                            "formatting": {
+                                "alignment": true
+                            }
+                        }
+                    },
+                    "titleColor": {
+                        "displayName": "Font Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "codexTheme": {
+                "displayName": "Nexus Codex Theme",
+                "properties": {
+                    "mode": {
+                        "displayName": "Mode",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Automatic",
+                                    "value": "auto"
+                                },
+                                {
+                                    "displayName": "Dark",
+                                    "value": "dark"
+                                },
+                                {
+                                    "displayName": "Light",
+                                    "value": "light"
+                                },
+                                {
+                                    "displayName": "Neon",
+                                    "value": "neon"
+                                }
+                            ]
+                        }
+                    },
+                    "surfaceTransparency": {
+                        "displayName": "Surface Transparency",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "neon": {
+                        "displayName": "Neon Glow",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "neonColor": {
+                        "displayName": "Flare Colour",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "neonScope": {
+                        "displayName": "Neon Applies To",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Flare colour only",
+                                    "value": "flare"
+                                },
+                                {
+                                    "displayName": "All selected colours",
+                                    "value": "all"
+                                }
+                            ]
+                        }
+                    },
+                    "glowStrength": {
+                        "displayName": "Glow Strength",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "cardSignature": {
+                "properties": {
+                    "show": {
+                        "displayName": "Show",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "style": {
+                        "displayName": "Style",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Corner Brackets",
+                                    "value": "cornerBracket"
+                                },
+                                {
+                                    "displayName": "Accent Bar",
+                                    "value": "flatBar"
+                                },
+                                {
+                                    "displayName": "Glass Tube",
+                                    "value": "glassTube"
+                                }
+                            ]
+                        }
+                    },
+                    "autoColor": {
+                        "displayName": "Auto Color",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "color": {
+                        "displayName": "Custom Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "cornerRadius": {
+                        "displayName": "Corner Radius",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "mirrorCorners": {
+                        "displayName": "Both Corners",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "visualBorder": {
+                "properties": {
+                    "show": {
+                        "displayName": "Show",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "color": {
+                        "displayName": "Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "transparency": {
+                        "displayName": "Transparency",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "width": {
+                        "displayName": "Width (px)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "radius": {
+                        "displayName": "Corner Radius (px)",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "contentPadding": {
+                "displayName": "Content padding",
+                "displayNameKey": "Pad_Card",
+                "properties": {
+                    "top": {
+                        "displayName": "Top",
+                        "displayNameKey": "Pad_Top",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "right": {
+                        "displayName": "Right",
+                        "displayNameKey": "Pad_Right",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "bottom": {
+                        "displayName": "Bottom",
+                        "displayNameKey": "Pad_Bottom",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "left": {
+                        "displayName": "Left",
+                        "displayNameKey": "Pad_Left",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "smallMultiples": {
+                "displayName": "Small multiples",
+                "properties": {
+                    "enabled": {
+                        "displayName": "Small multiples",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "style": {
+                        "displayName": "Look",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Bars against baseline",
+                                    "value": "baselineBars"
+                                },
+                                {
+                                    "displayName": "Vertical bridge grid",
+                                    "value": "verticalBridge"
+                                },
+                                {
+                                    "displayName": "Horizontal ranked grid",
+                                    "value": "horizontalRanked"
+                                }
+                            ]
+                        }
+                    },
+                    "columns": {
+                        "displayName": "Columns (0 = auto)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "maxPanels": {
+                        "displayName": "Max panels",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "independentScales": {
+                        "displayName": "Independent scales",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "panelSort": {
+                        "displayName": "Panel order",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Data order",
+                                    "value": "data"
+                                },
+                                {
+                                    "displayName": "Net change (High to Low)",
+                                    "value": "netChange"
+                                },
+                                {
+                                    "displayName": "End total (High to Low)",
+                                    "value": "endTotal"
+                                },
+                                {
+                                    "displayName": "Panel (A-Z)",
+                                    "value": "alphabetical"
+                                }
+                            ]
+                        }
+                    },
+                    "panelOverflow": {
+                        "displayName": "Panels over the limit",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Show count of hidden panels",
+                                    "value": "disclose"
+                                },
+                                {
+                                    "displayName": "Sum into Other (additive values)",
+                                    "value": "sumOther"
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "panel": {
+                            "max": 0
+                        }
+                    }
+                ],
+                "categorical": {
+                    "categories": {
+                        "for": {
+                            "in": "category"
+                        },
+                        "dataReductionAlgorithm": {
+                            "top": {
+                                "count": 30000
+                            }
+                        }
+                    },
+                    "values": {
+                        "select": [
+                            {
+                                "bind": {
+                                    "to": "startValue"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "variance"
+                                }
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "conditions": [
+                    {
+                        "panel": {
+                            "min": 1,
+                            "max": 1
+                        },
+                        "category": {
+                            "max": 1
+                        },
+                        "startValue": {
+                            "max": 1
+                        },
+                        "variance": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "categorical": {
+                    "categories": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "category"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "panel"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "top": {
+                                "count": 30000
+                            }
+                        }
+                    },
+                    "values": {
+                        "select": [
+                            {
+                                "bind": {
+                                    "to": "startValue"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "variance"
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        ],
+        "supportsHighlight": false,
+        "supportsKeyboardFocus": true,
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "supportsMultiVisualSelection": true,
+        "tooltips": {
+            "supportedTypes": {
+                "default": true,
+                "canvas": true
+            }
+        },
+        "privileges": [],
+        "suppressDefaultTitle": true
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
