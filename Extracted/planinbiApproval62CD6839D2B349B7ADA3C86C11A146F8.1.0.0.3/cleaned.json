@@ -1,0 +1,216 @@
+{
+    "visual": {
+        "name": "planinbiApproval",
+        "displayName": "PlanIn BI Approval",
+        "guid": "planinbiApproval62CD6839D2B349B7ADA3C86C11A146F8",
+        "visualClassName": "Visual",
+        "version": "1.0.0.3",
+        "description": "PlanIn BI approval workflow \u2014 submit, review, confirm or reject planning instances directly inside a Power BI report. Requires an OrBIt PlanIn BI backend.",
+        "supportUrl": "https://www.b2-bi.com/",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "B2BI",
+        "email": "aljaz.erzin@b2-bi.com"
+    },
+    "apiVersion": "5.10.0",
+    "style": "style/visual.less",
+    "stringResources": {},
+    "capabilities": {
+        "privileges": [
+            {
+                "name": "WebAccess",
+                "essential": true,
+                "parameters": [
+                    "https://*.azurewebsites.net"
+                ]
+            }
+        ],
+        "dataRoles": [
+            {
+                "displayName": "Instance ID (PIN_ID)",
+                "description": "dim_PIN_Planning_Instances[PIN_ID] \u2014 the RLS + slicer filtered instance ids",
+                "name": "instanceId",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Current User (measure)",
+                "description": "USERPRINCIPALNAME() measure \u2014 the acting user's email in SECRET mode",
+                "name": "currentUser",
+                "kind": "Measure"
+            }
+        ],
+        "tooltips": {
+            "supportedTypes": {
+                "default": true,
+                "canvas": true
+            },
+            "roles": [
+                "instanceId"
+            ]
+        },
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "instanceId": {
+                            "max": 1
+                        },
+                        "currentUser": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "table": {
+                    "rows": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "instanceId"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "currentUser"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "window": {
+                                "count": 30000
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "serviceAPI": {
+                "displayName": "Service API",
+                "properties": {
+                    "serviceURL": {
+                        "displayName": "Service URL",
+                        "description": "OrBIt backend base URL, e.g. https://orbit-api-b2bi.azurewebsites.net",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "reloadCommand": {
+                        "displayName": "Reload command",
+                        "description": "Broadcast string shared with the companion Data Refresh Service visual on the same page",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "visualSecret": {
+                        "displayName": "Visual secret",
+                        "description": "Shared secret (X-Visual-Secret). TEMPORARY pre-publication auth; unset once the visual ships via AppSource.",
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "layout": {
+                "displayName": "Layout",
+                "properties": {
+                    "mode": {
+                        "displayName": "Mode",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto"
+                                },
+                                {
+                                    "value": "compact",
+                                    "displayName": "Tabular"
+                                },
+                                {
+                                    "value": "full",
+                                    "displayName": "Full"
+                                },
+                                {
+                                    "value": "tasks",
+                                    "displayName": "Compact"
+                                }
+                            ]
+                        }
+                    },
+                    "density": {
+                        "displayName": "Density",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "cozy",
+                                    "displayName": "Cozy"
+                                },
+                                {
+                                    "value": "dense",
+                                    "displayName": "Dense"
+                                }
+                            ]
+                        }
+                    },
+                    "detailsExpanded": {
+                        "displayName": "Details expanded by default",
+                        "description": "Full mode: open the PODROBNO unit tree on load. Off by default. A reader who folds or unfolds it keeps their own choice for the session.",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "behavior": {
+                "displayName": "Behavior",
+                "properties": {
+                    "crossFilterOnClick": {
+                        "displayName": "Cross-filter on row click",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showHistory": {
+                        "displayName": "Show history",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "allowDeadlineEdit": {
+                        "displayName": "Allow deadline edit",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showTooltips": {
+                        "displayName": "Show tooltips",
+                        "description": "Host tooltip over a unit row (unit, responsible, status, deadline)",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "general": {
+                "displayName": "General",
+                "properties": {
+                    "filter": {
+                        "type": {
+                            "filter": true
+                        }
+                    }
+                }
+            }
+        },
+        "supportsHighlight": false,
+        "supportsKeyboardFocus": true,
+        "sorting": {
+            "default": {}
+        }
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
