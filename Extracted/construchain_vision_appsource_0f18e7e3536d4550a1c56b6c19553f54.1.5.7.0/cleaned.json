@@ -1,0 +1,530 @@
+{
+    "visual": {
+        "name": "construchain-vision-appsource",
+        "displayName": "ConstruChain Vision",
+        "guid": "construchain_vision_appsource_0f18e7e3536d4550a1c56b6c19553f54",
+        "visualClassName": "Visual",
+        "version": "1.5.7.0",
+        "description": "Connect BIM 3D model context with Power BI data for construction and engineering workflows.",
+        "supportUrl": "https://app.vision.construchainglobal.com/power-bi",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "ConstruChain",
+        "email": "support@construchain.com.br"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {},
+    "capabilities": {
+        "privileges": [
+            {
+                "name": "WebAccess",
+                "essential": true,
+                "parameters": [
+                    "https://api.construchain.com.br",
+                    "https://developer.api.autodesk.com",
+                    "https://cdn.derivative.autodesk.com",
+                    "https://fonts.autodesk.com",
+                    "https://*.autodesk.com",
+                    "wss://api.construchain.com.br",
+                    "https://server.arcgisonline.com"
+                ]
+            }
+        ],
+        "dataRoles": [
+            {
+                "name": "objectId",
+                "kind": "Grouping",
+                "displayName": "Object ID (dbId)"
+            },
+            {
+                "name": "heatmapValue",
+                "kind": "Measure",
+                "displayName": "Heatmap Value"
+            },
+            {
+                "name": "simulationStart",
+                "kind": "GroupingOrMeasure",
+                "displayName": "Simulation Start",
+                "description": "Optional. Date each object starts; finish day is inclusive."
+            },
+            {
+                "name": "simulationFinish",
+                "kind": "GroupingOrMeasure",
+                "displayName": "Simulation Finish",
+                "description": "Optional. Date each object finishes (inclusive)."
+            },
+            {
+                "name": "simulationGroup",
+                "kind": "Grouping",
+                "displayName": "Simulation Group",
+                "description": "Optional. Label used for Gantt rows, used verbatim."
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "table": {
+                    "rows": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "objectId"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "heatmapValue"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "simulationStart"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "simulationFinish"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "simulationGroup"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "window": {
+                                "count": 30000
+                            }
+                        }
+                    }
+                },
+                "conditions": [
+                    {
+                        "objectId": {
+                            "min": 0,
+                            "max": 1
+                        },
+                        "heatmapValue": {
+                            "min": 0,
+                            "max": 1
+                        },
+                        "simulationStart": {
+                            "min": 0,
+                            "max": 1
+                        },
+                        "simulationFinish": {
+                            "min": 0,
+                            "max": 1
+                        },
+                        "simulationGroup": {
+                            "min": 0,
+                            "max": 1
+                        }
+                    }
+                ]
+            }
+        ],
+        "objects": {
+            "synchronization": {
+                "displayName": "Viewer Group Sync",
+                "properties": {
+                    "enabled": {
+                        "displayName": "Enable Group Sync",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "group": {
+                        "displayName": "Sync Group",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "camera": {
+                        "displayName": "Sync Camera and Zoom",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "simulation": {
+                "displayName": "Simulate 4D",
+                "properties": {
+                    "enabled": {
+                        "displayName": "Enable Simulate 4D",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "activeColor": {
+                        "displayName": "Active Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "undatedColor": {
+                        "displayName": "Existing / Undated Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "showUndated": {
+                        "displayName": "Show Undated Objects",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "daysPerSecond": {
+                        "displayName": "Default Speed (days per second)",
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "showGantt": {
+                        "displayName": "Show Gantt",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "calendarGranularity": {
+                        "displayName": "Calendar",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto"
+                                },
+                                {
+                                    "value": "day",
+                                    "displayName": "Day"
+                                },
+                                {
+                                    "value": "week",
+                                    "displayName": "Week"
+                                },
+                                {
+                                    "value": "month",
+                                    "displayName": "Month"
+                                },
+                                {
+                                    "value": "quarter",
+                                    "displayName": "Quarter"
+                                },
+                                {
+                                    "value": "year",
+                                    "displayName": "Year"
+                                }
+                            ]
+                        }
+                    },
+                    "followActive": {
+                        "displayName": "Follow Active Rows",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "lookAheadEnabled": {
+                        "displayName": "Look Ahead",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "lookAheadStart": {
+                        "displayName": "Start (YYYY-MM-DD)",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "lookAheadFinish": {
+                        "displayName": "Finish / Cutoff (YYYY-MM-DD)",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "lookAheadWeeks": {
+                        "displayName": "Look-ahead Weeks",
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "completedColor": {
+                        "displayName": "Completed Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "viewer": {
+                "displayName": "Viewer Settings",
+                "properties": {
+                    "designUrn": {
+                        "type": {
+                            "text": true
+                        },
+                        "displayName": "Model GUID"
+                    },
+                    "accessTokenEndpoint": {
+                        "type": {
+                            "text": true
+                        },
+                        "displayName": "Vision API URL"
+                    },
+                    "workspaceId": {
+                        "type": {
+                            "text": true
+                        },
+                        "displayName": "Workspace ID"
+                    },
+                    "workspaceApiKey": {
+                        "type": {
+                            "text": true
+                        },
+                        "displayName": "Vision API Key"
+                    }
+                }
+            },
+            "forge": {
+                "displayName": "Forge Settings",
+                "properties": {
+                    "debugConsole": {
+                        "type": {
+                            "bool": true
+                        },
+                        "displayName": "Debug Console"
+                    },
+                    "viewerVersion": {
+                        "type": {
+                            "text": true
+                        },
+                        "displayName": "Viewer Version"
+                    },
+                    "svfVersion": {
+                        "type": {
+                            "integer": true
+                        },
+                        "displayName": "SVF Version"
+                    },
+                    "renderer": {
+                        "displayName": "Renderer",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto (WebGPU)"
+                                },
+                                {
+                                    "value": "webgl",
+                                    "displayName": "WebGL"
+                                }
+                            ]
+                        }
+                    },
+                    "gpuMemory": {
+                        "displayName": "GPU Memory (WebGPU)",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto (2 GB)"
+                                },
+                                {
+                                    "value": "4096",
+                                    "displayName": "4 GB"
+                                },
+                                {
+                                    "value": "2048",
+                                    "displayName": "2 GB"
+                                },
+                                {
+                                    "value": "1024",
+                                    "displayName": "1 GB"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "viewerOptions": {
+                "displayName": "Viewer Options",
+                "properties": {
+                    "maxSelectionObjects": {
+                        "type": {
+                            "integer": true
+                        },
+                        "displayName": "Max Selection Objects"
+                    },
+                    "enableSelectionTheming": {
+                        "type": {
+                            "bool": true
+                        },
+                        "displayName": "Enable Selection Theming"
+                    },
+                    "selectionColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        },
+                        "displayName": "Selection Color"
+                    },
+                    "colorTransparency": {
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayName": "Color Transparency (%)"
+                    },
+                    "toolbarScale": {
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayName": "Toolbar Size (%)"
+                    },
+                    "selectionBatchSize": {
+                        "type": {
+                            "integer": true
+                        },
+                        "displayName": "Selection Batch Size"
+                    },
+                    "enableCrossFilter": {
+                        "type": {
+                            "bool": true
+                        },
+                        "displayName": "Enable Cross-Filter From Viewer"
+                    }
+                }
+            },
+            "modelPlacement": {
+                "displayName": "Model Initial Coordinates",
+                "properties": {
+                    "placementX": {
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayName": "X"
+                    },
+                    "placementY": {
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayName": "Y"
+                    },
+                    "placementZ": {
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayName": "Z"
+                    },
+                    "rotationX": {
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayName": "Rotation X (deg)"
+                    },
+                    "rotationY": {
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayName": "Rotation Y (deg)"
+                    },
+                    "rotationZ": {
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayName": "Rotation Z (deg)"
+                    },
+                    "scaleX": {
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayName": "Scale X"
+                    },
+                    "scaleY": {
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayName": "Scale Y"
+                    },
+                    "scaleZ": {
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayName": "Scale Z"
+                    }
+                }
+            },
+            "camera": {
+                "displayName": "Camera",
+                "properties": {
+                    "state": {
+                        "type": {
+                            "text": true
+                        },
+                        "displayName": "Camera State"
+                    }
+                }
+            },
+            "geolocation": {
+                "displayName": "Geolocation",
+                "properties": {
+                    "enableGeolocation": {
+                        "type": {
+                            "bool": true
+                        },
+                        "displayName": "Enable Geolocation"
+                    },
+                    "mapLatitude": {
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayName": "Map Latitude"
+                    },
+                    "mapLongitude": {
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayName": "Map Longitude"
+                    },
+                    "mapZoom": {
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayName": "Map Zoom"
+                    }
+                }
+            }
+        },
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "supportsKeyboardFocus": true,
+        "supportsMultiVisualSelection": true,
+        "tooltips": {
+            "supportedTypes": {
+                "default": true,
+                "canvas": true
+            }
+        }
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
