@@ -1,0 +1,277 @@
+{
+    "visual": {
+        "name": "UnavoidsLocalCandidate",
+        "displayName": "VAAD",
+        "guid": "unavoidsNCDF20261114C72692B3E9AB4B8892D57AA5A1367F18",
+        "visualClassName": "LocalVisual",
+        "version": "3.6.0.23",
+        "description": "Visualization Aided Anomaly Detection. Explore linked plots and compare UNAVOIDS with 14 unsupervised methods locally in Power BI.",
+        "supportUrl": "https://www.mesclabs.com/vaad/#contact",
+        "gitHubUrl": "https://github.com/mesclabs/UNAVOIDS-PowerBI"
+    },
+    "author": {
+        "name": "Waleed",
+        "email": "UNAVOIDS@mesclabs.com"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {},
+    "capabilities": {
+        "dataRoles": [
+            {
+                "name": "RowId",
+                "displayName": "Index",
+                "kind": "Grouping",
+                "description": "Unique Row ID"
+            },
+            {
+                "name": "NCDFs",
+                "displayName": "NCDFs",
+                "kind": "Grouping",
+                "description": "The JSON Text"
+            },
+            {
+                "name": "Beta",
+                "displayName": "Beta",
+                "kind": "Measure",
+                "description": "Numeric Value"
+            },
+            {
+                "name": "Features",
+                "displayName": "Raw numeric features",
+                "kind": "Measure",
+                "description": "Raw numeric values, one row per unique Index. Leave NCDFs/Beta empty to calculate locally.",
+                "requiredTypes": [
+                    {
+                        "numeric": true
+                    }
+                ]
+            }
+        ],
+        "sorting": {
+            "implicit": {
+                "clauses": [
+                    {
+                        "role": "RowId",
+                        "direction": 1
+                    }
+                ]
+            }
+        },
+        "objects": {
+            "dataPoint": {
+                "displayName": "Data Colors",
+                "properties": {
+                    "defaultColor": {
+                        "displayName": "Default color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "showAllDataPoints": {
+                        "displayName": "Show all data points",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fill": {
+                        "displayName": "Fill color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "fillRule": {
+                        "displayName": "Fill rule",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "fontSize": {
+                        "displayName": "Font size",
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "selectionColor": {
+                        "displayName": "Selected curve colour",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "lineWidth": {
+                        "displayName": "Curve width",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "opacity": {
+                        "displayName": "Curve opacity %",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "showGrid": {
+                        "displayName": "Show guide lines",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "localAnalysis": {
+                "displayName": "Analysis population",
+                "properties": {
+                    "wholeDataset": {
+                        "displayName": "Whole dataset",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "featureKeys": {
+                        "displayName": "Applied feature selection",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "controlsOnly": {
+                        "displayName": "Shared window controls only",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "plotOnly": {
+                        "displayName": "Follow shared window and show plot only",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "linkedMatrix": {
+                        "displayName": "Linked matrix and shared navigation",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            }
+        },
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "RowId": {
+                            "min": 1,
+                            "max": 1
+                        },
+                        "Features": {
+                            "min": 1,
+                            "max": 50
+                        },
+                        "NCDFs": {
+                            "max": 0
+                        },
+                        "Beta": {
+                            "max": 0
+                        }
+                    }
+                ],
+                "categorical": {
+                    "categories": {
+                        "for": {
+                            "in": "RowId"
+                        },
+                        "dataReductionAlgorithm": {
+                            "window": {
+                                "count": 30000
+                            }
+                        }
+                    },
+                    "values": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "Features"
+                                }
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "conditions": [
+                    {
+                        "RowId": {
+                            "max": 1
+                        },
+                        "NCDFs": {
+                            "max": 1
+                        },
+                        "Beta": {
+                            "max": 1
+                        },
+                        "Features": {
+                            "max": 0
+                        }
+                    }
+                ],
+                "categorical": {
+                    "categories": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "RowId"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "NCDFs"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "top": {
+                                "count": 30000
+                            }
+                        }
+                    },
+                    "values": {
+                        "select": [
+                            {
+                                "bind": {
+                                    "to": "Beta"
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        ],
+        "privileges": [],
+        "supportsLandingPage": true,
+        "supportsHighlight": true,
+        "supportsEmptyDataView": true,
+        "supportsKeyboardFocus": true
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
