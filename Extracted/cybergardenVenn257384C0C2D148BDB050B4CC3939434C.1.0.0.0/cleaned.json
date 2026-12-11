@@ -1,0 +1,390 @@
+{
+    "visual": {
+        "name": "cybergardenVenn",
+        "displayName": "Proportional Venn Diagram",
+        "guid": "cybergardenVenn257384C0C2D148BDB050B4CC3939434C",
+        "visualClassName": "Visual",
+        "version": "1.0.0.0",
+        "description": "Venn diagrams with areas sized to your data, for up to 9 sets, drawn with circles and ellipses. Classic Venn layouts for up to 5 sets, numeric measures as sets through rules such as top 25%, overlap-versus-chance colouring, click-to-filter and Power BI conditional formatting for region colours.",
+        "supportUrl": "https://cybergarden.au/powerbi-eula#support",
+        "gitHubUrl": "https://github.com/oconsole/powerbi-venn"
+    },
+    "author": {
+        "name": "Cybergarden Software Development",
+        "email": "almaz@cybergarden.au"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {},
+    "capabilities": {
+        "dataRoles": [
+            {
+                "displayName": "Item (unique ID)",
+                "name": "item",
+                "kind": "Grouping",
+                "description": "What is being counted: customer, order, gene, respondent. Items in several sets are counted once per region."
+            },
+            {
+                "displayName": "Set",
+                "name": "set",
+                "kind": "Grouping",
+                "description": "Column naming the set each item belongs to (one row per item and set). Without an Item, each value is a combination such as \"A & B\" with its Size."
+            },
+            {
+                "displayName": "Set conditions (measures)",
+                "name": "setMeasures",
+                "kind": "Measure",
+                "description": "Each numeric field becomes a set: items whose value meets the rule in Format > Set rules."
+            },
+            {
+                "displayName": "Size",
+                "name": "size",
+                "kind": "Measure",
+                "description": "Optional numeric value summed per region, so areas show revenue, cost or volume instead of item counts."
+            },
+            {
+                "displayName": "Tooltips",
+                "name": "tooltips",
+                "kind": "Measure"
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "item": {
+                            "max": 1
+                        },
+                        "set": {
+                            "max": 1
+                        },
+                        "setMeasures": {
+                            "max": 16
+                        },
+                        "size": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "categorical": {
+                    "categories": {
+                        "select": [
+                            {
+                                "bind": {
+                                    "to": "item"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "set"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "window": {
+                                "count": 30000
+                            }
+                        }
+                    },
+                    "values": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "setMeasures"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "size"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "tooltips"
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "diagram": {
+                "displayName": "Diagram",
+                "properties": {
+                    "view": {
+                        "displayName": "View",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto"
+                                },
+                                {
+                                    "value": "euler",
+                                    "displayName": "Proportional ellipses"
+                                },
+                                {
+                                    "value": "venn",
+                                    "displayName": "Classic Venn"
+                                }
+                            ]
+                        }
+                    },
+                    "sizeBy": {
+                        "displayName": "Size by",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto"
+                                },
+                                {
+                                    "value": "count",
+                                    "displayName": "Item count"
+                                },
+                                {
+                                    "value": "sum",
+                                    "displayName": "Sum of Size"
+                                }
+                            ]
+                        }
+                    },
+                    "colorBy": {
+                        "displayName": "Colour by",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "sets",
+                                    "displayName": "Set colours"
+                                },
+                                {
+                                    "value": "lift",
+                                    "displayName": "Overlap vs chance"
+                                }
+                            ]
+                        }
+                    },
+                    "opacity": {
+                        "displayName": "Fill strength",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "layoutInfo": {
+                        "displayName": "Area accuracy",
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "rules": {
+                "displayName": "Set rules",
+                "properties": {
+                    "rule": {
+                        "displayName": "Measure rule",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "nonzero",
+                                    "displayName": "Not blank or zero"
+                                },
+                                {
+                                    "value": "gt",
+                                    "displayName": "Greater than"
+                                },
+                                {
+                                    "value": "gte",
+                                    "displayName": "Greater than or equal"
+                                },
+                                {
+                                    "value": "lt",
+                                    "displayName": "Less than"
+                                },
+                                {
+                                    "value": "lte",
+                                    "displayName": "Less than or equal"
+                                },
+                                {
+                                    "value": "top",
+                                    "displayName": "Top % of items"
+                                },
+                                {
+                                    "value": "bottom",
+                                    "displayName": "Bottom % of items"
+                                },
+                                {
+                                    "value": "aboveAverage",
+                                    "displayName": "Above average"
+                                },
+                                {
+                                    "value": "belowAverage",
+                                    "displayName": "Below average"
+                                }
+                            ]
+                        }
+                    },
+                    "threshold": {
+                        "displayName": "Threshold",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "combinations": {
+                        "displayName": "Combination values",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "exclusive",
+                                    "displayName": "Exclusive regions"
+                                },
+                                {
+                                    "value": "inclusive",
+                                    "displayName": "Inclusive intersections"
+                                }
+                            ]
+                        }
+                    },
+                    "delimiter": {
+                        "displayName": "Combination separator",
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "labels": {
+                "displayName": "Labels",
+                "properties": {
+                    "show": {
+                        "displayName": "Labels",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "setNames": {
+                        "displayName": "Set names",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "values": {
+                        "displayName": "Region values",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "content": {
+                        "displayName": "Value shows",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "value",
+                                    "displayName": "Value"
+                                },
+                                {
+                                    "value": "percent",
+                                    "displayName": "Percent of total"
+                                },
+                                {
+                                    "value": "both",
+                                    "displayName": "Value and percent"
+                                }
+                            ]
+                        }
+                    },
+                    "units": {
+                        "displayName": "Display units",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto"
+                                },
+                                {
+                                    "value": "none",
+                                    "displayName": "None"
+                                },
+                                {
+                                    "value": "thousands",
+                                    "displayName": "Thousands"
+                                },
+                                {
+                                    "value": "millions",
+                                    "displayName": "Millions"
+                                },
+                                {
+                                    "value": "billions",
+                                    "displayName": "Billions"
+                                }
+                            ]
+                        }
+                    },
+                    "fontSize": {
+                        "displayName": "Text size",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "legend": {
+                        "displayName": "Legend",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "sets": {
+                "displayName": "Set colours",
+                "properties": {
+                    "fill": {
+                        "displayName": "Colour",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "regions": {
+                "displayName": "Region colours",
+                "properties": {
+                    "fill": {
+                        "displayName": "Colour",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "tooltips": {
+            "supportedTypes": {
+                "default": true,
+                "canvas": true
+            },
+            "roles": [
+                "tooltips"
+            ]
+        },
+        "privileges": [],
+        "supportsKeyboardFocus": true,
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "supportsMultiVisualSelection": true,
+        "suppressDefaultTitle": false
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
