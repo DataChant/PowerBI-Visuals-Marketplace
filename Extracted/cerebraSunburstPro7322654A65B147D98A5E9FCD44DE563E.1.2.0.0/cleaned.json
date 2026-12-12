@@ -1,0 +1,1013 @@
+{
+    "visual": {
+        "name": "cerebraSunburstPro",
+        "displayName": "Cerebra Sunburst Pro v1.2.0.0",
+        "guid": "cerebraSunburstPro7322654A65B147D98A5E9FCD44DE563E",
+        "visualClassName": "Visual",
+        "version": "1.2.0.0",
+        "description": "Explore hierarchical contributions, target achievement, and previous-year comparisons in a free Power BI custom visual.",
+        "supportUrl": "https://cerebra-consulting.com/pbi",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "Cerebra Consulting Inc.",
+        "email": "pbisupport@cerebra-consulting.com"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {},
+    "capabilities": {
+        "privileges": [],
+        "dataRoles": [
+            {
+                "name": "hierarchy",
+                "displayName": "Hierarchy",
+                "displayNameKey": "Role_hierarchy",
+                "kind": "Grouping",
+                "description": "Add category fields in parent-to-child order. Each field adds a hierarchy level.",
+                "descriptionKey": "RoleDescription_hierarchy"
+            },
+            {
+                "name": "actual",
+                "displayName": "Actual",
+                "displayNameKey": "Role_actual",
+                "kind": "Measure",
+                "description": "Required additive measure. Positive values size the segments; signed totals remain in the KPIs.",
+                "descriptionKey": "RoleDescription_actual",
+                "requiredTypes": [
+                    {
+                        "numeric": true
+                    }
+                ]
+            },
+            {
+                "name": "target",
+                "displayName": "Target (optional)",
+                "displayNameKey": "Role_target",
+                "kind": "Measure",
+                "description": "Optional additive target at the same grain as Actual.",
+                "descriptionKey": "RoleDescription_target",
+                "requiredTypes": [
+                    {
+                        "numeric": true
+                    }
+                ]
+            },
+            {
+                "name": "previous",
+                "displayName": "Previous Year (optional)",
+                "displayNameKey": "Role_previous",
+                "kind": "Measure",
+                "description": "Optional additive previous-period measure at the same grain as Actual.",
+                "descriptionKey": "RoleDescription_previous",
+                "requiredTypes": [
+                    {
+                        "numeric": true
+                    }
+                ]
+            },
+            {
+                "name": "tooltips",
+                "displayName": "Additional tooltips",
+                "displayNameKey": "Role_tooltips",
+                "kind": "Measure",
+                "description": "Up to five extra additive business measures.",
+                "descriptionKey": "RoleDescription_tooltips",
+                "requiredTypes": [
+                    {
+                        "numeric": true
+                    }
+                ]
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "hierarchy": {
+                            "max": 1
+                        },
+                        "actual": {
+                            "max": 1
+                        },
+                        "target": {
+                            "max": 1
+                        },
+                        "previous": {
+                            "max": 1
+                        },
+                        "tooltips": {
+                            "max": 5
+                        }
+                    }
+                ],
+                "matrix": {
+                    "rows": {
+                        "for": {
+                            "in": "hierarchy"
+                        },
+                        "dataReductionAlgorithm": {
+                            "top": {
+                                "count": 30000
+                            }
+                        }
+                    },
+                    "values": {
+                        "select": [
+                            {
+                                "bind": {
+                                    "to": "actual"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "target"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "previous"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "tooltips"
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "layout": {
+                "displayName": "Layout",
+                "displayNameKey": "Card_layout",
+                "properties": {
+                    "mode": {
+                        "displayName": "Display mode",
+                        "displayNameKey": "Property_layout_mode",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "classic",
+                                    "displayName": "Classic Sunburst"
+                                },
+                                {
+                                    "value": "performance",
+                                    "displayName": "Performance Sunburst"
+                                },
+                                {
+                                    "value": "comparison",
+                                    "displayName": "Comparison Sunburst"
+                                }
+                            ]
+                        }
+                    },
+                    "depth": {
+                        "displayName": "Visible hierarchy depth",
+                        "displayNameKey": "Property_layout_depth",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "ringThickness": {
+                        "displayName": "Maximum ring thickness",
+                        "displayNameKey": "Property_layout_ringThickness",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "ringGap": {
+                        "displayName": "Ring spacing",
+                        "displayNameKey": "Property_layout_ringGap",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "innerRadius": {
+                        "displayName": "Center opening",
+                        "displayNameKey": "Property_layout_innerRadius",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "sortOrder": {
+                        "displayName": "Sibling ordering",
+                        "displayNameKey": "Property_layout_sortOrder",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "value",
+                                    "displayName": "Actual, descending"
+                                },
+                                {
+                                    "value": "name",
+                                    "displayName": "Category name"
+                                },
+                                {
+                                    "value": "data",
+                                    "displayName": "Source order"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "segments": {
+                "displayName": "Segments",
+                "displayNameKey": "Card_segments",
+                "properties": {
+                    "palette": {
+                        "displayName": "Segment palette",
+                        "displayNameKey": "Property_segments_palette",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "cerebra",
+                                    "displayName": "Cerebra"
+                                },
+                                {
+                                    "value": "theme",
+                                    "displayName": "Report theme"
+                                },
+                                {
+                                    "value": "single",
+                                    "displayName": "Single accent"
+                                },
+                                {
+                                    "value": "custom",
+                                    "displayName": "Custom"
+                                }
+                            ]
+                        }
+                    },
+                    "accent": {
+                        "displayName": "Accent color",
+                        "displayNameKey": "Property_segments_accent",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "transparency": {
+                        "displayName": "Segment transparency",
+                        "displayNameKey": "Property_segments_transparency",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "showBorder": {
+                        "displayName": "Segment borders",
+                        "displayNameKey": "Property_segments_showBorder",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "borderColor": {
+                        "displayName": "Border color",
+                        "displayNameKey": "Property_segments_borderColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "borderWidth": {
+                        "displayName": "Border width",
+                        "displayNameKey": "Property_segments_borderWidth",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "colorLevel": {
+                        "displayName": "Custom color level",
+                        "displayNameKey": "Property_segments_colorLevel",
+                        "type": {
+                            "enumeration": []
+                        }
+                    },
+                    "fill": {
+                        "displayName": "Category color",
+                        "displayNameKey": "Property_segments_fill",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "performance": {
+                "displayName": "Conditional coloring",
+                "displayNameKey": "Card_performance",
+                "properties": {
+                    "enabled": {
+                        "displayName": "Conditional coloring",
+                        "displayNameKey": "Property_performance_enabled",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "metric": {
+                        "displayName": "Performance color measure",
+                        "displayNameKey": "Property_performance_metric",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "target",
+                                    "displayName": "Target achievement (%)"
+                                },
+                                {
+                                    "value": "growth",
+                                    "displayName": "Previous year growth (%)"
+                                }
+                            ]
+                        }
+                    },
+                    "lowerThreshold": {
+                        "displayName": "Lower performance threshold",
+                        "displayNameKey": "Property_performance_lowerThreshold",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "upperThreshold": {
+                        "displayName": "Upper performance threshold",
+                        "displayNameKey": "Property_performance_upperThreshold",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "higherIsBetter": {
+                        "displayName": "Higher performance is better",
+                        "displayNameKey": "Property_performance_higherIsBetter",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "belowColor": {
+                        "displayName": "Unfavorable performance color",
+                        "displayNameKey": "Property_performance_belowColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "nearColor": {
+                        "displayName": "Middle-band color",
+                        "displayNameKey": "Property_performance_nearColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "aboveColor": {
+                        "displayName": "Favorable performance color",
+                        "displayNameKey": "Property_performance_aboveColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "target": {
+                "displayName": "Target comparison",
+                "displayNameKey": "Card_target",
+                "properties": {
+                    "enabled": {
+                        "displayName": "Target comparison",
+                        "displayNameKey": "Property_target_enabled",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showVariance": {
+                        "displayName": "Show target variance",
+                        "displayNameKey": "Property_target_showVariance",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "previous": {
+                "displayName": "Previous year comparison",
+                "displayNameKey": "Card_previous",
+                "properties": {
+                    "enabled": {
+                        "displayName": "Previous year comparison",
+                        "displayNameKey": "Property_previous_enabled",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showGrowth": {
+                        "displayName": "Show year-over-year growth",
+                        "displayNameKey": "Property_previous_showGrowth",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "center": {
+                "displayName": "Center KPI",
+                "displayNameKey": "Card_center",
+                "properties": {
+                    "enabled": {
+                        "displayName": "Center KPI",
+                        "displayNameKey": "Property_center_enabled",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontSize": {
+                        "displayName": "KPI value size",
+                        "displayNameKey": "Property_center_fontSize",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "textColor": {
+                        "displayName": "KPI text color",
+                        "displayNameKey": "Property_center_textColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "backgroundColor": {
+                        "displayName": "KPI background",
+                        "displayNameKey": "Property_center_backgroundColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "showContribution": {
+                        "displayName": "Show contribution percentage",
+                        "displayNameKey": "Property_center_showContribution",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontFamily": {
+                        "displayName": "KPI font family",
+                        "displayNameKey": "Property_center_fontFamily",
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "displayUnits": {
+                        "displayName": "Display Units",
+                        "displayNameKey": "Property_center_displayUnits",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto"
+                                },
+                                {
+                                    "value": "none",
+                                    "displayName": "None"
+                                },
+                                {
+                                    "value": "thousands",
+                                    "displayName": "Thousands (K)"
+                                },
+                                {
+                                    "value": "millions",
+                                    "displayName": "Millions (M)"
+                                },
+                                {
+                                    "value": "billions",
+                                    "displayName": "Billions (B)"
+                                },
+                                {
+                                    "value": "trillions",
+                                    "displayName": "Trillions (T)"
+                                }
+                            ]
+                        }
+                    },
+                    "titleFontSize": {
+                        "displayName": "KPI title size",
+                        "displayNameKey": "Property_center_titleFontSize",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "actualFontSize": {
+                        "displayName": "Actual caption size",
+                        "displayNameKey": "Property_center_actualFontSize",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "targetFontSize": {
+                        "displayName": "Target achievement size",
+                        "displayNameKey": "Property_center_targetFontSize",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "varianceFontSize": {
+                        "displayName": "Target variance size",
+                        "displayNameKey": "Property_center_varianceFontSize",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "previousFontSize": {
+                        "displayName": "Previous year growth size",
+                        "displayNameKey": "Property_center_previousFontSize",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "contributionFontSize": {
+                        "displayName": "Contribution text size",
+                        "displayNameKey": "Property_center_contributionFontSize",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "labels": {
+                "displayName": "Data labels",
+                "displayNameKey": "Card_labels",
+                "properties": {
+                    "enabled": {
+                        "displayName": "Data labels",
+                        "displayNameKey": "Property_labels_enabled",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "content": {
+                        "displayName": "Label content",
+                        "displayNameKey": "Property_labels_content",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "name",
+                                    "displayName": "Category Name"
+                                },
+                                {
+                                    "value": "value",
+                                    "displayName": "Actual Value / Percentage"
+                                },
+                                {
+                                    "value": "nameValue",
+                                    "displayName": "Category Name & Actual Value / Percentage"
+                                }
+                            ]
+                        }
+                    },
+                    "orientation": {
+                        "displayName": "Label orientation",
+                        "displayNameKey": "Property_labels_orientation",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "radial",
+                                    "displayName": "Toward the edge"
+                                },
+                                {
+                                    "value": "tangential",
+                                    "displayName": "Along the ring"
+                                }
+                            ]
+                        }
+                    },
+                    "fontFamily": {
+                        "displayName": "Label font family",
+                        "displayNameKey": "Property_labels_fontFamily",
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "fontSize": {
+                        "displayName": "Label text size",
+                        "displayNameKey": "Property_labels_fontSize",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "color": {
+                        "displayName": "Label text color",
+                        "displayNameKey": "Property_labels_color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "minAngle": {
+                        "displayName": "Minimum label angle",
+                        "displayNameKey": "Property_labels_minAngle",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "autoColor": {
+                        "displayName": "Automatic label contrast",
+                        "displayNameKey": "Property_labels_autoColor",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "displayUnits": {
+                        "displayName": "Label display units",
+                        "displayNameKey": "Property_labels_displayUnits",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto"
+                                },
+                                {
+                                    "value": "none",
+                                    "displayName": "None"
+                                },
+                                {
+                                    "value": "thousands",
+                                    "displayName": "Thousands (K)"
+                                },
+                                {
+                                    "value": "millions",
+                                    "displayName": "Millions (M)"
+                                },
+                                {
+                                    "value": "billions",
+                                    "displayName": "Billions (B)"
+                                },
+                                {
+                                    "value": "trillions",
+                                    "displayName": "Trillions (T)"
+                                },
+                                {
+                                    "value": "percentage",
+                                    "displayName": "Percentage (%)"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "tooltip": {
+                "displayName": "Tooltips",
+                "displayNameKey": "Card_tooltip",
+                "properties": {
+                    "enabled": {
+                        "displayName": "Tooltips",
+                        "displayNameKey": "Property_tooltip_enabled",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "style": {
+                        "displayName": "Tooltip presentation",
+                        "displayNameKey": "Property_tooltip_style",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "native",
+                                    "displayName": "Native Power BI"
+                                },
+                                {
+                                    "value": "custom",
+                                    "displayName": "Cerebra detail card"
+                                }
+                            ]
+                        }
+                    },
+                    "decimals": {
+                        "displayName": "Tooltip decimal places",
+                        "displayNameKey": "Property_tooltip_decimals",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "backgroundColor": {
+                        "displayName": "Detail card background",
+                        "displayNameKey": "Property_tooltip_backgroundColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "textColor": {
+                        "displayName": "Detail card text color",
+                        "displayNameKey": "Property_tooltip_textColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "fontSize": {
+                        "displayName": "Detail card text size",
+                        "displayNameKey": "Property_tooltip_fontSize",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "legend": {
+                "displayName": "Legend",
+                "displayNameKey": "Card_legend",
+                "properties": {
+                    "enabled": {
+                        "displayName": "Legend",
+                        "displayNameKey": "Property_legend_enabled",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "position": {
+                        "displayName": "Legend placement",
+                        "displayNameKey": "Property_legend_position",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "top",
+                                    "displayName": "Top"
+                                },
+                                {
+                                    "value": "bottom",
+                                    "displayName": "Bottom"
+                                }
+                            ]
+                        }
+                    },
+                    "fontSize": {
+                        "displayName": "Legend text size",
+                        "displayNameKey": "Property_legend_fontSize",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "color": {
+                        "displayName": "Legend text color",
+                        "displayNameKey": "Property_legend_color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "fontFamily": {
+                        "displayName": "Legend font family",
+                        "displayNameKey": "Property_legend_fontFamily",
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    }
+                }
+            },
+            "navigation": {
+                "displayName": "Navigation",
+                "displayNameKey": "Card_navigation",
+                "properties": {
+                    "enabled": {
+                        "displayName": "Navigation",
+                        "displayNameKey": "Property_navigation_enabled",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "backgroundColor": {
+                        "displayName": "Navigation background",
+                        "displayNameKey": "Property_navigation_backgroundColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "textColor": {
+                        "displayName": "Navigation text color",
+                        "displayNameKey": "Property_navigation_textColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "insights": {
+                "displayName": "Top and bottom categories",
+                "displayNameKey": "Card_insights",
+                "properties": {
+                    "enabled": {
+                        "displayName": "Top and bottom categories",
+                        "displayNameKey": "Property_insights_enabled",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "count": {
+                        "displayName": "Categories at each extreme",
+                        "displayNameKey": "Property_insights_count",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "metric": {
+                        "displayName": "Ranking measure",
+                        "displayNameKey": "Property_insights_metric",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "actual",
+                                    "displayName": "Actual Value"
+                                },
+                                {
+                                    "value": "achievement",
+                                    "displayName": "Target Achievement"
+                                },
+                                {
+                                    "value": "growth",
+                                    "displayName": "Previous Year Growth"
+                                }
+                            ]
+                        }
+                    },
+                    "order": {
+                        "displayName": "Ranking direction",
+                        "displayNameKey": "Property_insights_order",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "higher",
+                                    "displayName": "Higher is Better"
+                                },
+                                {
+                                    "value": "lower",
+                                    "displayName": "Lower is Better"
+                                }
+                            ]
+                        }
+                    },
+                    "position": {
+                        "displayName": "Ranking panel position",
+                        "displayNameKey": "Property_insights_position",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "top",
+                                    "displayName": "Top"
+                                },
+                                {
+                                    "value": "bottom",
+                                    "displayName": "Bottom"
+                                },
+                                {
+                                    "value": "left",
+                                    "displayName": "Left"
+                                },
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                }
+                            ]
+                        }
+                    },
+                    "fontFamily": {
+                        "displayName": "Ranking font family",
+                        "displayNameKey": "Property_insights_fontFamily",
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "fontSize": {
+                        "displayName": "Ranking text size",
+                        "displayNameKey": "Property_insights_fontSize",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "displayUnits": {
+                        "displayName": "Ranking display units",
+                        "displayNameKey": "Property_insights_displayUnits",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto"
+                                },
+                                {
+                                    "value": "none",
+                                    "displayName": "None"
+                                },
+                                {
+                                    "value": "thousands",
+                                    "displayName": "Thousands (K)"
+                                },
+                                {
+                                    "value": "millions",
+                                    "displayName": "Millions (M)"
+                                },
+                                {
+                                    "value": "billions",
+                                    "displayName": "Billions (B)"
+                                },
+                                {
+                                    "value": "trillions",
+                                    "displayName": "Trillions (T)"
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "supportsHighlight": true,
+        "supportsKeyboardFocus": true,
+        "supportsMultiVisualSelection": true,
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "tooltips": {
+            "supportedTypes": {
+                "default": true,
+                "canvas": true
+            },
+            "roles": [
+                "tooltips"
+            ],
+            "supportEnhancedTooltips": true
+        },
+        "sorting": {
+            "default": {}
+        },
+        "suppressDefaultTitle": false,
+        "keepAllMetadataColumns": true,
+        "drilldown": {
+            "roles": [
+                "hierarchy"
+            ]
+        },
+        "expandCollapse": {
+            "roles": [
+                "hierarchy"
+            ],
+            "addDataViewFlags": {
+                "defaultValue": true
+            }
+        }
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
