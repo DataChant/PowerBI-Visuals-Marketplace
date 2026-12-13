@@ -1,0 +1,527 @@
+{
+    "visual": {
+        "name": "cerebraSpcPro",
+        "displayName": "Cerebra SPC Pro v2.1.0",
+        "guid": "cerebraSpcPro7BE317209CB64AA1AB24E64A4DC03B92",
+        "visualClassName": "Visual",
+        "version": "2.1.0.0",
+        "description": "Monitor counts, rates, proportions and raw measurements with statistical control limits, dispersion adjustments and special-cause signals.",
+        "supportUrl": "https://cerebra-consulting.com/pbi/",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "Cerebra Consulting Inc.",
+        "email": "pbisupport@cerebra-consulting.com"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {},
+    "capabilities": {
+        "dataRoles": [
+            {
+                "name": "period",
+                "displayName": "Ordered period / ID",
+                "kind": "Grouping",
+                "description": "Date, number or chronologically sortable category."
+            },
+            {
+                "name": "value",
+                "displayName": "Outcome / measurement",
+                "kind": "Measure",
+                "description": "Event count, affected cases or one raw measurement.",
+                "requiredTypes": [
+                    {
+                        "numeric": true
+                    },
+                    {
+                        "integer": true
+                    }
+                ]
+            },
+            {
+                "name": "denominator",
+                "displayName": "Exposure / sample size",
+                "kind": "Measure",
+                "description": "U and U\u2032 use positive exposure. P, P\u2032 and NP use case counts.",
+                "requiredTypes": [
+                    {
+                        "numeric": true
+                    },
+                    {
+                        "integer": true
+                    }
+                ]
+            },
+            {
+                "name": "subgroup",
+                "displayName": "Subgroup ID",
+                "kind": "Grouping",
+                "description": "X-bar/R and X-bar/S. Bind a rational subgroup for each raw reading."
+            },
+            {
+                "name": "rowKey",
+                "displayName": "Observation ID",
+                "kind": "Grouping",
+                "description": "Unique observation or sample ID to distinguish repeated period values."
+            },
+            {
+                "name": "expectedRows",
+                "displayName": "Source rows per point",
+                "kind": "Measure",
+                "description": "For I-MR, X-bar/R and X-bar/S, COUNTROWS of the raw source at each observation grain.",
+                "requiredTypes": [
+                    {
+                        "numeric": true
+                    },
+                    {
+                        "integer": true
+                    }
+                ]
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "period": {
+                            "max": 1
+                        },
+                        "value": {
+                            "max": 1
+                        },
+                        "denominator": {
+                            "max": 1
+                        },
+                        "subgroup": {
+                            "max": 1
+                        },
+                        "rowKey": {
+                            "max": 1
+                        },
+                        "expectedRows": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "table": {
+                    "rows": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "period"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "value"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "denominator"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "subgroup"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "rowKey"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "expectedRows"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "window": {
+                                "count": 2000
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "chart": {
+                "displayName": "Chart Settings",
+                "properties": {
+                    "type": {
+                        "displayName": "Chart type",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "C",
+                                    "displayName": "C \u2022 Event count"
+                                },
+                                {
+                                    "value": "U",
+                                    "displayName": "U \u2022 Events per unit"
+                                },
+                                {
+                                    "value": "P",
+                                    "displayName": "P \u2022 Affected proportion"
+                                },
+                                {
+                                    "value": "P_PRIME",
+                                    "displayName": "Laney P\u2032 \u2022 Adjusted proportion"
+                                },
+                                {
+                                    "value": "NP",
+                                    "displayName": "NP \u2022 Affected count"
+                                },
+                                {
+                                    "value": "IMR",
+                                    "displayName": "I-MR \u2022 Individual and moving range"
+                                },
+                                {
+                                    "value": "XBAR_R",
+                                    "displayName": "X-bar/R \u2022 Subgroup mean and range"
+                                },
+                                {
+                                    "value": "XBAR_S",
+                                    "displayName": "X-bar/S \u2022 Subgroup mean and standard deviation"
+                                },
+                                {
+                                    "value": "U_PRIME",
+                                    "displayName": "Laney U\u2032 \u2022 Adjusted rate"
+                                }
+                            ]
+                        }
+                    },
+                    "cadence": {
+                        "displayName": "Expected spacing",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "observed",
+                                    "displayName": "Auto (Observed Sequence)"
+                                }
+                            ]
+                        }
+                    },
+                    "constantOpportunity": {
+                        "displayName": "Confirm equal opportunity per count",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "rawConfirmed": {
+                        "displayName": "Confirm one raw measurement per ID",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "limits": {
+                "displayName": "Control Limits",
+                "properties": {
+                    "show": {
+                        "displayName": "Show control limits",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "style": {
+                        "displayName": "Limit line style",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "dashed",
+                                    "displayName": "Dashed"
+                                },
+                                {
+                                    "value": "solid",
+                                    "displayName": "Solid"
+                                },
+                                {
+                                    "value": "dotted",
+                                    "displayName": "Dotted"
+                                }
+                            ]
+                        }
+                    },
+                    "color": {
+                        "displayName": "Limit line color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "points": {
+                "displayName": "Data Points",
+                "properties": {
+                    "show": {
+                        "displayName": "Show point markers",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "size": {
+                        "displayName": "Marker radius (px)",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "rules": {
+                "displayName": "Special-Cause Rules",
+                "properties": {
+                    "beyond": {
+                        "displayName": "Point beyond a control limit",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "shift": {
+                        "displayName": "Nine on one side of center",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "trend": {
+                        "displayName": "Six increasing or decreasing",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "axes": {
+                "displayName": "Axes and Labels",
+                "properties": {
+                    "show": {
+                        "displayName": "Show axis labels",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "precision": {
+                        "displayName": "Y-axis maximum decimal places",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "xRotation": {
+                        "displayName": "X-axis label rotation",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "angled",
+                                    "displayName": "Angled (45\u00b0)"
+                                },
+                                {
+                                    "value": "vertical",
+                                    "displayName": "Vertical (90\u00b0)"
+                                }
+                            ]
+                        }
+                    },
+                    "xEvery": {
+                        "displayName": "X-axis \u2014 Show every Nth label",
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "dateFormat": {
+                        "displayName": "X-axis date format",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "model",
+                                    "displayName": "Model format"
+                                },
+                                {
+                                    "value": "DD/MM/YY",
+                                    "displayName": "DD/MM/YY"
+                                },
+                                {
+                                    "value": "DD-MM-YYYY",
+                                    "displayName": "DD-MM-YYYY"
+                                },
+                                {
+                                    "value": "DD-MMM-YYYY",
+                                    "displayName": "DD-MMM-YYYY"
+                                },
+                                {
+                                    "value": "D-MMM-YY",
+                                    "displayName": "D-MMM-YY"
+                                },
+                                {
+                                    "value": "MMM-YY",
+                                    "displayName": "MMM-YY"
+                                },
+                                {
+                                    "value": "MMM YYYY",
+                                    "displayName": "MMM YYYY"
+                                },
+                                {
+                                    "value": "YYYY-MM-DD",
+                                    "displayName": "YYYY-MM-DD"
+                                },
+                                {
+                                    "value": "DD MMM YYYY",
+                                    "displayName": "DD MMM YYYY"
+                                }
+                            ]
+                        }
+                    },
+                    "yEvery": {
+                        "displayName": "Y-axis \u2014 Show every Nth label",
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "usePercentInterval": {
+                        "displayName": "Custom Y-axis percentage interval",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "percentInterval": {
+                        "displayName": "Y-axis percentage interval",
+                        "type": {
+                            "integer": true
+                        }
+                    }
+                }
+            },
+            "tooltips": {
+                "displayName": "Tooltips",
+                "properties": {
+                    "show": {
+                        "displayName": "Show point tooltips",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "details": {
+                        "displayName": "Include input counts and exposure",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "modelFormat": {
+                        "displayName": "Use model format for counts and measurements",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "crosshair": {
+                "displayName": "Crosshair",
+                "properties": {
+                    "show": {
+                        "displayName": "Show Crosshair on Hover",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "color": {
+                        "displayName": "Guide line color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "colors": {
+                "displayName": "Colors and Themes",
+                "properties": {
+                    "theme": {
+                        "displayName": "Color theme",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Power BI theme"
+                                },
+                                {
+                                    "value": "light",
+                                    "displayName": "Light"
+                                },
+                                {
+                                    "value": "dark",
+                                    "displayName": "Dark"
+                                }
+                            ]
+                        }
+                    },
+                    "series": {
+                        "displayName": "Observation line and markers",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "signal": {
+                        "displayName": "Special-cause marker",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "layout": {
+                "displayName": "Layout and Display",
+                "properties": {
+                    "header": {
+                        "displayName": "Show chart heading",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "legend": {
+                        "displayName": "Show legend",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            }
+        },
+        "privileges": [],
+        "supportsHighlight": false,
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "supportsKeyboardFocus": true,
+        "tooltips": {
+            "supportedTypes": {
+                "default": true,
+                "canvas": true
+            },
+            "roles": [
+                "period"
+            ]
+        },
+        "supportsMultiVisualSelection": true
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
