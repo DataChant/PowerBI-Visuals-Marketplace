@@ -1,0 +1,801 @@
+{
+    "visual": {
+        "name": "proPortfolioQuadrant",
+        "displayName": "Portfolio Quadrant Pro",
+        "guid": "proPortfolioQuadrant7E7C01564F234F2785700F3208BC0458",
+        "visualClassName": "Visual",
+        "version": "1.2.2.0",
+        "description": "Tailored Power BI visual: Portfolio Quadrant Pro plots initiatives on value-versus-effort quadrants.",
+        "supportUrl": "https://visuals.beonpurpose.co/support",
+        "gitHubUrl": "https://github.com/beon-andrew/power-bi-portfolio-quadrant"
+    },
+    "author": {
+        "name": "Be On Purpose Corp",
+        "email": "support@beonpurpose.co"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {
+        "en-US": {}
+    },
+    "capabilities": {
+        "dataRoles": [
+            {
+                "name": "initiative",
+                "displayName": "Initiative",
+                "description": "One bubble per initiative, project or idea",
+                "kind": "Grouping"
+            },
+            {
+                "name": "group",
+                "displayName": "Group",
+                "description": "Colors bubbles by portfolio, owner or business unit, with a legend",
+                "kind": "Grouping"
+            },
+            {
+                "name": "period",
+                "displayName": "Period",
+                "description": "Date or review period: trails show how each initiative moved, with a play control",
+                "kind": "Grouping"
+            },
+            {
+                "name": "value",
+                "displayName": "Value",
+                "description": "Expected value or benefit (vertical axis)",
+                "kind": "Measure"
+            },
+            {
+                "name": "effort",
+                "displayName": "Effort",
+                "description": "Effort, cost or complexity (horizontal axis)",
+                "kind": "Measure"
+            },
+            {
+                "name": "size",
+                "displayName": "Size",
+                "description": "Sizes each bubble, such as budget",
+                "kind": "Measure"
+            },
+            {
+                "name": "cost",
+                "displayName": "Cost",
+                "description": "What each initiative costs, for the budget cutoff",
+                "kind": "Measure"
+            },
+            {
+                "name": "budget",
+                "displayName": "Budget",
+                "description": "Total budget, for the funded vs unfunded cutoff",
+                "kind": "Measure"
+            },
+            {
+                "name": "mustFund",
+                "displayName": "Must Fund",
+                "description": "1/true marks an initiative that is funded first, whatever the order or the budget",
+                "kind": "Measure"
+            },
+            {
+                "name": "status",
+                "displayName": "Status",
+                "description": "A score that colors bubbles by rules (red, amber, green)",
+                "kind": "Measure"
+            },
+            {
+                "name": "valueThreshold",
+                "displayName": "Value Threshold",
+                "description": "Where the value divider sits, when Quadrants > Value divider is Measure",
+                "kind": "Measure"
+            },
+            {
+                "name": "effortThreshold",
+                "displayName": "Effort Threshold",
+                "description": "Where the effort divider sits, when Quadrants > Effort divider is Measure",
+                "kind": "Measure"
+            },
+            {
+                "name": "tooltips",
+                "displayName": "Tooltips",
+                "description": "Fields shown in the tooltip instead of the default lines",
+                "kind": "Measure"
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "initiative": {
+                            "max": 1
+                        },
+                        "group": {
+                            "max": 1
+                        },
+                        "value": {
+                            "max": 1
+                        },
+                        "effort": {
+                            "max": 1
+                        },
+                        "size": {
+                            "max": 1
+                        },
+                        "cost": {
+                            "max": 1
+                        },
+                        "budget": {
+                            "max": 1
+                        },
+                        "status": {
+                            "max": 1
+                        },
+                        "valueThreshold": {
+                            "max": 1
+                        },
+                        "effortThreshold": {
+                            "max": 1
+                        },
+                        "mustFund": {
+                            "max": 1
+                        },
+                        "period": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "categorical": {
+                    "categories": {
+                        "select": [
+                            {
+                                "bind": {
+                                    "to": "initiative"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "group"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "period"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "window": {
+                                "count": 30000
+                            }
+                        }
+                    },
+                    "values": {
+                        "select": [
+                            {
+                                "bind": {
+                                    "to": "value"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "effort"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "size"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "cost"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "budget"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "mustFund"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "status"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "valueThreshold"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "effortThreshold"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "tooltips"
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "quadrants": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "valueMode": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Median",
+                                    "value": "median"
+                                },
+                                {
+                                    "displayName": "Average",
+                                    "value": "average"
+                                },
+                                {
+                                    "displayName": "Fixed value",
+                                    "value": "fixed"
+                                },
+                                {
+                                    "displayName": "Measure",
+                                    "value": "measure"
+                                }
+                            ]
+                        }
+                    },
+                    "valueFixed": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "effortMode": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Median",
+                                    "value": "median"
+                                },
+                                {
+                                    "displayName": "Average",
+                                    "value": "average"
+                                },
+                                {
+                                    "displayName": "Fixed value",
+                                    "value": "fixed"
+                                },
+                                {
+                                    "displayName": "Measure",
+                                    "value": "measure"
+                                }
+                            ]
+                        }
+                    },
+                    "effortFixed": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "lowEffortGood": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showLabels": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "quickWinName": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "majorProjectName": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "fillInName": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "reconsiderName": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "shade": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "quickWinColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "majorProjectColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "fillInColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "reconsiderColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "shadeTransparency": {
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "showTotals": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "valueAxis": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "title": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "gridlines": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "displayUnits": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Auto",
+                                    "value": "auto"
+                                },
+                                {
+                                    "displayName": "None",
+                                    "value": "none"
+                                },
+                                {
+                                    "displayName": "Thousands",
+                                    "value": "thousands"
+                                },
+                                {
+                                    "displayName": "Millions",
+                                    "value": "millions"
+                                },
+                                {
+                                    "displayName": "Billions",
+                                    "value": "billions"
+                                }
+                            ]
+                        }
+                    },
+                    "start": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "end": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "log": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "effortAxis": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "title": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "gridlines": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "displayUnits": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Auto",
+                                    "value": "auto"
+                                },
+                                {
+                                    "displayName": "None",
+                                    "value": "none"
+                                },
+                                {
+                                    "displayName": "Thousands",
+                                    "value": "thousands"
+                                },
+                                {
+                                    "displayName": "Millions",
+                                    "value": "millions"
+                                },
+                                {
+                                    "displayName": "Billions",
+                                    "value": "billions"
+                                }
+                            ]
+                        }
+                    },
+                    "start": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "end": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "log": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "legend": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "position": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Top",
+                                    "value": "top"
+                                },
+                                {
+                                    "displayName": "Bottom",
+                                    "value": "bottom"
+                                },
+                                {
+                                    "displayName": "Right",
+                                    "value": "right"
+                                },
+                                {
+                                    "displayName": "Left",
+                                    "value": "left"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "bubbles": {
+                "properties": {
+                    "colorMode": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Single color",
+                                    "value": "single"
+                                },
+                                {
+                                    "displayName": "By group",
+                                    "value": "group"
+                                },
+                                {
+                                    "displayName": "By status rules",
+                                    "value": "status"
+                                }
+                            ]
+                        }
+                    },
+                    "fill": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "minSize": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "maxSize": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "showLabels": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "labelCount": {
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "statusLow": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "statusHigh": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "badColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "midColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "goodColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "groupColors": {
+                "properties": {
+                    "fill": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "budget": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "amount": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "order": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Value per cost",
+                                    "value": "ratio"
+                                },
+                                {
+                                    "displayName": "Highest value first",
+                                    "value": "value"
+                                },
+                                {
+                                    "displayName": "Lowest cost first",
+                                    "value": "cost"
+                                },
+                                {
+                                    "displayName": "Data order",
+                                    "value": "data"
+                                }
+                            ]
+                        }
+                    },
+                    "showFrontier": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showSummary": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "method": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Stop at the first that does not fit",
+                                    "value": "stop"
+                                },
+                                {
+                                    "displayName": "Fill remaining budget",
+                                    "value": "fill"
+                                },
+                                {
+                                    "displayName": "Best total value",
+                                    "value": "best"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "smallMultiples": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "sharedDividers": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "columns": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "trails": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "which": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Auto",
+                                    "value": "auto"
+                                },
+                                {
+                                    "displayName": "All initiatives",
+                                    "value": "all"
+                                },
+                                {
+                                    "displayName": "Selected only",
+                                    "value": "selected"
+                                }
+                            ]
+                        }
+                    },
+                    "play": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "about": {
+                "properties": {
+                    "token": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseStatus": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseOrg": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseEmail": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseType": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseExpiry": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            }
+        },
+        "tooltips": {
+            "supportedTypes": {
+                "default": true,
+                "canvas": true
+            },
+            "roles": [
+                "tooltips"
+            ]
+        },
+        "supportsHighlight": true,
+        "supportsKeyboardFocus": true,
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "supportsMultiVisualSelection": true,
+        "privileges": []
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}

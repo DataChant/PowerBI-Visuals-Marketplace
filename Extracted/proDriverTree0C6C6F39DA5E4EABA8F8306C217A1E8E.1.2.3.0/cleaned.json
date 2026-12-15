@@ -1,0 +1,453 @@
+{
+    "visual": {
+        "name": "proDriverTree",
+        "displayName": "Driver Tree Pro",
+        "guid": "proDriverTree0C6C6F39DA5E4EABA8F8306C217A1E8E",
+        "visualClassName": "Visual",
+        "version": "1.2.3.0",
+        "description": "Tailored Power BI visual: Driver Tree Pro breaks a KPI into the drivers that make it up and shows what moved it.",
+        "supportUrl": "https://visuals.beonpurpose.co/support",
+        "gitHubUrl": "https://github.com/beon-andrew/power-bi-driver-tree"
+    },
+    "author": {
+        "name": "Be On Purpose Corp",
+        "email": "support@beonpurpose.co"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {
+        "en-US": {}
+    },
+    "capabilities": {
+        "dataRoles": [
+            {
+                "name": "node",
+                "displayName": "Driver",
+                "description": "One box per driver, metric or KPI",
+                "kind": "Grouping"
+            },
+            {
+                "name": "parent",
+                "displayName": "Parent Driver",
+                "description": "The driver this one rolls up into. Leave blank for the top KPI",
+                "kind": "Grouping"
+            },
+            {
+                "name": "operator",
+                "displayName": "Operator",
+                "description": "How each driver combines into its parent: + - * / (or add, subtract, multiply, divide)",
+                "kind": "Grouping"
+            },
+            {
+                "name": "direction",
+                "displayName": "Direction",
+                "description": "\"higher\" or \"lower\": whether a rise in this driver is good",
+                "kind": "Grouping"
+            },
+            {
+                "name": "period",
+                "displayName": "Period",
+                "description": "Date or period column; each driver shows a sparkline and its latest value",
+                "kind": "Grouping"
+            },
+            {
+                "name": "note",
+                "displayName": "Note",
+                "description": "A short note per driver, shown with a note mark and in the tooltip",
+                "kind": "Grouping"
+            },
+            {
+                "name": "value",
+                "displayName": "Value",
+                "description": "The driver's current value",
+                "kind": "Measure"
+            },
+            {
+                "name": "comparison",
+                "displayName": "Comparison",
+                "description": "Budget, target or prior-period value, to show what moved",
+                "kind": "Measure"
+            },
+            {
+                "name": "tooltips",
+                "displayName": "Tooltips",
+                "description": "Fields shown in the tooltip instead of the default lines",
+                "kind": "Measure"
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "node": {
+                            "max": 1
+                        },
+                        "parent": {
+                            "max": 1
+                        },
+                        "operator": {
+                            "max": 1
+                        },
+                        "direction": {
+                            "max": 1
+                        },
+                        "period": {
+                            "max": 1
+                        },
+                        "note": {
+                            "max": 1
+                        },
+                        "value": {
+                            "max": 1
+                        },
+                        "comparison": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "categorical": {
+                    "categories": {
+                        "select": [
+                            {
+                                "bind": {
+                                    "to": "node"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "parent"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "operator"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "direction"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "period"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "note"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "window": {
+                                "count": 30000
+                            }
+                        }
+                    },
+                    "values": {
+                        "select": [
+                            {
+                                "bind": {
+                                    "to": "value"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "comparison"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "tooltips"
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "layout": {
+                "properties": {
+                    "orientation": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Left to right",
+                                    "value": "lr"
+                                },
+                                {
+                                    "displayName": "Top down",
+                                    "value": "tb"
+                                }
+                            ]
+                        }
+                    },
+                    "expandDepth": {
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "collapsed": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "fill": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "findBox": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "overviewMap": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "overviewMode": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "When the tree is larger than the view",
+                                    "value": "auto"
+                                },
+                                {
+                                    "displayName": "Always",
+                                    "value": "always"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "nodes": {
+                "properties": {
+                    "fill": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "boxWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "displayUnits": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Auto",
+                                    "value": "auto"
+                                },
+                                {
+                                    "displayName": "None",
+                                    "value": "none"
+                                },
+                                {
+                                    "displayName": "Thousands",
+                                    "value": "thousands"
+                                },
+                                {
+                                    "displayName": "Millions",
+                                    "value": "millions"
+                                },
+                                {
+                                    "displayName": "Billions",
+                                    "value": "billions"
+                                }
+                            ]
+                        }
+                    },
+                    "showSparkline": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "change": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "increaseIs": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Good",
+                                    "value": "good"
+                                },
+                                {
+                                    "displayName": "Bad",
+                                    "value": "bad"
+                                }
+                            ]
+                        }
+                    },
+                    "goodColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "badColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "showContribution": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "topMovers": {
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "statusBands": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "statusLow": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "statusHigh": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "midColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "whatIf": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "keepScenario": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "scenario": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "levers": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "count": {
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "badges": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "about": {
+                "properties": {
+                    "token": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseStatus": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseOrg": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseEmail": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseType": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseExpiry": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            }
+        },
+        "tooltips": {
+            "supportedTypes": {
+                "default": true,
+                "canvas": true
+            },
+            "roles": [
+                "tooltips"
+            ]
+        },
+        "supportsHighlight": true,
+        "supportsKeyboardFocus": true,
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "supportsMultiVisualSelection": true,
+        "privileges": []
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}

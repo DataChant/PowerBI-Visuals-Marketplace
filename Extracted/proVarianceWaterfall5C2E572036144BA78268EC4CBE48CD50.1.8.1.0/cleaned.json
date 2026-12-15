@@ -1,0 +1,1332 @@
+{
+    "visual": {
+        "name": "proVarianceWaterfall",
+        "displayName": "Variance Waterfall Pro",
+        "guid": "proVarianceWaterfall5C2E572036144BA78268EC4CBE48CD50",
+        "visualClassName": "Visual",
+        "version": "1.8.1.0",
+        "description": "Tailored Power BI visual: Variance Waterfall Pro with IBCS bar styles, scenario comparison, integrated subtotals, and income statement mode.",
+        "supportUrl": "https://visuals.beonpurpose.co/support",
+        "gitHubUrl": "https://github.com/beon-andrew/power-bi-variance-waterfall"
+    },
+    "author": {
+        "name": "Be On Purpose Corp",
+        "email": "support@beonpurpose.co"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {
+        "en-US": {
+            "Pvm_Footnote_CurrentVolume": "Price effect at current volume; volume and mix at comparison prices.",
+            "Pvm_Footnote_BaseVolume": "Price effect at comparison volume; volume and mix at current prices."
+        }
+    },
+    "capabilities": {
+        "dataRoles": [
+            {
+                "name": "category",
+                "displayName": "Category",
+                "description": "Waterfall steps, such as P&L lines or variance drivers",
+                "kind": "Grouping"
+            },
+            {
+                "name": "barType",
+                "displayName": "Bar type",
+                "description": "Optional. Rows tagged Subtotal or Total show the running total instead of a change",
+                "kind": "Grouping"
+            },
+            {
+                "name": "period",
+                "displayName": "Period",
+                "description": "Optional. Chains several periods in one bridge (Standard waterfall): each period's total, then the changes to the next",
+                "kind": "Grouping"
+            },
+            {
+                "name": "multiples",
+                "displayName": "Small multiples",
+                "description": "Optional. Draws one bridge per value, such as region or segment",
+                "kind": "Grouping"
+            },
+            {
+                "name": "value",
+                "displayName": "Value",
+                "description": "Change for each category (Standard waterfall mode)",
+                "kind": "Measure"
+            },
+            {
+                "name": "scenarioActual",
+                "displayName": "Actuals",
+                "description": "Actual values (Variance bridge mode)",
+                "kind": "Measure"
+            },
+            {
+                "name": "scenarioPlan",
+                "displayName": "Plan / Budget",
+                "description": "Reference scenario for the variance bridge",
+                "kind": "Measure"
+            },
+            {
+                "name": "scenarioForecast",
+                "displayName": "Forecast",
+                "description": "Reference scenario for the variance bridge",
+                "kind": "Measure"
+            },
+            {
+                "name": "scenarioPriorYear",
+                "displayName": "Prior year",
+                "description": "Reference scenario for the variance bridge",
+                "kind": "Measure"
+            },
+            {
+                "name": "volumeActual",
+                "displayName": "Volume (actuals)",
+                "description": "Units sold in the actual period (Price-volume-mix bridge)",
+                "kind": "Measure"
+            },
+            {
+                "name": "volumeReference",
+                "displayName": "Volume (comparison)",
+                "description": "Units sold in the comparison period (Price-volume-mix bridge)",
+                "kind": "Measure"
+            },
+            {
+                "name": "costActual",
+                "displayName": "Cost (actuals)",
+                "description": "Optional. Cost in the actual period: the PVM bridge then runs on margin",
+                "kind": "Measure"
+            },
+            {
+                "name": "costReference",
+                "displayName": "Cost (comparison)",
+                "description": "Optional. Cost in the comparison period (Price-volume-mix bridge)",
+                "kind": "Measure"
+            },
+            {
+                "name": "target",
+                "displayName": "Target",
+                "description": "Optional. Target for the closing total: draws a target line with the gap",
+                "kind": "Measure"
+            },
+            {
+                "name": "comment",
+                "displayName": "Comments",
+                "description": "Optional. Text per category, such as a reason for the variance: numbered markers on the bars and a comments panel",
+                "kind": "Measure"
+            },
+            {
+                "name": "tooltip",
+                "displayName": "Tooltips",
+                "description": "Extra measures shown in the tooltip",
+                "kind": "Measure"
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "barType": {
+                            "max": 1
+                        },
+                        "value": {
+                            "max": 1
+                        },
+                        "scenarioActual": {
+                            "max": 1
+                        },
+                        "scenarioPlan": {
+                            "max": 1
+                        },
+                        "scenarioForecast": {
+                            "max": 1
+                        },
+                        "scenarioPriorYear": {
+                            "max": 1
+                        },
+                        "period": {
+                            "max": 1
+                        },
+                        "multiples": {
+                            "max": 1
+                        },
+                        "volumeActual": {
+                            "max": 1
+                        },
+                        "volumeReference": {
+                            "max": 1
+                        },
+                        "costActual": {
+                            "max": 1
+                        },
+                        "costReference": {
+                            "max": 1
+                        },
+                        "target": {
+                            "max": 1
+                        },
+                        "comment": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "categorical": {
+                    "categories": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "category"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "barType"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "period"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "multiples"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "top": {
+                                "count": 1000
+                            }
+                        }
+                    },
+                    "values": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "value"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "scenarioActual"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "scenarioPlan"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "scenarioForecast"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "scenarioPriorYear"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "volumeActual"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "volumeReference"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "costActual"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "costReference"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "target"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "comment"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "tooltip"
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "general": {
+                "displayName": "General",
+                "properties": {
+                    "mode": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Standard waterfall",
+                                    "value": "standard"
+                                },
+                                {
+                                    "displayName": "Variance bridge (reference to actual)",
+                                    "value": "variance"
+                                },
+                                {
+                                    "displayName": "Price-volume-mix bridge",
+                                    "value": "pvm"
+                                }
+                            ]
+                        }
+                    },
+                    "reference": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Plan / Budget",
+                                    "value": "plan"
+                                },
+                                {
+                                    "displayName": "Forecast",
+                                    "value": "forecast"
+                                },
+                                {
+                                    "displayName": "Prior year",
+                                    "value": "priorYear"
+                                }
+                            ]
+                        }
+                    },
+                    "pvmMethod": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Price at current volume",
+                                    "value": "currentVolume"
+                                },
+                                {
+                                    "displayName": "Price at comparison volume",
+                                    "value": "baseVolume"
+                                }
+                            ]
+                        }
+                    },
+                    "stylePreset": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Custom colors",
+                                    "value": "custom"
+                                },
+                                {
+                                    "displayName": "IBCS notation",
+                                    "value": "ibcs"
+                                }
+                            ]
+                        }
+                    },
+                    "orientation": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Left to right (columns)",
+                                    "value": "vertical"
+                                },
+                                {
+                                    "displayName": "Top to bottom (bars)",
+                                    "value": "horizontal"
+                                }
+                            ]
+                        }
+                    },
+                    "notesFontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    }
+                }
+            },
+            "multiples": {
+                "displayName": "Small multiples",
+                "properties": {
+                    "columns": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "scale": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Shared across panels",
+                                    "value": "shared"
+                                },
+                                {
+                                    "displayName": "Independent per panel",
+                                    "value": "independent"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "totals": {
+                "displayName": "Totals and subtotals",
+                "properties": {
+                    "showTotal": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "totalLabel": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "startLabel": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "endLabel": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "subtotalAfter": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "subtotalLabel": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "categories": {
+                "displayName": "Categories",
+                "properties": {
+                    "sortBy": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Data order",
+                                    "value": "data"
+                                },
+                                {
+                                    "displayName": "Change (largest first)",
+                                    "value": "deltaDesc"
+                                },
+                                {
+                                    "displayName": "Absolute change (largest first)",
+                                    "value": "absDeltaDesc"
+                                }
+                            ]
+                        }
+                    },
+                    "topN": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "otherLabel": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "bars": {
+                "displayName": "Bars",
+                "properties": {
+                    "increaseColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "decreaseColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "totalColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "subtotalColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "startColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "invertColors": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "barWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "adverseHatch": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "connectors": {
+                "displayName": "Connectors",
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "color": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "style": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Solid",
+                                    "value": "solid"
+                                },
+                                {
+                                    "displayName": "Dashed",
+                                    "value": "dashed"
+                                }
+                            ]
+                        }
+                    },
+                    "width": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "labels": {
+                "displayName": "Data labels",
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "content": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Value",
+                                    "value": "value"
+                                },
+                                {
+                                    "displayName": "% of base",
+                                    "value": "percent"
+                                },
+                                {
+                                    "displayName": "Value and % of base",
+                                    "value": "both"
+                                }
+                            ]
+                        }
+                    },
+                    "position": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Outside end",
+                                    "value": "outside"
+                                },
+                                {
+                                    "displayName": "Inside center",
+                                    "value": "inside"
+                                }
+                            ]
+                        }
+                    },
+                    "displayUnits": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Auto",
+                                    "value": "auto"
+                                },
+                                {
+                                    "displayName": "None",
+                                    "value": "none"
+                                },
+                                {
+                                    "displayName": "Thousands",
+                                    "value": "thousands"
+                                },
+                                {
+                                    "displayName": "Millions",
+                                    "value": "millions"
+                                },
+                                {
+                                    "displayName": "Billions",
+                                    "value": "billions"
+                                }
+                            ]
+                        }
+                    },
+                    "decimals": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Auto",
+                                    "value": "auto"
+                                },
+                                {
+                                    "displayName": "0",
+                                    "value": "0"
+                                },
+                                {
+                                    "displayName": "1",
+                                    "value": "1"
+                                },
+                                {
+                                    "displayName": "2",
+                                    "value": "2"
+                                },
+                                {
+                                    "displayName": "3",
+                                    "value": "3"
+                                }
+                            ]
+                        }
+                    },
+                    "format": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "showSign": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "color": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "fontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "bold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "italic": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "pins": {
+                "displayName": "Variance pins",
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "content": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "% variance",
+                                    "value": "percent"
+                                },
+                                {
+                                    "displayName": "Absolute and % variance",
+                                    "value": "both"
+                                }
+                            ]
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "fontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "bold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "italic": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "target": {
+                "displayName": "Target line",
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "color": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "width": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "table": {
+                "displayName": "Data table",
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "content": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Value",
+                                    "value": "value"
+                                },
+                                {
+                                    "displayName": "Value and % of base",
+                                    "value": "both"
+                                }
+                            ]
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "fontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "bold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "italic": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "color": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "valueAxis": {
+                "displayName": "Value axis",
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "gridlines": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "axisStart": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Auto",
+                                    "value": "auto"
+                                },
+                                {
+                                    "displayName": "Zero",
+                                    "value": "zero"
+                                },
+                                {
+                                    "displayName": "Fit to changes",
+                                    "value": "fit"
+                                }
+                            ]
+                        }
+                    },
+                    "displayUnits": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Auto",
+                                    "value": "auto"
+                                },
+                                {
+                                    "displayName": "None",
+                                    "value": "none"
+                                },
+                                {
+                                    "displayName": "Thousands",
+                                    "value": "thousands"
+                                },
+                                {
+                                    "displayName": "Millions",
+                                    "value": "millions"
+                                },
+                                {
+                                    "displayName": "Billions",
+                                    "value": "billions"
+                                }
+                            ]
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "color": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "fixedMax": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "axisMax": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "fontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "bold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "italic": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fixedMin": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "axisMin": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "axisTitle": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "axisTitleText": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "axisTitleSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "gridlineColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "gridlineStyle": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Solid",
+                                    "value": "solid"
+                                },
+                                {
+                                    "displayName": "Dashed",
+                                    "value": "dashed"
+                                },
+                                {
+                                    "displayName": "Dotted",
+                                    "value": "dotted"
+                                }
+                            ]
+                        }
+                    },
+                    "gridlineWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "categoryAxis": {
+                "displayName": "Category axis",
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "color": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "fontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "bold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "italic": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "labelAngle": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Auto",
+                                    "value": "auto"
+                                },
+                                {
+                                    "displayName": "Horizontal",
+                                    "value": "0"
+                                },
+                                {
+                                    "displayName": "Tilted (45\u00b0)",
+                                    "value": "45"
+                                },
+                                {
+                                    "displayName": "Vertical (90\u00b0)",
+                                    "value": "90"
+                                }
+                            ]
+                        }
+                    },
+                    "axisTitle": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "axisTitleText": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "axisTitleSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    }
+                }
+            },
+            "legend": {
+                "displayName": "Legend",
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "position": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Top",
+                                    "value": "top"
+                                },
+                                {
+                                    "displayName": "Bottom",
+                                    "value": "bottom"
+                                }
+                            ]
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "color": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "fontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "bold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "italic": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "about": {
+                "properties": {
+                    "token": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseStatus": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseOrg": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseEmail": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseType": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseExpiry": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "comments": {
+                "displayName": "Comments",
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "position": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "right",
+                                    "displayName": "Right"
+                                },
+                                {
+                                    "value": "bottom",
+                                    "displayName": "Bottom"
+                                }
+                            ]
+                        }
+                    },
+                    "panelSize": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "fontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "bold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "italic": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "color": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "markerColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "scenarioSwitch": {
+                "displayName": "Scenario switch",
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "bold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "italic": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "activeColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "difference": {
+                "displayName": "Difference highlight",
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "bold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "italic": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            }
+        },
+        "sorting": {
+            "default": {}
+        },
+        "tooltips": {
+            "supportedTypes": {
+                "default": true,
+                "canvas": true
+            },
+            "roles": [
+                "tooltip"
+            ]
+        },
+        "supportsHighlight": true,
+        "supportsKeyboardFocus": true,
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "supportsMultiVisualSelection": true,
+        "privileges": [],
+        "drilldown": {
+            "roles": [
+                "category"
+            ]
+        }
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
