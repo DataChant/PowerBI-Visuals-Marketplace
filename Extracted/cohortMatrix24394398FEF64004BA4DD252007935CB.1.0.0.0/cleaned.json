@@ -1,0 +1,412 @@
+{
+    "visual": {
+        "name": "cohortMatrix",
+        "displayName": "Cohort Matrix by PBIStack",
+        "guid": "cohortMatrix24394398FEF64004BA4DD252007935CB",
+        "visualClassName": "Visual",
+        "version": "1.0.0.0",
+        "description": "Zero-DAX cohort & retention analysis. Drop an ID and a date into the field wells and get a correct retention matrix: cohort sizes, weighted averages, honest incomplete-period handling, day/week/month/quarter grains, churn view and revenue/LTV metrics.",
+        "supportUrl": "https://pbistack.com/support/",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "PBIStack",
+        "email": "admin@pbistack.com"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {},
+    "capabilities": {
+        "sorting": {
+            "custom": {}
+        },
+        "supportsHighlight": false,
+        "supportsLandingPage": true,
+        "dataRoles": [
+            {
+                "displayName": "Entity ID (customer / user / employee)",
+                "name": "entity",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Event date (first event = cohort)",
+                "name": "eventDate",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Cohort date (optional \u2014 overrides first event)",
+                "name": "cohortDate",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "End date (optional \u2014 churn / termination)",
+                "name": "endDate",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Value (optional \u2014 revenue etc.)",
+                "name": "value",
+                "kind": "Measure"
+            },
+            {
+                "displayName": "Pre-computed: Cohort",
+                "name": "cohortKey",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Pre-computed: Period index",
+                "name": "periodIndex",
+                "kind": "GroupingOrMeasure"
+            },
+            {
+                "displayName": "Pre-computed: Retained count",
+                "name": "retainedCount",
+                "kind": "Measure"
+            },
+            {
+                "displayName": "Pre-computed: Cohort size",
+                "name": "cohortSize",
+                "kind": "Measure"
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "entity": {
+                            "max": 1
+                        },
+                        "eventDate": {
+                            "max": 1
+                        },
+                        "cohortDate": {
+                            "max": 1
+                        },
+                        "endDate": {
+                            "max": 1
+                        },
+                        "value": {
+                            "max": 1
+                        },
+                        "cohortKey": {
+                            "max": 1
+                        },
+                        "periodIndex": {
+                            "max": 1
+                        },
+                        "retainedCount": {
+                            "max": 1
+                        },
+                        "cohortSize": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "table": {
+                    "rows": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "entity"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "eventDate"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "cohortDate"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "endDate"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "value"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "cohortKey"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "periodIndex"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "retainedCount"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "cohortSize"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "window": {
+                                "count": 30000
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "setup": {
+                "properties": {
+                    "grain": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    },
+                    "definition": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    },
+                    "metric": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    },
+                    "maxPeriods": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "minCohortSize": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "completeOnly": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "churnView": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "newestFirst": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fiscalMonthOffset": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "display": {
+                "properties": {
+                    "darkMode": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showHeader": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headerText": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "hidePeriod0": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showAverages": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "weightedAverages": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showCohortSize": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showAbsolute": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "decimals": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    }
+                }
+            },
+            "heatmap": {
+                "properties": {
+                    "palette": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    },
+                    "useMid": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "midColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "lowColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "highColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "scaleMax": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "excludeFirstCohort": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "reverseColors": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "scaleScope": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    }
+                }
+            },
+            "about": {
+                "properties": {
+                    "showVersion": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "licence": {
+                "properties": {
+                    "key": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "seal": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "simulate": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "real",
+                                    "displayName": "Ask Power BI (real)"
+                                },
+                                {
+                                    "value": "licensed",
+                                    "displayName": "Licensed"
+                                },
+                                {
+                                    "value": "unlicensed",
+                                    "displayName": "Unlicensed"
+                                },
+                                {
+                                    "value": "unknown",
+                                    "displayName": "Not known (offline / signed out)"
+                                },
+                                {
+                                    "value": "unsupported",
+                                    "displayName": "Unsupported environment"
+                                }
+                            ]
+                        }
+                    },
+                    "simulateReader": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "status": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "replace": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "keepUnlicensed": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            }
+        },
+        "privileges": [
+            {
+                "name": "LocalStorage",
+                "essential": false
+            }
+        ]
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}

@@ -1,0 +1,699 @@
+{
+    "visual": {
+        "name": "statsSuite",
+        "displayName": "Statistics Suite by PBIStack",
+        "guid": "statsSuite63E0AF8DF33146659B4E3AC75D14B560",
+        "visualClassName": "Visual",
+        "version": "1.0.0.0",
+        "description": "Box plot, violin, beeswarm, histogram and correlation matrix in one visual. Rigorous statistics (Tukey/Excel-compatible quartiles, real KDE), raw-point overlays with cross-filtering, no silent sampling \u2014 the statistics toolkit Power BI is missing.",
+        "supportUrl": "https://pbistack.com/support/",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "PBIStack",
+        "email": "admin@pbistack.com"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {},
+    "capabilities": {
+        "sorting": {
+            "custom": {}
+        },
+        "supportsHighlight": false,
+        "supportsLandingPage": true,
+        "supportsMultiVisualSelection": true,
+        "dataRoles": [
+            {
+                "displayName": "Values",
+                "description": "The numbers to analyze. Distribution & Histogram use the FIRST field; Correlation uses ALL fields (add 2+).",
+                "name": "values",
+                "kind": "GroupingOrMeasure"
+            },
+            {
+                "displayName": "Row detail (ID)",
+                "description": "Keeps data at record level (e.g. Employee, Order ID). Recommended in every chart type \u2014 without it, Power BI may sum everything into one row. Also names outliers and enables point cross-filtering.",
+                "name": "pointId",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Group by",
+                "description": "Distribution only: one box/violin per group. Ignored by Histogram and Correlation.",
+                "name": "category",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Compare by (legend)",
+                "description": "Distribution only: side-by-side comparison within each group. Ignored by Histogram and Correlation.",
+                "name": "legend",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Tooltips",
+                "description": "Extra fields shown when hovering points (Distribution only).",
+                "name": "tooltips",
+                "kind": "GroupingOrMeasure"
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "table": {
+                    "rows": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "category"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "legend"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "values"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "pointId"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "tooltips"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "window": {
+                                "count": 30000
+                            }
+                        }
+                    }
+                },
+                "conditions": [
+                    {
+                        "category": {
+                            "max": 1
+                        },
+                        "legend": {
+                            "max": 1
+                        },
+                        "pointId": {
+                            "max": 1
+                        }
+                    }
+                ]
+            }
+        ],
+        "objects": {
+            "chart": {
+                "properties": {
+                    "chartType": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    },
+                    "advancedMode": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "data": {
+                "properties": {
+                    "rowLimit": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    }
+                }
+            },
+            "layers": {
+                "properties": {
+                    "showBox": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showViolin": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showPoints": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "points": {
+                "properties": {
+                    "pointStyle": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    },
+                    "pointDisplay": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    },
+                    "maxPoints": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "pointColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "outlierColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "outlabels": {
+                "properties": {
+                    "labelOutliers": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "outLabelColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "outLabelSize": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "maxLabels": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "stats": {
+                "properties": {
+                    "quartileMethod": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    },
+                    "whiskerMethod": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    },
+                    "whiskerK": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    },
+                    "pctLow": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "pctHigh": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "showMean": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showN": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "kde": {
+                "properties": {
+                    "kernel": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    },
+                    "bwMultiplier": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "bwAbsolute": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "clamp": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "binning": {
+                "properties": {
+                    "binMode": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    },
+                    "binCount": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "binWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "normalize": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    }
+                }
+            },
+            "barlabels": {
+                "properties": {
+                    "showBarLabels": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "barLabelPosition": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    },
+                    "barLabelColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "barLabelSize": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "curves": {
+                "properties": {
+                    "showKde": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "kdeColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "kdeWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "showNormal": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "normalColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "normalWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "showCumulative": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "cumColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "cumWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "reflines": {
+                "properties": {
+                    "centerLine": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    },
+                    "refSigma": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "refCustom": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "refStyle": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    },
+                    "refColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "refWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "correlation": {
+                "properties": {
+                    "coefficient": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    },
+                    "showValues": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showStars": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "corrDecimals": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "corrLabelSize": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "negColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "posColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "axis": {
+                "properties": {
+                    "groupSort": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    },
+                    "axisMin": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "axisMax": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "yMax": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "logScale": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "gridlines": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "axisFontSize": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "axisFontColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "decimals": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "colors": {
+                "properties": {
+                    "accentColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "fillOpacity": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "barBorderColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "barBorderWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "legendColors": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    }
+                }
+            },
+            "display": {
+                "properties": {
+                    "darkMode": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showCaption": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "captionText": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "fontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "showBanners": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "about": {
+                "properties": {
+                    "showVersion": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "legendOptions": {
+                "properties": {
+                    "position": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    }
+                }
+            },
+            "licence": {
+                "properties": {
+                    "key": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "seal": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "simulate": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "real",
+                                    "displayName": "Ask Power BI (real)"
+                                },
+                                {
+                                    "value": "licensed",
+                                    "displayName": "Licensed"
+                                },
+                                {
+                                    "value": "unlicensed",
+                                    "displayName": "Unlicensed"
+                                },
+                                {
+                                    "value": "unknown",
+                                    "displayName": "Not known (offline / signed out)"
+                                },
+                                {
+                                    "value": "unsupported",
+                                    "displayName": "Unsupported environment"
+                                }
+                            ]
+                        }
+                    },
+                    "simulateReader": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "status": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "replace": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "keepUnlicensed": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            }
+        },
+        "privileges": [
+            {
+                "name": "LocalStorage",
+                "essential": false
+            }
+        ]
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
