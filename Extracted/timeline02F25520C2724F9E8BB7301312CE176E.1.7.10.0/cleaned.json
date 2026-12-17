@@ -1,0 +1,1739 @@
+{
+    "visual": {
+        "name": "timeline",
+        "displayName": "Timeline Pro",
+        "guid": "timeline02F25520C2724F9E8BB7301312CE176E",
+        "visualClassName": "Visual",
+        "version": "1.7.10.0",
+        "description": "Tailored Power BI visual: presentation-first timeline for executive roadmaps and program plans.",
+        "supportUrl": "https://visuals.beonpurpose.co/support",
+        "gitHubUrl": "https://github.com/andrewronchetto/power-bi-timeline"
+    },
+    "author": {
+        "name": "Be On Purpose Corp",
+        "email": "support@beonpurpose.co"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {},
+    "capabilities": {
+        "dataRoles": [
+            {
+                "displayName": "Hierarchy",
+                "name": "taskHierarchy",
+                "kind": "Grouping",
+                "description": "One to three fields, outermost group first. Each level is a column, in the order listed here."
+            },
+            {
+                "displayName": "Task ID",
+                "name": "taskId",
+                "kind": "Grouping",
+                "description": "Unique id per task, used by Dependencies."
+            },
+            {
+                "displayName": "Start Date",
+                "name": "startDate",
+                "kind": "GroupingOrMeasure",
+                "description": "Task start, required."
+            },
+            {
+                "displayName": "End Date",
+                "name": "endDate",
+                "kind": "GroupingOrMeasure",
+                "description": "Task finish."
+            },
+            {
+                "displayName": "Milestone Date",
+                "name": "milestoneDate",
+                "kind": "GroupingOrMeasure",
+                "description": "Date of a milestone row."
+            },
+            {
+                "displayName": "Is Milestone",
+                "name": "isMilestone",
+                "kind": "Grouping",
+                "description": "True for milestone rows."
+            },
+            {
+                "displayName": "Progress %",
+                "name": "progress",
+                "kind": "Measure",
+                "description": "Percent complete, 0 to 100."
+            },
+            {
+                "displayName": "Dependencies",
+                "name": "dependencies",
+                "kind": "Grouping",
+                "description": "Task IDs this task follows, separated by commas or semicolons."
+            },
+            {
+                "displayName": "Status",
+                "name": "status",
+                "kind": "Grouping",
+                "description": "Status text, mapped to On track, At risk, Behind or Done by the Status card rules."
+            },
+            {
+                "displayName": "Baseline start",
+                "name": "baselineStart",
+                "kind": "Grouping",
+                "description": "Planned start date. Drawn as a thin bar under the task bar."
+            },
+            {
+                "displayName": "Baseline end",
+                "name": "baselineEnd",
+                "kind": "Grouping",
+                "description": "Planned finish date. Slip is the finish minus this date, in calendar days."
+            },
+            {
+                "displayName": "Status date",
+                "name": "statusDate",
+                "kind": "GroupingOrMeasure",
+                "description": "The date progress is reported against. Drawn as its own line, separate from Today."
+            },
+            {
+                "displayName": "Lane goal",
+                "name": "laneGoal",
+                "kind": "Grouping",
+                "description": "Goal or OKR text shown under each lane name in swimlane layouts."
+            },
+            {
+                "displayName": "Holidays",
+                "name": "holidays",
+                "kind": "GroupingOrMeasure",
+                "description": "Holiday dates, shaded on the timeline. A date column from a holiday table, or a measure that lists dates as YYYY-MM-DD separated by commas."
+            },
+            {
+                "displayName": "Columns",
+                "name": "gridColumns",
+                "kind": "GroupingOrMeasure",
+                "description": "Extra columns beside the hierarchy (owner, phase). Unlike Hierarchy fields, they do not group rows."
+            },
+            {
+                "displayName": "Tooltip",
+                "name": "tooltip",
+                "kind": "GroupingOrMeasure",
+                "description": "Extra fields for the tooltip."
+            }
+        ],
+        "objects": {
+            "template": {
+                "properties": {
+                    "template": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "presentation"
+                                },
+                                {
+                                    "value": "executive"
+                                },
+                                {
+                                    "value": "swimlane"
+                                },
+                                {
+                                    "value": "gantt"
+                                },
+                                {
+                                    "value": "milestoneStrip"
+                                },
+                                {
+                                    "value": "print"
+                                }
+                            ]
+                        }
+                    },
+                    "density": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "comfortable"
+                                },
+                                {
+                                    "value": "compact"
+                                }
+                            ]
+                        }
+                    },
+                    "appliedTemplate": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "stylePresets": {
+                "properties": {
+                    "preset": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "default"
+                                },
+                                {
+                                    "value": "executive"
+                                },
+                                {
+                                    "value": "roadmap"
+                                },
+                                {
+                                    "value": "gantt"
+                                },
+                                {
+                                    "value": "minimal"
+                                },
+                                {
+                                    "value": "condensed"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "timelineSettings": {
+                "properties": {
+                    "scaleMode": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto"
+                                },
+                                {
+                                    "value": "day"
+                                },
+                                {
+                                    "value": "week"
+                                },
+                                {
+                                    "value": "month"
+                                },
+                                {
+                                    "value": "quarter"
+                                },
+                                {
+                                    "value": "year"
+                                }
+                            ]
+                        }
+                    },
+                    "zoomLevel": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "automaticLabelManagement": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showTodayLine": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "todayLineColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "densityMode": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto"
+                                },
+                                {
+                                    "value": "on"
+                                },
+                                {
+                                    "value": "off"
+                                }
+                            ]
+                        }
+                    },
+                    "rangeMode": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto"
+                                },
+                                {
+                                    "value": "manual"
+                                }
+                            ]
+                        }
+                    },
+                    "manualRangeStart": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "manualRangeEnd": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "fiscalStartMonth": {
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "weekStartMode": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "locale"
+                                },
+                                {
+                                    "value": "sunday"
+                                },
+                                {
+                                    "value": "monday"
+                                }
+                            ]
+                        }
+                    },
+                    "axisStyle": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "tiers"
+                                },
+                                {
+                                    "value": "band"
+                                }
+                            ]
+                        }
+                    },
+                    "fontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "textSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "fontBold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontItalic": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontUnderline": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "textColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "alignment": {
+                        "type": {
+                            "formatting": {
+                                "alignment": true
+                            }
+                        }
+                    },
+                    "textWrap": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "weekend": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "satSun"
+                                },
+                                {
+                                    "value": "friSat"
+                                },
+                                {
+                                    "value": "sun"
+                                },
+                                {
+                                    "value": "none"
+                                }
+                            ]
+                        }
+                    },
+                    "showStatusDateLine": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "statusDateColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "shadeWeekends": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "weekendColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "shadeHolidays": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "holidayColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "nonWorkingTransparency": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "showInAxis": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "taskBars": {
+                "properties": {
+                    "barHeight": {
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "rowGap": {
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "endcapStyle": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "rounded"
+                                },
+                                {
+                                    "value": "chevron"
+                                },
+                                {
+                                    "value": "flat"
+                                }
+                            ]
+                        }
+                    },
+                    "colorMode": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "preset"
+                                },
+                                {
+                                    "value": "single"
+                                },
+                                {
+                                    "value": "topLevel"
+                                },
+                                {
+                                    "value": "status"
+                                }
+                            ]
+                        }
+                    },
+                    "singleColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "summaryColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "progressOverlayVisible": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "progressColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "progressLabelVisible": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "textSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "fontBold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontItalic": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontUnderline": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "textColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "backgroundColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "alignment": {
+                        "type": {
+                            "formatting": {
+                                "alignment": true
+                            }
+                        }
+                    },
+                    "textWrap": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fillStyle": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "solid"
+                                },
+                                {
+                                    "value": "outline"
+                                }
+                            ]
+                        }
+                    },
+                    "summaryStyle": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "bar"
+                                },
+                                {
+                                    "value": "bracket"
+                                }
+                            ]
+                        }
+                    },
+                    "showPercentLabels": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showDateLabels": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showDurationLabels": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "hideLabelsWhenCrowded": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "baselineShow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "baselineColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "slipLabels": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "slipLateColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "slipEarlyColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "milestones": {
+                "properties": {
+                    "showMilestones": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "markerShape": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "diamond"
+                                },
+                                {
+                                    "value": "flag"
+                                },
+                                {
+                                    "value": "circle"
+                                },
+                                {
+                                    "value": "star"
+                                }
+                            ]
+                        }
+                    },
+                    "markerSize": {
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "markerColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "labelPosition": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "above"
+                                },
+                                {
+                                    "value": "below"
+                                },
+                                {
+                                    "value": "alternate"
+                                }
+                            ]
+                        }
+                    },
+                    "leaderLines": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "textSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "fontBold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontItalic": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontUnderline": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "textColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "backgroundColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "alignment": {
+                        "type": {
+                            "formatting": {
+                                "alignment": true
+                            }
+                        }
+                    },
+                    "textWrap": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "trackMode": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto"
+                                },
+                                {
+                                    "value": "manual"
+                                }
+                            ]
+                        }
+                    },
+                    "trackHeight": {
+                        "type": {
+                            "integer": true
+                        }
+                    }
+                }
+            },
+            "dependenciesSettings": {
+                "properties": {
+                    "displayMode": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto"
+                                },
+                                {
+                                    "value": "on"
+                                },
+                                {
+                                    "value": "off"
+                                }
+                            ]
+                        }
+                    },
+                    "lineColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "lineWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "hideWhenCrowded": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "criticalPath": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "criticalColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "labels": {
+                "properties": {
+                    "fontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "textSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "textColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "backgroundColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "fontBold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontItalic": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontUnderline": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "alignment": {
+                        "type": {
+                            "formatting": {
+                                "alignment": true
+                            }
+                        }
+                    },
+                    "showDateLabels": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showDurationLabels": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showPercentLabels": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "textWrap": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "hierarchyPanel": {
+                "properties": {
+                    "showPanel": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "defaultWidth": {
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "separatorVisible": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "separatorColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "mergedCells": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "levelWidth": {
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "fontFamily": {
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "textSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "fontBold": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontItalic": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontUnderline": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "textColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "alignment": {
+                        "type": {
+                            "formatting": {
+                                "alignment": true
+                            }
+                        }
+                    },
+                    "textWrap": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "freezeLevel": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "levelLayout": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "tabular"
+                                },
+                                {
+                                    "value": "compact"
+                                }
+                            ]
+                        }
+                    },
+                    "showToggle": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "toggleIcons": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "triangle"
+                                },
+                                {
+                                    "value": "chevron"
+                                },
+                                {
+                                    "value": "plusMinus"
+                                }
+                            ]
+                        }
+                    },
+                    "startShow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "startName": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "startWidth": {
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "startFreeze": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "finishShow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "finishName": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "finishWidth": {
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "finishFreeze": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "durationShow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "durationName": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "durationWidth": {
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "durationFreeze": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "progressShow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "progressName": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "progressWidth": {
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "progressFreeze": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "statusShow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "statusName": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "statusWidth": {
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "statusFreeze": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "layout": {
+                "properties": {
+                    "timelineStyle": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "standard"
+                                },
+                                {
+                                    "value": "swimlaneRoadmap"
+                                },
+                                {
+                                    "value": "ganttStyle"
+                                },
+                                {
+                                    "value": "milestoneOnly"
+                                }
+                            ]
+                        }
+                    },
+                    "rowHeight": {
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "timelinePadding": {
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "minTimelineWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "milestoneTrackMode": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto"
+                                },
+                                {
+                                    "value": "manual"
+                                }
+                            ]
+                        }
+                    },
+                    "milestoneTrackHeight": {
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "gridlinesVisible": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "gridlineColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "rowMode": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "perTask"
+                                },
+                                {
+                                    "value": "packed"
+                                },
+                                {
+                                    "value": "rollup"
+                                }
+                            ]
+                        }
+                    },
+                    "swimlanes": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showTaskRows": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "template": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "presentation"
+                                },
+                                {
+                                    "value": "executive"
+                                },
+                                {
+                                    "value": "swimlane"
+                                },
+                                {
+                                    "value": "gantt"
+                                },
+                                {
+                                    "value": "milestoneStrip"
+                                },
+                                {
+                                    "value": "print"
+                                }
+                            ]
+                        }
+                    },
+                    "density": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "comfortable"
+                                },
+                                {
+                                    "value": "compact"
+                                }
+                            ]
+                        }
+                    },
+                    "appliedTemplate": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "about": {
+                "properties": {
+                    "token": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseStatus": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseOrg": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseEmail": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseType": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseExpiry": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "state": {
+                "properties": {
+                    "collapsedPaths": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "panelWidth": {
+                        "type": {
+                            "integer": true
+                        }
+                    }
+                }
+            },
+            "taskGrid": {
+                "properties": {
+                    "showStart": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showFinish": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showDuration": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showProgress": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "columnWidth": {
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "freezeColumn": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "status": {
+                "properties": {
+                    "showIcon": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "onTrackColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "onTrackValues": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "atRiskColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "atRiskValues": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "behindColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "behindValues": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "doneColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "doneValues": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "notStartedColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "notStartedValues": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            }
+        },
+        "tooltips": {
+            "supportedTypes": {
+                "default": true
+            },
+            "roles": [
+                "tooltip"
+            ],
+            "supportEnhancedTooltips": true
+        },
+        "supportsKeyboardFocus": true,
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "supportsMultiVisualSelection": true,
+        "keepAllMetadataColumns": true,
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "taskHierarchy": {
+                            "min": 1,
+                            "max": 3
+                        },
+                        "taskId": {
+                            "max": 1
+                        },
+                        "startDate": {
+                            "max": 1
+                        },
+                        "endDate": {
+                            "max": 1
+                        },
+                        "milestoneDate": {
+                            "max": 1
+                        },
+                        "isMilestone": {
+                            "max": 1
+                        },
+                        "progress": {
+                            "max": 1
+                        },
+                        "dependencies": {
+                            "max": 1
+                        },
+                        "tooltip": {
+                            "max": 20
+                        },
+                        "status": {
+                            "max": 1
+                        },
+                        "gridColumns": {
+                            "max": 8
+                        },
+                        "baselineStart": {
+                            "max": 1
+                        },
+                        "baselineEnd": {
+                            "max": 1
+                        },
+                        "statusDate": {
+                            "max": 1
+                        },
+                        "laneGoal": {
+                            "max": 1
+                        },
+                        "holidays": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "table": {
+                    "rows": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "taskHierarchy"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "taskId"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "startDate"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "endDate"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "milestoneDate"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "isMilestone"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "progress"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "dependencies"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "status"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "baselineStart"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "baselineEnd"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "statusDate"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "laneGoal"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "holidays"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "gridColumns"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "tooltip"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "window": {
+                                "count": 30000
+                            }
+                        }
+                    }
+                },
+                "categorical": {
+                    "categories": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "taskHierarchy"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "taskId"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "startDate"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "endDate"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "milestoneDate"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "isMilestone"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "dependencies"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "status"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "baselineStart"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "baselineEnd"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "statusDate"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "laneGoal"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "holidays"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "gridColumns"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "tooltip"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "window": {
+                                "count": 30000
+                            }
+                        }
+                    },
+                    "values": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "progress"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "statusDate"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "holidays"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "gridColumns"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "tooltip"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "window": {
+                                "count": 30000
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "privileges": []
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
