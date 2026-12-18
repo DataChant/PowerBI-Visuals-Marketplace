@@ -1,0 +1,966 @@
+{
+    "visual": {
+        "name": "modernKPI",
+        "displayName": "ModernKPI",
+        "guid": "modernKPIE8B24F71C6A349D0A5E1B8C4F209D631",
+        "visualClassName": "Visual",
+        "version": "1.1.0.0",
+        "description": "Modern KPI Card & Multi-Card Grid with exact DAX totals, logos, rating symbols, trend sparklines, and 13 themes + Custom Theme.",
+        "supportUrl": "https://storytellit.app/support.html#modernkpi",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "W Must AB",
+        "email": "support@storytellit.app"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {
+        "en-US": {
+            "Visual_LandingTitle": "ModernKPI \u2014 Quick Start",
+            "Visual_LandingSubtitle": "Modern KPI cards with exact DAX totals, delta pills, ratings, and sparklines.",
+            "Visual_Step1": "1. Add KPI Value (supports exact weighted DAX totals across periods).",
+            "Visual_Step2": "2. Optional: Add Card / Entity for a multi-card grid & Trend Axis for sparklines.",
+            "Visual_Step3": "3. Optional: Add Rating Score, Compare / Target, and Image / Logo URL.",
+            "Visual_DocsLink": "Open setup guide on storytellit.app",
+            "locale": "en-US",
+            "values": {
+                "Visual_LandingTitle": "ModernKPI \u2014 Quick Start",
+                "Visual_LandingSubtitle": "Modern KPI cards with exact DAX totals, delta pills, ratings, and sparklines.",
+                "Visual_Step1": "1. Add KPI Value (supports exact weighted DAX totals across periods).",
+                "Visual_Step2": "2. Optional: Add Card / Entity for a multi-card grid & Trend Axis for sparklines.",
+                "Visual_Step3": "3. Optional: Add Rating Score, Compare / Target, and Image / Logo URL.",
+                "Visual_DocsLink": "Open setup guide on storytellit.app"
+            }
+        },
+        "sv-SE": {
+            "Visual_LandingTitle": "ModernKPI \u2014 Snabbstart",
+            "Visual_LandingSubtitle": "Moderna KPI-kort med exakta DAX-totaler, betyg och trendkurva.",
+            "Visual_Step1": "1. L\u00e4gg till KPI Value (st\u00f6djer exakta viktade DAX-totaler).",
+            "Visual_Step2": "2. Valfritt: L\u00e4gg till Card / Entity f\u00f6r rutn\u00e4t och Trend Axis f\u00f6r trendkurva.",
+            "Visual_Step3": "3. Valfritt: L\u00e4gg till Rating Score, Target och Image / Logo URL.",
+            "Visual_DocsLink": "\u00d6ppna guiden p\u00e5 storytellit.app",
+            "locale": "sv-SE",
+            "values": {
+                "Visual_LandingTitle": "ModernKPI \u2014 Snabbstart",
+                "Visual_LandingSubtitle": "Moderna KPI-kort med exakta DAX-totaler, betyg och trendkurva.",
+                "Visual_Step1": "1. L\u00e4gg till KPI Value (st\u00f6djer exakta viktade DAX-totaler).",
+                "Visual_Step2": "2. Valfritt: L\u00e4gg till Card / Entity f\u00f6r rutn\u00e4t och Trend Axis f\u00f6r trendkurva.",
+                "Visual_Step3": "3. Valfritt: L\u00e4gg till Rating Score, Target och Image / Logo URL.",
+                "Visual_DocsLink": "\u00d6ppna guiden p\u00e5 storytellit.app"
+            }
+        }
+    },
+    "capabilities": {
+        "dataRoles": [
+            {
+                "displayName": "Card Title / Entity (Optional for Multi-Card)",
+                "name": "entity",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Subtitle / Category (Optional)",
+                "name": "subtitle",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Trend Axis (Date / Period - Optional)",
+                "name": "trendAxis",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "KPI Value (Main / Trend Value)",
+                "name": "value",
+                "kind": "Measure"
+            },
+            {
+                "displayName": "Comparison / Target Value (Optional)",
+                "name": "comparisonValue",
+                "kind": "Measure"
+            },
+            {
+                "displayName": "Rating Value (Optional)",
+                "name": "ratingValue",
+                "kind": "Measure"
+            },
+            {
+                "displayName": "Image / Logo URL (Optional)",
+                "name": "imageUrl",
+                "kind": "Measure"
+            },
+            {
+                "displayName": "Status / Note Text (Optional)",
+                "name": "statusNote",
+                "kind": "Measure"
+            },
+            {
+                "displayName": "Trend Sort Order (Optional)",
+                "name": "sortOrder",
+                "kind": "Measure"
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "matrix": {
+                    "rows": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "entity"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "subtitle"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "top": {
+                                "count": 500
+                            }
+                        }
+                    },
+                    "columns": {
+                        "for": {
+                            "in": "trendAxis"
+                        },
+                        "dataReductionAlgorithm": {
+                            "top": {
+                                "count": 300
+                            }
+                        }
+                    },
+                    "values": {
+                        "select": [
+                            {
+                                "bind": {
+                                    "to": "value"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "comparisonValue"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "ratingValue"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "imageUrl"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "statusNote"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "sortOrder"
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        ],
+        "subtotals": {
+            "matrix": {
+                "rowSubtotals": {
+                    "propertyIdentifier": {
+                        "objectName": "callout",
+                        "propertyName": "useRowTotal"
+                    },
+                    "defaultValue": true
+                },
+                "columnSubtotals": {
+                    "propertyIdentifier": {
+                        "objectName": "callout",
+                        "propertyName": "useMeasureTotal"
+                    },
+                    "defaultValue": true
+                },
+                "columnSubtotalsPerLevel": {
+                    "propertyIdentifier": {
+                        "objectName": "callout",
+                        "propertyName": "perColumnLevel"
+                    },
+                    "defaultValue": false
+                },
+                "levelSubtotalEnabled": {
+                    "propertyIdentifier": {
+                        "objectName": "callout",
+                        "propertyName": "levelSubtotalEnabled"
+                    },
+                    "defaultValue": true
+                }
+            }
+        },
+        "objects": {
+            "chartStyle": {
+                "displayName": "Card Style & Theme",
+                "properties": {
+                    "theme": {
+                        "displayName": "Color Theme",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Power BI Report Theme (Auto)",
+                                    "value": "reportTheme"
+                                },
+                                {
+                                    "displayName": "Custom Theme (Own Colors)",
+                                    "value": "custom"
+                                },
+                                {
+                                    "displayName": "Editorial Minimal (Clean)",
+                                    "value": "editorial"
+                                },
+                                {
+                                    "displayName": "The Athletic (Classic)",
+                                    "value": "athletic"
+                                },
+                                {
+                                    "displayName": "FiveThirtyEight (538)",
+                                    "value": "fivethirtyeight"
+                                },
+                                {
+                                    "displayName": "The Economist",
+                                    "value": "economist"
+                                },
+                                {
+                                    "displayName": "Financial Times (FT)",
+                                    "value": "ft"
+                                },
+                                {
+                                    "displayName": "Dark Broadcast",
+                                    "value": "dark"
+                                },
+                                {
+                                    "displayName": "Okabe-Ito (Colorblind-Safe)",
+                                    "value": "okabeIto"
+                                },
+                                {
+                                    "displayName": "Nordic Minimal",
+                                    "value": "nord"
+                                },
+                                {
+                                    "displayName": "New York Times (NYT)",
+                                    "value": "nyt"
+                                },
+                                {
+                                    "displayName": "Viridis (Scientific)",
+                                    "value": "viridis"
+                                },
+                                {
+                                    "displayName": "Classic Sports (Team Colors)",
+                                    "value": "sportsClassic"
+                                }
+                            ]
+                        }
+                    },
+                    "useThemeBackground": {
+                        "displayName": "Use Theme Background",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "customBgColor": {
+                        "displayName": "Custom Canvas Background",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "customSurfaceColor": {
+                        "displayName": "Custom Card Surface",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "customTextColor": {
+                        "displayName": "Custom Primary Text",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "customMutedColor": {
+                        "displayName": "Custom Muted Text",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "customGridColor": {
+                        "displayName": "Custom Borders & Gridlines",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "customAccent1": {
+                        "displayName": "Custom Accent 1 (Primary)",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "customAccent2": {
+                        "displayName": "Custom Accent 2",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "customAccent3": {
+                        "displayName": "Custom Accent 3 (High / Positive)",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "customAccent4": {
+                        "displayName": "Custom Accent 4 (Mid / Highlight)",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "customAccent5": {
+                        "displayName": "Custom Accent 5",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "customAccent6": {
+                        "displayName": "Custom Accent 6 (Low / Negative)",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "fontFamily": {
+                        "displayName": "Global Font",
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "gridColumns": {
+                        "displayName": "Grid Columns (0 = Auto)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "cardSort": {
+                        "displayName": "Card Order",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Power BI Order (Default)",
+                                    "value": "data"
+                                },
+                                {
+                                    "displayName": "Displayed KPI Value (High \u2192 Low)",
+                                    "value": "valueDesc"
+                                },
+                                {
+                                    "displayName": "Displayed KPI Value (Low \u2192 High)",
+                                    "value": "valueAsc"
+                                },
+                                {
+                                    "displayName": "Rating Score (High \u2192 Low)",
+                                    "value": "ratingDesc"
+                                },
+                                {
+                                    "displayName": "Rating Score (Low \u2192 High)",
+                                    "value": "ratingAsc"
+                                },
+                                {
+                                    "displayName": "Title (A \u2192 Z)",
+                                    "value": "titleAsc"
+                                },
+                                {
+                                    "displayName": "Title (Z \u2192 A)",
+                                    "value": "titleDesc"
+                                }
+                            ]
+                        }
+                    },
+                    "cardGap": {
+                        "displayName": "Gap Between Cards (px)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "cornerRadius": {
+                        "displayName": "Card Corner Radius (px)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "showShadow": {
+                        "displayName": "Soft Card Shadow",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showBorder": {
+                        "displayName": "Card Border",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "header": {
+                "displayName": "Header & Image",
+                "properties": {
+                    "titleOverride": {
+                        "displayName": "Title Override (Single Card)",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "subtitleOverride": {
+                        "displayName": "Subtitle Override",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "showImage": {
+                        "displayName": "Show Logo / Image",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "imageSize": {
+                        "displayName": "Image Size (px)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "imageStyle": {
+                        "displayName": "Image Container",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Rounded Badge (Modern)",
+                                    "value": "badge"
+                                },
+                                {
+                                    "displayName": "Circle",
+                                    "value": "circle"
+                                },
+                                {
+                                    "displayName": "Clean (No Box)",
+                                    "value": "clean"
+                                }
+                            ]
+                        }
+                    },
+                    "fontFamily": {
+                        "displayName": "Font Family",
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "fontSize": {
+                        "displayName": "Title Font Size",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "fontBold": {
+                        "displayName": "Bold",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontItalic": {
+                        "displayName": "Italic",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "callout": {
+                "displayName": "KPI Value & Delta",
+                "properties": {
+                    "valueAggregation": {
+                        "displayName": "KPI Headline Value",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Actual Measure Total (Exact DAX)",
+                                    "value": "actual"
+                                },
+                                {
+                                    "displayName": "Latest Period Value",
+                                    "value": "latest"
+                                },
+                                {
+                                    "displayName": "Sum Across Periods",
+                                    "value": "sum"
+                                },
+                                {
+                                    "displayName": "Average Across Periods",
+                                    "value": "avg"
+                                }
+                            ]
+                        }
+                    },
+                    "useMeasureTotal": {
+                        "displayName": "Exact DAX Totals (Subtotals)",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "useRowTotal": {
+                        "displayName": "Request Row Total",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "perColumnLevel": {
+                        "displayName": "Per Column Level",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "levelSubtotalEnabled": {
+                        "displayName": "Level Subtotal Enabled",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "displayUnits": {
+                        "displayName": "Display Units",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Auto",
+                                    "value": "auto"
+                                },
+                                {
+                                    "displayName": "None (Full Number)",
+                                    "value": "none"
+                                },
+                                {
+                                    "displayName": "Thousands (K)",
+                                    "value": "thousands"
+                                },
+                                {
+                                    "displayName": "Millions (M)",
+                                    "value": "millions"
+                                },
+                                {
+                                    "displayName": "Billions (B)",
+                                    "value": "billions"
+                                }
+                            ]
+                        }
+                    },
+                    "decimals": {
+                        "displayName": "Decimals (-1 = Auto)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "prefix": {
+                        "displayName": "Prefix (e.g. $)",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "suffix": {
+                        "displayName": "Suffix (e.g. % or kr)",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "fontFamily": {
+                        "displayName": "Font Family",
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "fontSize": {
+                        "displayName": "Value Font Size",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "fontBold": {
+                        "displayName": "Bold",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontItalic": {
+                        "displayName": "Italic",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showDelta": {
+                        "displayName": "Show Change / Delta Pill",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "deltaSource": {
+                        "displayName": "Delta Comparison",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Auto (Target Field or Prev Period)",
+                                    "value": "auto"
+                                },
+                                {
+                                    "displayName": "Latest vs Previous Period",
+                                    "value": "prev"
+                                },
+                                {
+                                    "displayName": "Latest vs First Period",
+                                    "value": "first"
+                                }
+                            ]
+                        }
+                    },
+                    "invertSentiment": {
+                        "displayName": "Invert Good/Bad (Lower is Better)",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "contextNoteOverride": {
+                        "displayName": "Context Note Override",
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "rating": {
+                "displayName": "Rating Symbols",
+                "properties": {
+                    "show": {
+                        "displayName": "Show Rating (When Field Added)",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "label": {
+                        "displayName": "Rating Label (Optional)",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "symbol": {
+                        "displayName": "Symbol Type",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Dots (\u25cf \u25cf \u25cf \u25cb \u25cb)",
+                                    "value": "dots"
+                                },
+                                {
+                                    "displayName": "Stars (\u2605 \u2605 \u2605 \u2606 \u2606)",
+                                    "value": "stars"
+                                },
+                                {
+                                    "displayName": "Squares (\u25a0 \u25a0 \u25a0 \u25a1 \u25a1)",
+                                    "value": "squares"
+                                },
+                                {
+                                    "displayName": "Diamonds (\u25c6 \u25c6 \u25c6 \u25c7 \u25c7)",
+                                    "value": "diamonds"
+                                },
+                                {
+                                    "displayName": "Pill Bars (\u25ac \u25ac \u25ac \u25ad \u25ad)",
+                                    "value": "pills"
+                                },
+                                {
+                                    "displayName": "Hearts (\u2665 \u2665 \u2665 \u2661 \u2661)",
+                                    "value": "hearts"
+                                }
+                            ]
+                        }
+                    },
+                    "maxSymbols": {
+                        "displayName": "Scale Count (e.g. 5 or 10)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "scaleMode": {
+                        "displayName": "Input Value Scale",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Auto Detect",
+                                    "value": "auto"
+                                },
+                                {
+                                    "displayName": "Relative (Min to Max of Cards)",
+                                    "value": "relative"
+                                },
+                                {
+                                    "displayName": "Direct (0 to Scale Count)",
+                                    "value": "direct"
+                                },
+                                {
+                                    "displayName": "Decimal (0.0 to 1.0)",
+                                    "value": "percent01"
+                                },
+                                {
+                                    "displayName": "Percent (0 to 100)",
+                                    "value": "percent100"
+                                },
+                                {
+                                    "displayName": "Custom Min / Max",
+                                    "value": "custom"
+                                }
+                            ]
+                        }
+                    },
+                    "customMin": {
+                        "displayName": "Custom Min",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "customMax": {
+                        "displayName": "Custom Max",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "invertScale": {
+                        "displayName": "Invert Scale (Lower is Better)",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "rounding": {
+                        "displayName": "Step Precision",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Whole Symbols",
+                                    "value": "whole"
+                                },
+                                {
+                                    "displayName": "Half Symbols (0.5)",
+                                    "value": "half"
+                                },
+                                {
+                                    "displayName": "Exact Fill",
+                                    "value": "exact"
+                                }
+                            ]
+                        }
+                    },
+                    "symbolSize": {
+                        "displayName": "Symbol Size (px)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "colorMode": {
+                        "displayName": "Symbol Coloring",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Theme Accent Color",
+                                    "value": "single"
+                                },
+                                {
+                                    "displayName": "Color by Rating Level",
+                                    "value": "gradient"
+                                }
+                            ]
+                        }
+                    },
+                    "filledColor": {
+                        "displayName": "Filled Color Override",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "showRatingNumber": {
+                        "displayName": "Show Rating Score (e.g. 4.2/5)",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "sparkline": {
+                "displayName": "Trend Sparkline",
+                "properties": {
+                    "show": {
+                        "displayName": "Show Trend Chart",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "title": {
+                        "displayName": "Trend Label (e.g. Historical)",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "chartType": {
+                        "displayName": "Sparkline Type",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Area + Line (Modern)",
+                                    "value": "area"
+                                },
+                                {
+                                    "displayName": "Line Only",
+                                    "value": "line"
+                                },
+                                {
+                                    "displayName": "Mini Columns",
+                                    "value": "bars"
+                                }
+                            ]
+                        }
+                    },
+                    "smoothCurve": {
+                        "displayName": "Smooth Curve",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "colorMode": {
+                        "displayName": "Line Color",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Theme Color",
+                                    "value": "theme"
+                                },
+                                {
+                                    "displayName": "Trend Sentiment (Green / Red)",
+                                    "value": "sentiment"
+                                },
+                                {
+                                    "displayName": "Custom Color",
+                                    "value": "custom"
+                                }
+                            ]
+                        }
+                    },
+                    "customColor": {
+                        "displayName": "Custom Line Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "height": {
+                        "displayName": "Sparkline Height (px)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "showAxisLabels": {
+                        "displayName": "Show Start / End Labels",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showEndDot": {
+                        "displayName": "Highlight Latest Point",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            }
+        },
+        "privileges": [
+            {
+                "name": "WebAccess",
+                "essential": false,
+                "parameters": [
+                    "*"
+                ]
+            }
+        ],
+        "supportsHighlight": true,
+        "supportsMultiVisualSelection": true,
+        "supportsKeyboardFocus": true,
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "tooltips": {
+            "supportedTypes": {
+                "default": true,
+                "canvas": true
+            }
+        }
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
