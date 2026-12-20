@@ -1,0 +1,278 @@
+{
+    "visual": {
+        "name": "pipelineFlowIntegrityRiskRiver",
+        "displayName": "Pipeline Flow & Integrity Risk River",
+        "guid": "pipelineFlowRiskRiver8A4C2E1F9B3D7051",
+        "visualClassName": "Visual",
+        "version": "1.0.1.0",
+        "description": "Alluvial stream visual showing pipeline product flow, integrity risk heat, anomaly markers, temporal playback, and sensor drill-down.",
+        "supportUrl": "https://example.com/support",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "Oil & Gas Analytics",
+        "email": "support@example.com"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {},
+    "capabilities": {
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "supportsKeyboardFocus": true,
+        "privileges": [],
+        "dataRoles": [
+            {
+                "name": "fromSegment",
+                "displayName": "From Segment / Node",
+                "kind": "Grouping"
+            },
+            {
+                "name": "toSegment",
+                "displayName": "To Segment / Node",
+                "kind": "Grouping"
+            },
+            {
+                "name": "timePeriod",
+                "displayName": "Time / Period",
+                "kind": "Grouping"
+            },
+            {
+                "name": "volume",
+                "displayName": "Volume / Flow Rate",
+                "kind": "Measure"
+            },
+            {
+                "name": "riskScore",
+                "displayName": "Risk / Integrity Score",
+                "kind": "Measure"
+            },
+            {
+                "name": "flowRate",
+                "displayName": "Flow Rate / Pressure",
+                "kind": "Measure"
+            },
+            {
+                "name": "anomalyFlag",
+                "displayName": "Event / Anomaly Flag",
+                "kind": "Grouping"
+            },
+            {
+                "name": "productType",
+                "displayName": "Product Type",
+                "kind": "Grouping"
+            },
+            {
+                "name": "tooltips",
+                "displayName": "Sensor / Tooltip Fields",
+                "kind": "GroupingOrMeasure"
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "table": {
+                    "rows": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "fromSegment"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "toSegment"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "timePeriod"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "volume"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "riskScore"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "flowRate"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "anomalyFlag"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "productType"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "tooltips"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "window": {
+                                "count": 30000
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "river": {
+                "properties": {
+                    "colorMode": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "risk",
+                                    "displayName": "Integrity Risk"
+                                },
+                                {
+                                    "value": "flowRate",
+                                    "displayName": "Flow Rate"
+                                },
+                                {
+                                    "value": "product",
+                                    "displayName": "Product Type"
+                                }
+                            ]
+                        }
+                    },
+                    "riskThreshold": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "elevatedThreshold": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "nodeWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "nodePadding": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "ribbonOpacity": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "colors": {
+                "properties": {
+                    "accent": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "lowRisk": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "elevatedRisk": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "highRisk": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "anomaly": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "playback": {
+                "properties": {
+                    "showPlayAxis": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "playInterval": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "showAnomalies": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "display": {
+                "properties": {
+                    "title": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "showLegend": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showFooter": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showDrillPanel": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
