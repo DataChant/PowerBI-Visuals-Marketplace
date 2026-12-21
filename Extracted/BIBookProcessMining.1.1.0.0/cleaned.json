@@ -1,0 +1,553 @@
+{
+    "visual": {
+        "name": "BIBookProcessMining",
+        "displayName": "Process Mining Flow Chart",
+        "guid": "BIBookProcessMining",
+        "visualClassName": "Visual",
+        "version": "1.1.0.0",
+        "description": "Turns raw event logs (Case ID, Activity, Timestamp) into a visual directly-follows graph, allowing you to explore how activities truly follow one another in your process and identify frequent paths and inefficiencies.",
+        "supportUrl": "https://help.bibook.com/en/help/collections/2550380-bi-book-process-mining",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "BI Book",
+        "email": "support@bibook.com"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {
+        "de-DE": {
+            "Role_CaseId_DisplayName": "Fall-ID",
+            "Role_CaseId_Description": "Eindeutige Kennung f\u00fcr jeden Prozessfall (z. B. Rechnungsnummer)",
+            "Role_Activity_DisplayName": "Aktivit\u00e4t",
+            "Role_Activity_Description": "Name des Prozessschritts/Ereignistyps",
+            "Role_Timestamp_DisplayName": "Zeitstempel",
+            "Role_Timestamp_Description": "Datum/Uhrzeit des Ereignisses",
+            "Role_CaseAttribute_DisplayName": "Fallattribut (Vergleich)",
+            "Role_CaseAttribute_Description": "Optionales Attribut auf Fallebene zur Farbcodierung der Aktivit\u00e4tsknoten",
+            "Object_Nodes_DisplayName": "Knoten",
+            "Object_Nodes_FillColor_DisplayName": "F\u00fcllfarbe",
+            "Object_Nodes_FontColor_DisplayName": "Schriftfarbe",
+            "Object_Nodes_FontSize_DisplayName": "Schriftgr\u00f6\u00dfe",
+            "Object_Edges_DisplayName": "Kanten",
+            "Object_Edges_Color_DisplayName": "Farbe",
+            "Object_Edges_ShowLabels_DisplayName": "\u00dcbergangsanzahl anzeigen",
+            "Object_NetSuite_DisplayName": "NetSuite",
+            "Object_NetSuite_AccountId_DisplayName": "Konto-ID",
+            "Object_Jira_DisplayName": "Jira",
+            "Object_Jira_Site_DisplayName": "Website",
+            "Role_Value_DisplayName": "Wert (pro Fall)",
+            "Role_Value_Description": "Optionales Measure mit einem Wert pro Fall, z. B. Rechnungsbetrag. Damit kann das Visual Fl\u00fcsse nach Wert statt nur nach Fallanzahl gewichten und sortieren.",
+            "Role_Kpis_DisplayName": "KPIs (pro Fall)",
+            "Role_Kpis_Description": "Optionale Measures (bis zu 5) mit einem Wert pro Fall, z. B. 1/0 f\u00fcr automatisch genehmigt oder den Rechnungsbetrag. Pro Aktivit\u00e4t, Fluss, Variante und Auswahl als Summe oder Mittelwert angezeigt.",
+            "Object_Kpis_DisplayName": "KPIs",
+            "Object_Kpis_Aggregation_DisplayName": "Aggregation",
+            "Enum_Kpis_Sum": "Summe",
+            "Enum_Kpis_Average": "Mittelwert",
+            "Role_Resource_DisplayName": "Ressource",
+            "Role_Resource_Description": "Optional: wer jeden Schritt ausgef\u00fchrt hat (Benutzer, Team oder System). Erg\u00e4nzt Arbeitslast, \u00dcbergaben und Pr\u00fcfungen auf dieselbe Person."
+        },
+        "en-GB": {
+            "Role_CaseId_DisplayName": "Case ID",
+            "Role_CaseId_Description": "Unique identifier for each process case (e.g. invoice number)",
+            "Role_Activity_DisplayName": "Activity",
+            "Role_Activity_Description": "Name of the process step / event type",
+            "Role_Timestamp_DisplayName": "Timestamp",
+            "Role_Timestamp_Description": "Date/time when the activity occurred",
+            "Role_CaseAttribute_DisplayName": "Case Attribute (Benchmark)",
+            "Role_CaseAttribute_Description": "Optional case-level attribute used to colour-code activity nodes",
+            "Object_Nodes_DisplayName": "Nodes",
+            "Object_Nodes_FillColor_DisplayName": "Fill colour",
+            "Object_Nodes_FontColor_DisplayName": "Font colour",
+            "Object_Nodes_FontSize_DisplayName": "Font size",
+            "Object_Edges_DisplayName": "Edges",
+            "Object_Edges_Color_DisplayName": "Colour",
+            "Object_Edges_ShowLabels_DisplayName": "Show transition counts",
+            "Object_NetSuite_DisplayName": "NetSuite",
+            "Object_NetSuite_AccountId_DisplayName": "Account ID",
+            "Object_Jira_DisplayName": "Jira",
+            "Object_Jira_Site_DisplayName": "Site",
+            "Role_Value_DisplayName": "Value (per case)",
+            "Role_Value_Description": "Optional measure with one value per case, e.g. invoice amount. Lets the visual size and rank flows by value as well as by case count.",
+            "Role_Kpis_DisplayName": "KPIs (per case)",
+            "Role_Kpis_Description": "Optional measures (up to 5) with one value per case, e.g. 1/0 for automatically approved, or the invoice amount. Shown per activity, flow, variant and selection, summed or averaged.",
+            "Object_Kpis_DisplayName": "KPIs",
+            "Object_Kpis_Aggregation_DisplayName": "Aggregation",
+            "Enum_Kpis_Sum": "Sum",
+            "Enum_Kpis_Average": "Average",
+            "Role_Resource_DisplayName": "Resource",
+            "Role_Resource_Description": "Optional: who performed each step (user, team or system). Adds workload, handovers and same-person checks."
+        },
+        "en-US": {
+            "Role_CaseId_DisplayName": "Case ID",
+            "Role_CaseId_Description": "Unique identifier for each process case (e.g. invoice number)",
+            "Role_Activity_DisplayName": "Activity",
+            "Role_Activity_Description": "Name of the process step / event type",
+            "Role_Timestamp_DisplayName": "Timestamp",
+            "Role_Timestamp_Description": "Date/time when the activity occurred",
+            "Role_CaseAttribute_DisplayName": "Case Attribute (Benchmark)",
+            "Role_CaseAttribute_Description": "Optional case-level attribute used to color-code activity nodes",
+            "Object_Nodes_DisplayName": "Nodes",
+            "Object_Nodes_FillColor_DisplayName": "Fill color",
+            "Object_Nodes_FontColor_DisplayName": "Font color",
+            "Object_Nodes_FontSize_DisplayName": "Font size",
+            "Object_Edges_DisplayName": "Edges",
+            "Object_Edges_Color_DisplayName": "Color",
+            "Object_Edges_ShowLabels_DisplayName": "Show transition counts",
+            "Object_NetSuite_DisplayName": "NetSuite",
+            "Object_NetSuite_AccountId_DisplayName": "Account ID",
+            "Object_Jira_DisplayName": "Jira",
+            "Object_Jira_Site_DisplayName": "Site",
+            "Role_Value_DisplayName": "Value (per case)",
+            "Role_Value_Description": "Optional measure with one value per case, e.g. invoice amount. Lets the visual size and rank flows by value as well as by case count.",
+            "Role_Kpis_DisplayName": "KPIs (per case)",
+            "Role_Kpis_Description": "Optional measures (up to 5) with one value per case, e.g. 1/0 for automatically approved, or the invoice amount. Shown per activity, flow, variant and selection, summed or averaged.",
+            "Object_Kpis_DisplayName": "KPIs",
+            "Object_Kpis_Aggregation_DisplayName": "Aggregation",
+            "Enum_Kpis_Sum": "Sum",
+            "Enum_Kpis_Average": "Average",
+            "Role_Resource_DisplayName": "Resource",
+            "Role_Resource_Description": "Optional: who performed each step (user, team or system). Adds workload, handovers and same-person checks."
+        },
+        "fi-FI": {
+            "Role_CaseId_DisplayName": "Tapaustunnus",
+            "Role_CaseId_Description": "Yksil\u00f6llinen tunniste jokaiselle prosessitapaukselle (esim. laskun numero)",
+            "Role_Activity_DisplayName": "Aktiviteetti",
+            "Role_Activity_Description": "Prosessivaiheen/tapahtumatyypin nimi",
+            "Role_Timestamp_DisplayName": "Aikaleima",
+            "Role_Timestamp_Description": "Aktiviteetin tapahtuma-aika",
+            "Role_CaseAttribute_DisplayName": "Tapauksen ominaisuus (vertailu)",
+            "Role_CaseAttribute_Description": "Valinnainen tapaustason ominaisuus, jota k\u00e4ytet\u00e4\u00e4n aktiviteettisolmujen v\u00e4ritykseen",
+            "Object_Nodes_DisplayName": "Solmut",
+            "Object_Nodes_FillColor_DisplayName": "T\u00e4ytt\u00f6v\u00e4ri",
+            "Object_Nodes_FontColor_DisplayName": "Fontin v\u00e4ri",
+            "Object_Nodes_FontSize_DisplayName": "Fontin koko",
+            "Object_Edges_DisplayName": "Reunat",
+            "Object_Edges_Color_DisplayName": "V\u00e4ri",
+            "Object_Edges_ShowLabels_DisplayName": "N\u00e4yt\u00e4 siirtymien m\u00e4\u00e4r\u00e4",
+            "Object_NetSuite_DisplayName": "NetSuite",
+            "Object_NetSuite_AccountId_DisplayName": "Tili-ID",
+            "Object_Jira_DisplayName": "Jira",
+            "Object_Jira_Site_DisplayName": "Sivusto",
+            "Role_Value_DisplayName": "Arvo (tapausta kohden)",
+            "Role_Value_Description": "Valinnainen mittari, jolla on yksi arvo tapausta kohden, esim. laskun summa. Visualisointi voi t\u00e4ll\u00f6in mitoittaa ja j\u00e4rjest\u00e4\u00e4 reitit arvon mukaan tapausm\u00e4\u00e4r\u00e4n lis\u00e4ksi.",
+            "Role_Kpis_DisplayName": "KPI:t (tapausta kohden)",
+            "Role_Kpis_Description": "Valinnaiset mittarit (enint\u00e4\u00e4n 5), joilla on yksi arvo tapausta kohden, esim. 1/0 automaattisesti hyv\u00e4ksytylle tai laskun summa. N\u00e4ytet\u00e4\u00e4n toiminnoittain, siirtymitt\u00e4in, varianteittain ja valinnoittain summana tai keskiarvona.",
+            "Object_Kpis_DisplayName": "KPI:t",
+            "Object_Kpis_Aggregation_DisplayName": "Koostaminen",
+            "Enum_Kpis_Sum": "Summa",
+            "Enum_Kpis_Average": "Keskiarvo",
+            "Role_Resource_DisplayName": "Resurssi",
+            "Role_Resource_Description": "Valinnainen: kuka suoritti kunkin vaiheen (k\u00e4ytt\u00e4j\u00e4, tiimi tai j\u00e4rjestelm\u00e4). Lis\u00e4\u00e4 ty\u00f6kuorman, luovutukset ja saman henkil\u00f6n tarkistukset."
+        },
+        "sv-SE": {
+            "Role_CaseId_DisplayName": "\u00c4rende-ID",
+            "Role_CaseId_Description": "Unikt ID f\u00f6r varje process\u00e4rende (t.ex. fakturanummer)",
+            "Role_Activity_DisplayName": "Aktivitet",
+            "Role_Activity_Description": "Namn p\u00e5 processsteget/h\u00e4ndelsetypen",
+            "Role_Timestamp_DisplayName": "Tidsst\u00e4mpel",
+            "Role_Timestamp_Description": "Datum/tid d\u00e5 aktiviteten intr\u00e4ffade",
+            "Role_CaseAttribute_DisplayName": "\u00c4rendeattribut (j\u00e4mf\u00f6relse)",
+            "Role_CaseAttribute_Description": "Valfritt attribut p\u00e5 \u00e4rendeniv\u00e5 som anv\u00e4nds f\u00f6r att f\u00e4rgkoda aktivitetsnoder",
+            "Object_Nodes_DisplayName": "Noder",
+            "Object_Nodes_FillColor_DisplayName": "Fyllningsf\u00e4rg",
+            "Object_Nodes_FontColor_DisplayName": "Textf\u00e4rg",
+            "Object_Nodes_FontSize_DisplayName": "Textstorlek",
+            "Object_Edges_DisplayName": "Kanter",
+            "Object_Edges_Color_DisplayName": "F\u00e4rg",
+            "Object_Edges_ShowLabels_DisplayName": "Visa antal \u00f6verg\u00e5ngar",
+            "Object_NetSuite_DisplayName": "NetSuite",
+            "Object_NetSuite_AccountId_DisplayName": "Konto-ID",
+            "Object_Jira_DisplayName": "Jira",
+            "Object_Jira_Site_DisplayName": "Webbplats",
+            "Role_Value_DisplayName": "V\u00e4rde (per \u00e4rende)",
+            "Role_Value_Description": "Valfritt m\u00e5tt med ett v\u00e4rde per \u00e4rende, t.ex. fakturabelopp. L\u00e5ter visualiseringen storleksanpassa och rangordna fl\u00f6den efter v\u00e4rde och inte bara efter antal \u00e4renden.",
+            "Role_Kpis_DisplayName": "KPI:er (per \u00e4rende)",
+            "Role_Kpis_Description": "Valfria m\u00e5tt (h\u00f6gst 5) med ett v\u00e4rde per \u00e4rende, t.ex. 1/0 f\u00f6r automatiskt godk\u00e4nd eller fakturabeloppet. Visas per aktivitet, fl\u00f6de, variant och urval, summerat eller som medelv\u00e4rde.",
+            "Object_Kpis_DisplayName": "KPI:er",
+            "Object_Kpis_Aggregation_DisplayName": "Aggregering",
+            "Enum_Kpis_Sum": "Summa",
+            "Enum_Kpis_Average": "Medelv\u00e4rde",
+            "Role_Resource_DisplayName": "Resurs",
+            "Role_Resource_Description": "Valfritt: vem som utf\u00f6rde varje steg (anv\u00e4ndare, team eller system). L\u00e4gger till arbetsbelastning, \u00f6verl\u00e4mningar och kontroller av samma person."
+        }
+    },
+    "capabilities": {
+        "dataRoles": [
+            {
+                "name": "caseId",
+                "kind": "Grouping",
+                "displayName": "Case ID",
+                "displayNameKey": "Role_CaseId_DisplayName",
+                "description": "Unique identifier for each process case (e.g. invoice number)",
+                "descriptionKey": "Role_CaseId_Description"
+            },
+            {
+                "name": "activity",
+                "kind": "Grouping",
+                "displayName": "Activity",
+                "displayNameKey": "Role_Activity_DisplayName",
+                "description": "Name of the process step / event type",
+                "descriptionKey": "Role_Activity_Description"
+            },
+            {
+                "name": "timestamp",
+                "kind": "Grouping",
+                "displayName": "Timestamp",
+                "displayNameKey": "Role_Timestamp_DisplayName",
+                "description": "Date/time when the activity occurred",
+                "descriptionKey": "Role_Timestamp_Description"
+            },
+            {
+                "name": "caseAttribute",
+                "kind": "Grouping",
+                "displayName": "Case Attribute (Benchmark)",
+                "displayNameKey": "Role_CaseAttribute_DisplayName",
+                "description": "Optional case-level attribute used to color-code activity nodes",
+                "descriptionKey": "Role_CaseAttribute_Description"
+            },
+            {
+                "name": "resource",
+                "kind": "Grouping",
+                "displayName": "Resource",
+                "displayNameKey": "Role_Resource_DisplayName",
+                "description": "Optional: who performed each step (user, team or system). Adds workload, handovers and same-person checks.",
+                "descriptionKey": "Role_Resource_Description"
+            },
+            {
+                "name": "value",
+                "kind": "Measure",
+                "displayName": "Value (per case)",
+                "displayNameKey": "Role_Value_DisplayName",
+                "description": "Optional measure with one value per case, e.g. invoice amount. Lets the visual size and rank flows by value as well as by case count.",
+                "descriptionKey": "Role_Value_Description"
+            },
+            {
+                "name": "kpis",
+                "kind": "Measure",
+                "displayName": "KPIs (per case)",
+                "displayNameKey": "Role_Kpis_DisplayName",
+                "description": "Optional measures (up to 5) with one value per case, e.g. 1/0 for automatically approved, or the invoice amount. Shown per activity, flow, variant and selection, summed or averaged.",
+                "descriptionKey": "Role_Kpis_Description"
+            }
+        ],
+        "objects": {
+            "general": {
+                "properties": {
+                    "filter": {
+                        "type": {
+                            "filter": {}
+                        }
+                    }
+                }
+            },
+            "nodes": {
+                "displayName": "Nodes",
+                "displayNameKey": "Object_Nodes_DisplayName",
+                "properties": {
+                    "fillColor": {
+                        "displayName": "Fill color",
+                        "displayNameKey": "Object_Nodes_FillColor_DisplayName",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "fontColor": {
+                        "displayName": "Font color",
+                        "displayNameKey": "Object_Nodes_FontColor_DisplayName",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "fontSize": {
+                        "displayName": "Font size",
+                        "displayNameKey": "Object_Nodes_FontSize_DisplayName",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "edges": {
+                "displayName": "Edges",
+                "displayNameKey": "Object_Edges_DisplayName",
+                "properties": {
+                    "color": {
+                        "displayName": "Color",
+                        "displayNameKey": "Object_Edges_Color_DisplayName",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "showLabels": {
+                        "displayName": "Show transition counts",
+                        "displayNameKey": "Object_Edges_ShowLabels_DisplayName",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "conformance": {
+                "properties": {
+                    "referencePath": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "enabled": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "stepLimits": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "caseLimit": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "models": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "kpis": {
+                "displayName": "KPIs",
+                "displayNameKey": "Object_Kpis_DisplayName",
+                "properties": {
+                    "aggregation": {
+                        "displayName": "Aggregation",
+                        "displayNameKey": "Object_Kpis_Aggregation_DisplayName",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "sum",
+                                    "displayName": "Sum",
+                                    "displayNameKey": "Enum_Kpis_Sum"
+                                },
+                                {
+                                    "value": "average",
+                                    "displayName": "Average",
+                                    "displayNameKey": "Enum_Kpis_Average"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "viewSettings": {
+                "properties": {
+                    "durationMode": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "sizeBy": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "bottlenecks": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "attributeValues": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "compareGroups": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "breakdownMode": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "breakdownHidden": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "whyHidden": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "insightsScope": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "rules": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "kpiColorBy": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "kpiContribution": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "timeBasis": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "systemResources": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "volumeBasis": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "edgeShare": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "netsuite": {
+                "displayName": "NetSuite",
+                "displayNameKey": "Object_NetSuite_DisplayName",
+                "properties": {
+                    "accountId": {
+                        "displayName": "Account ID",
+                        "displayNameKey": "Object_NetSuite_AccountId_DisplayName",
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "jira": {
+                "displayName": "Jira",
+                "displayNameKey": "Object_Jira_DisplayName",
+                "properties": {
+                    "site": {
+                        "displayName": "Site",
+                        "displayNameKey": "Object_Jira_Site_DisplayName",
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            }
+        },
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "caseId": {
+                            "max": 1
+                        },
+                        "activity": {
+                            "max": 1
+                        },
+                        "timestamp": {
+                            "max": 1
+                        },
+                        "resource": {
+                            "max": 1
+                        },
+                        "value": {
+                            "max": 1
+                        },
+                        "kpis": {
+                            "max": 5
+                        }
+                    }
+                ],
+                "table": {
+                    "rows": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "caseId"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "activity"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "timestamp"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "caseAttribute"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "resource"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "value"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "kpis"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "window": {
+                                "count": 30000
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "supportsHighlight": false,
+        "supportsKeyboardFocus": true,
+        "privileges": [
+            {
+                "name": "ExportContent",
+                "essential": false
+            }
+        ]
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}

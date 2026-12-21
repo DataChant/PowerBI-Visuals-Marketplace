@@ -1,0 +1,1855 @@
+{
+    "visual": {
+        "name": "codexForecastGap",
+        "displayName": "Codex Forecast Gap",
+        "guid": "codexForecastGapd71ce671a71c4c1e810739a9e2104c30",
+        "visualClassName": "Visual",
+        "version": "1.0.0.10",
+        "description": "Compare forecast and actual by period, with gap, mean absolute percentage error and aggregate forecast bias.",
+        "supportUrl": "https://nexuscodex.nexus/support",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "Nexus Codex",
+        "email": "harmsolo@nexuscodex.nexus"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {
+        "en-US": {
+            "period": "Period",
+            "actual": "Actual",
+            "forecast": "Forecast",
+            "setup": "Add Period, Actual and Forecast to compare values.",
+            "missingPeriod": "Add a Period field.",
+            "missingActual": "Add an Actual measure.",
+            "missingForecast": "Add a Forecast measure.",
+            "ambiguous": "Use exactly one field in each role.",
+            "empty": "No periods received.",
+            "noPairs": "No complete numeric Actual / Forecast pairs.",
+            "rowCap": "Showing the first {0} periods received; more data is available. Filter the report to see the rest.",
+            "skipped": "{0} incomplete pairs excluded",
+            "zeroActual": "{0} zero actuals excluded from MAPE",
+            "skippedOne": "{0} incomplete pair excluded",
+            "zeroActualOne": "{0} zero actual excluded from MAPE",
+            "biasZeroSum": "Bias unavailable: actuals sum to zero.",
+            "biasUnstable": "Bias is unstable: actuals largely cancel out (their net total is under 10% of their combined size).",
+            "noticeOne": "1 note",
+            "noticeMany": "{0} notes",
+            "overflow": "Some calculations exceed the supported numeric range.",
+            "titleShed": "Title",
+            "periods": "Periods",
+            "plotHidden": "The card is too short to draw the chart: {0} periods, {1}. Make the card taller to see the chart.",
+            "currencyUnknown": "Currency values are shown without a symbol: this visual cannot tell which currency the report uses.",
+            "negativeBias": "Actuals sum below zero: bias divides by the size of that total, so positive still means the forecast ran high.",
+            "bias": "Bias",
+            "biasDefinition": "Bias = (sum of forecast - sum of actual) / |sum of actual|, over complete pairs. Positive means the forecast ran high; negative means it ran low.",
+            "above": "Above forecast",
+            "aboveOf": "{0} of {1}",
+            "aboveLine": "{0} of {1} above forecast",
+            "gap": "Gap",
+            "ape": "Absolute percentage error",
+            "miss": "Miss",
+            "unavailable": "Unavailable",
+            "legendActual": "Actual",
+            "legendForecast": "Forecast",
+            "legendAbove": "Actual above forecast",
+            "legendBelow": "Actual below forecast",
+            "accessible": "Forecast versus actual by period",
+            "unitK": "K",
+            "unitM": "M",
+            "unitBn": "bn",
+            "titleSettings_titleFont": "Font",
+            "titleSettings_titleAlign": "Alignment",
+            "codexTheme_mode_auto": "Automatic",
+            "codexTheme_mode_dark": "Dark",
+            "codexTheme_mode_light": "Light",
+            "codexTheme_neonScope_flare": "Flare colour only",
+            "codexTheme_neonScope_all": "All selected colours",
+            "codexTheme": "Nexus Codex Theme",
+            "codexTheme_mode": "Mode",
+            "codexTheme_mode_neon": "Neon",
+            "codexTheme_surfaceTransparency": "Surface Transparency",
+            "codexTheme_neon": "Neon Glow",
+            "codexTheme_neonColor": "Flare Colour",
+            "codexTheme_neonScope": "Neon Applies To",
+            "codexTheme_glowStrength": "Glow Strength",
+            "background": "Background",
+            "background_backgroundColor": "Background Colour",
+            "background_transparency": "Transparency",
+            "background_show": "Show background",
+            "titleSettings": "Visual Title",
+            "titleSettings_showTitle": "Show Title",
+            "titleSettings_titleText": "Title Text",
+            "titleSettings_titleFontFamily": "Font Family",
+            "titleSettings_titleFontSize": "Font Size",
+            "titleSettings_titleBold": "Bold",
+            "titleSettings_titleItalic": "Italic",
+            "titleSettings_titleUnderline": "Underline",
+            "titleSettings_titleColor": "Font Color",
+            "comparison": "Comparison",
+            "comparison_style": "Style",
+            "comparison_style_lines": "Shaded gap lines",
+            "comparison_style_columns": "Gap columns",
+            "comparison_style_rows": "Dumbbell month rows",
+            "comparison_polarity": "Actual above forecast is",
+            "comparison_polarity_good": "Good",
+            "comparison_polarity_bad": "Bad",
+            "comparison_polarity_neutral": "Neutral",
+            "comparison_showBias": "Show bias",
+            "comparison_showLegend": "Show legend",
+            "comparison_labelLast": "Label last actual",
+            "comparison_fontSize": "Label font size",
+            "comparison_labelDensity": "Label density",
+            "comparison_labelDensity_Desc": "Lines and Columns: how many gap labels to show, from 0 (none) to 100 (as many as fit). Larger gaps are labelled first; labels never overlap each other, the marks or the axes. Rows always shows every gap in its Gap column.",
+            "comparison_displayUnits": "Display units",
+            "comparison_displayUnits_auto": "Auto",
+            "comparison_displayUnits_none": "None",
+            "comparison_displayUnits_thousands": "Thousands",
+            "comparison_displayUnits_millions": "Millions",
+            "comparison_displayUnits_billions": "Billions",
+            "comparison_actualColor": "Actual",
+            "comparison_forecastColor": "Forecast",
+            "comparison_positiveColor": "Positive",
+            "comparison_negativeColor": "Negative",
+            "comparison_neutralColor": "Neutral",
+            "comparison_textColor": "Text",
+            "comparison_secondaryTextColor": "Secondary text",
+            "cardSignature": "Corner Accents",
+            "cardSignature_show": "Show",
+            "cardSignature_style": "Style",
+            "cardSignature_style_cornerBracket": "Corner Brackets",
+            "cardSignature_style_flatBar": "Accent Bar",
+            "cardSignature_style_glassTube": "Glass Tube",
+            "cardSignature_autoColor": "Auto Color",
+            "cardSignature_color": "Custom Color",
+            "cardSignature_cornerRadius": "Corner Radius",
+            "cardSignature_thickness": "Thickness",
+            "cardSignature_mirrorCorners": "Both Corners",
+            "visualBorder": "Border",
+            "visualBorder_show": "Show",
+            "visualBorder_color": "Color",
+            "visualBorder_transparency": "Transparency",
+            "visualBorder_width": "Width (px)",
+            "visualBorder_radius": "Corner Radius (px)",
+            "contentPadding": "Content padding",
+            "contentPadding_top": "Top",
+            "contentPadding_right": "Right",
+            "contentPadding_bottom": "Bottom",
+            "contentPadding_left": "Left",
+            "licence": "Licence",
+            "licence_key": "Suite key",
+            "appearance": "Appearance",
+            "chartSettings": "Chart settings",
+            "appearanceTheme": "Theme",
+            "appearancePadding": "Padding",
+            "summary": "Summary",
+            "summary_metric": "Error measure",
+            "summary_metric_mape": "Avg. forecast error (MAPE)",
+            "summary_metric_wape": "Weighted forecast error (WAPE)",
+            "summary_showAs": "Show as",
+            "summary_showAs_error": "Error",
+            "summary_showAs_accuracy": "Accuracy",
+            "summary_headlineFontFamily": "Font family",
+            "summary_headlineFontSize": "Font size",
+            "summary_headlineBold": "Bold",
+            "summary_headlineFont": "Headline font",
+            "summary_headlineColor": "Headline colour",
+            "summary_subFontFamily": "Font family",
+            "summary_subFontSize": "Font size",
+            "summary_subBold": "Bold",
+            "summary_subFont": "Sub-line font",
+            "summary_subColor": "Sub-line colour",
+            "lines": "Lines",
+            "lines_actualWidth": "Actual width",
+            "lines_forecastWidth": "Forecast width",
+            "lines_forecastStyle": "Forecast line style",
+            "lines_forecastStyle_dashed": "Dashed",
+            "lines_forecastStyle_solid": "Solid",
+            "lines_forecastStyle_dotted": "Dotted",
+            "lines_actualMarkers": "Actual markers",
+            "lines_actualMarkers_auto": "Auto",
+            "lines_actualMarkers_on": "On",
+            "lines_actualMarkers_off": "Off",
+            "lines_forecastMarkers": "Forecast markers",
+            "lines_forecastMarkers_auto": "Auto",
+            "lines_forecastMarkers_on": "On",
+            "lines_forecastMarkers_off": "Off",
+            "lines_markerShape": "Marker shape",
+            "lines_markerShape_circle": "Circle",
+            "lines_markerShape_square": "Square",
+            "lines_markerShape_diamond": "Diamond",
+            "lines_markerSize": "Marker size",
+            "lines_gapTransparency": "Gap shading transparency",
+            "lines_actualArea": "Fill area under Actual",
+            "lines_actualAreaColor": "Actual area colour",
+            "lines_actualAreaTransparency": "Actual area transparency",
+            "lines_actualAreaGradient": "Actual area fades to the axis",
+            "lines_forecastArea": "Fill area under Forecast",
+            "lines_forecastAreaColor": "Forecast area colour",
+            "lines_forecastAreaTransparency": "Forecast area transparency",
+            "lines_forecastAreaGradient": "Forecast area fades to the axis",
+            "xAxis": "X axis",
+            "xAxis_show": "Show X axis",
+            "xAxis_fontFamily": "Font family",
+            "xAxis_fontSize": "Font size",
+            "xAxis_font": "Font",
+            "xAxis_color": "Colour",
+            "xAxis_showTitle": "Title",
+            "yAxis": "Y axis",
+            "yAxis_show": "Show Y axis",
+            "yAxis_fontFamily": "Font family",
+            "yAxis_fontSize": "Font size",
+            "yAxis_font": "Font",
+            "yAxis_color": "Colour",
+            "yAxis_showTitle": "Title",
+            "yAxis_start": "Start",
+            "yAxis_end": "End",
+            "yAxis_decimals": "Decimal places",
+            "yAxis_invert": "Invert range",
+            "gridlines": "Gridlines",
+            "gridlines_show": "Show gridlines",
+            "gridlines_color": "Colour",
+            "gridlines_width": "Width",
+            "gridlines_style": "Style",
+            "gridlines_style_dashed": "Dashed",
+            "gridlines_style_solid": "Solid",
+            "gridlines_style_dotted": "Dotted",
+            "gridlines_transparency": "Transparency",
+            "comparison_labelPosition": "Gap label position",
+            "comparison_labelPosition_top": "Top band",
+            "comparison_labelPosition_along": "Along the lines",
+            "mapeHeadline": "Avg. forecast error",
+            "wapeHeadline": "Weighted forecast error",
+            "mapeHeadlineShort": "MAPE",
+            "wapeHeadlineShort": "WAPE",
+            "mapeAccuracyHeadline": "Avg. forecast accuracy",
+            "wapeAccuracyHeadline": "Weighted forecast accuracy",
+            "accuracyHeadlineShort": "Accuracy",
+            "accuracyDefinition": "Accuracy = 100% - {0} ({0} {1}).",
+            "accuracyFloored": "{0} is {1}, above 100%, so accuracy shows its floor of 0%.",
+            "accuracyUnavailable": "Accuracy is blank: {0} cannot be computed for these rows.",
+            "mapeDefinition": "MAPE: mean absolute percentage error. The average of |actual - forecast| / |actual| over the periods with both values and a nonzero actual.",
+            "wapeDefinition": "WAPE: weighted absolute percentage error = sum of |actual - forecast| / sum of |actual|, over the periods with both values.",
+            "biasRanHigh": "Forecast ran high by {0}",
+            "biasRanLow": "Forecast ran low by {0}",
+            "biasOnTarget": "Forecast on target",
+            "biasRanHighShort": "Ran high by {0}",
+            "biasRanLowShort": "Ran low by {0}",
+            "biasOnTargetShort": "On target",
+            "biasRanHighLabel": "Forecast ran high by",
+            "biasRanLowLabel": "Forecast ran low by",
+            "rangeInvalid": "Y axis Start must be below End.",
+            "rangeInvalidFix": "Lower Start, raise End, or clear one to use Auto.",
+            "legend": "Legend",
+            "legend_position": "Position",
+            "legend_position_top": "Top",
+            "legend_position_bottom": "Bottom",
+            "legend_fontFamily": "Font family",
+            "legend_fontSize": "Font size",
+            "legend_font": "Font",
+            "legend_color": "Colour",
+            "dataLabels": "Data labels",
+            "dataLabels_fontFamily": "Font family",
+            "dataLabels_color": "Colour",
+            "dataLabels_decimals": "Decimal places",
+            "dataLabels_background": "Background",
+            "dataLabels_backgroundColor": "Background colour",
+            "dataLabels_backgroundTransparency": "Background transparency",
+            "events": "Event notes",
+            "events_show": "Show event notes",
+            "events_style": "Show notes as",
+            "events_style_pins": "Pins (tooltip)",
+            "events_style_list": "Pins and a list",
+            "events_color": "Pin colour",
+            "shiftBands": "Shift bands",
+            "shiftBands_show": "Show shift bands",
+            "shiftBands_color1": "First colour",
+            "shiftBands_color2": "Second colour",
+            "shiftBands_transparency": "Transparency",
+            "shiftBands_showLabels": "Show shift names",
+            "staffing": "Staffing strip",
+            "staffing_show": "Show staffing strip",
+            "staffing_onQueueColor": "On-queue colour",
+            "staffing_offQueueColor": "Off-queue colour",
+            "staffing_scheduledColor": "Scheduled colour",
+            "staffing_height": "Height (%)",
+            "staffing_keyPosition": "Key position",
+            "staffing_keyPosition_top": "Top",
+            "staffing_keyPosition_bottom": "Bottom",
+            "staffing_keyPosition_off": "Off",
+            "role_eventNote": "Event note",
+            "role_eventNote_desc": "Optional text measure, blank on periods without an event",
+            "role_eventType": "Event type",
+            "role_eventType_desc": "Optional text measure shown with the note (e.g. Outage, Campaign)",
+            "role_shift": "Shift",
+            "role_shift_desc": "Optional text measure naming the shift for each period; consecutive equal names form a band",
+            "role_onQueue": "On queue",
+            "role_onQueue_desc": "Optional number: agents on queue (staffing strip)",
+            "role_offQueue": "Off queue",
+            "role_offQueue_desc": "Optional number: agents off queue (staffing strip)",
+            "role_staffStatus": "Staffing status",
+            "role_staffStatus_desc": "Optional text measure shown in the staffing strip's tooltip",
+            "role_scheduled": "Scheduled",
+            "role_scheduled_desc": "Optional number: agents scheduled (staffing strip)",
+            "eventsTitle": "Event notes",
+            "staffingTitle": "Staffing",
+            "staffOn": "On queue",
+            "staffOff": "Off queue",
+            "staffSched": "Scheduled",
+            "staffStatus": "Status",
+            "eventMore": "+{0} more notes"
+        }
+    },
+    "capabilities": {
+        "dataRoles": [
+            {
+                "name": "period",
+                "displayName": "Period",
+                "displayNameKey": "period",
+                "kind": "Grouping"
+            },
+            {
+                "name": "actual",
+                "displayName": "Actual",
+                "displayNameKey": "actual",
+                "kind": "Measure"
+            },
+            {
+                "name": "forecast",
+                "displayName": "Forecast",
+                "displayNameKey": "forecast",
+                "kind": "Measure"
+            },
+            {
+                "name": "eventNote",
+                "displayName": "Event note",
+                "displayNameKey": "role_eventNote",
+                "kind": "Measure",
+                "description": "Optional text measure, blank on periods without an event",
+                "descriptionKey": "role_eventNote_desc"
+            },
+            {
+                "name": "eventType",
+                "displayName": "Event type",
+                "displayNameKey": "role_eventType",
+                "kind": "Measure",
+                "description": "Optional text measure shown with the note (e.g. Outage, Campaign)",
+                "descriptionKey": "role_eventType_desc"
+            },
+            {
+                "name": "shift",
+                "displayName": "Shift",
+                "displayNameKey": "role_shift",
+                "kind": "Measure",
+                "description": "Optional text measure naming the shift for each period; consecutive equal names form a band",
+                "descriptionKey": "role_shift_desc"
+            },
+            {
+                "name": "onQueue",
+                "displayName": "On queue",
+                "displayNameKey": "role_onQueue",
+                "kind": "Measure",
+                "description": "Optional number: agents on queue (staffing strip)",
+                "descriptionKey": "role_onQueue_desc"
+            },
+            {
+                "name": "offQueue",
+                "displayName": "Off queue",
+                "displayNameKey": "role_offQueue",
+                "kind": "Measure",
+                "description": "Optional number: agents off queue (staffing strip)",
+                "descriptionKey": "role_offQueue_desc"
+            },
+            {
+                "name": "staffStatus",
+                "displayName": "Staffing status",
+                "displayNameKey": "role_staffStatus",
+                "kind": "Measure",
+                "description": "Optional text measure shown in the staffing strip's tooltip",
+                "descriptionKey": "role_staffStatus_desc"
+            },
+            {
+                "name": "scheduled",
+                "displayName": "Scheduled",
+                "displayNameKey": "role_scheduled",
+                "kind": "Measure",
+                "description": "Optional number: agents scheduled (staffing strip)",
+                "descriptionKey": "role_scheduled_desc"
+            }
+        ],
+        "drilldown": {
+            "roles": [
+                "period"
+            ]
+        },
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "period": {
+                            "max": 1
+                        },
+                        "actual": {
+                            "max": 1
+                        },
+                        "forecast": {
+                            "max": 1
+                        },
+                        "eventNote": {
+                            "max": 1
+                        },
+                        "eventType": {
+                            "max": 1
+                        },
+                        "shift": {
+                            "max": 1
+                        },
+                        "onQueue": {
+                            "max": 1
+                        },
+                        "offQueue": {
+                            "max": 1
+                        },
+                        "staffStatus": {
+                            "max": 1
+                        },
+                        "scheduled": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "categorical": {
+                    "categories": {
+                        "for": {
+                            "in": "period"
+                        },
+                        "dataReductionAlgorithm": {
+                            "window": {
+                                "count": 1000
+                            }
+                        }
+                    },
+                    "values": {
+                        "select": [
+                            {
+                                "bind": {
+                                    "to": "actual"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "forecast"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "eventNote"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "eventType"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "shift"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "onQueue"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "offQueue"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "staffStatus"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "scheduled"
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "codexTheme": {
+                "displayName": "Nexus Codex Theme",
+                "properties": {
+                    "mode": {
+                        "displayName": "Mode",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Automatic",
+                                    "value": "auto",
+                                    "displayNameKey": "codexTheme_mode_auto"
+                                },
+                                {
+                                    "displayName": "Dark",
+                                    "value": "dark",
+                                    "displayNameKey": "codexTheme_mode_dark"
+                                },
+                                {
+                                    "displayName": "Light",
+                                    "value": "light",
+                                    "displayNameKey": "codexTheme_mode_light"
+                                },
+                                {
+                                    "displayName": "Neon",
+                                    "value": "neon",
+                                    "displayNameKey": "codexTheme_mode_neon"
+                                }
+                            ]
+                        },
+                        "description": "Automatic follows your Background colour; Dark and Light force the Codex look. 'neon' is retired and reads as Dark + Neon Glow.",
+                        "displayNameKey": "codexTheme_mode"
+                    },
+                    "surfaceTransparency": {
+                        "displayName": "Surface Transparency",
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayNameKey": "codexTheme_surfaceTransparency"
+                    },
+                    "neon": {
+                        "displayName": "Neon Glow",
+                        "type": {
+                            "bool": true
+                        },
+                        "displayNameKey": "codexTheme_neon"
+                    },
+                    "neonColor": {
+                        "displayName": "Flare Colour",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        },
+                        "displayNameKey": "codexTheme_neonColor"
+                    },
+                    "neonScope": {
+                        "displayName": "Neon Applies To",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Flare colour only",
+                                    "value": "flare",
+                                    "displayNameKey": "codexTheme_neonScope_flare"
+                                },
+                                {
+                                    "displayName": "All selected colours",
+                                    "value": "all",
+                                    "displayNameKey": "codexTheme_neonScope_all"
+                                }
+                            ]
+                        },
+                        "displayNameKey": "codexTheme_neonScope"
+                    },
+                    "glowStrength": {
+                        "displayName": "Glow Strength",
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayNameKey": "codexTheme_glowStrength"
+                    }
+                },
+                "displayNameKey": "codexTheme"
+            },
+            "background": {
+                "displayName": "Background",
+                "properties": {
+                    "backgroundColor": {
+                        "displayName": "Background Colour",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        },
+                        "displayNameKey": "background_backgroundColor"
+                    },
+                    "transparency": {
+                        "displayName": "Transparency",
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayNameKey": "background_transparency"
+                    },
+                    "show": {
+                        "displayName": "Show background",
+                        "type": {
+                            "bool": true
+                        },
+                        "displayNameKey": "background_show"
+                    }
+                },
+                "displayNameKey": "background"
+            },
+            "titleSettings": {
+                "displayName": "Visual Title",
+                "properties": {
+                    "showTitle": {
+                        "displayName": "Show Title",
+                        "type": {
+                            "bool": true
+                        },
+                        "displayNameKey": "titleSettings_showTitle"
+                    },
+                    "titleText": {
+                        "displayName": "Title Text",
+                        "type": {
+                            "text": true
+                        },
+                        "displayNameKey": "titleSettings_titleText"
+                    },
+                    "titleFontFamily": {
+                        "displayName": "Font Family",
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        },
+                        "displayNameKey": "titleSettings_titleFontFamily"
+                    },
+                    "titleFontSize": {
+                        "displayName": "Font Size",
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        },
+                        "displayNameKey": "titleSettings_titleFontSize"
+                    },
+                    "titleBold": {
+                        "displayName": "Bold",
+                        "type": {
+                            "bool": true
+                        },
+                        "displayNameKey": "titleSettings_titleBold"
+                    },
+                    "titleItalic": {
+                        "displayName": "Italic",
+                        "type": {
+                            "bool": true
+                        },
+                        "displayNameKey": "titleSettings_titleItalic"
+                    },
+                    "titleUnderline": {
+                        "displayName": "Underline",
+                        "type": {
+                            "bool": true
+                        },
+                        "displayNameKey": "titleSettings_titleUnderline"
+                    },
+                    "titleAlign": {
+                        "displayName": "Alignment",
+                        "type": {
+                            "formatting": {
+                                "alignment": true
+                            }
+                        },
+                        "displayNameKey": "titleSettings_titleAlign"
+                    },
+                    "titleColor": {
+                        "displayName": "Font Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        },
+                        "displayNameKey": "titleSettings_titleColor"
+                    }
+                },
+                "displayNameKey": "titleSettings"
+            },
+            "comparison": {
+                "displayName": "Comparison",
+                "properties": {
+                    "style": {
+                        "displayName": "Style",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "lines",
+                                    "displayName": "Shaded gap lines",
+                                    "displayNameKey": "comparison_style_lines"
+                                },
+                                {
+                                    "value": "columns",
+                                    "displayName": "Gap columns",
+                                    "displayNameKey": "comparison_style_columns"
+                                },
+                                {
+                                    "value": "rows",
+                                    "displayName": "Dumbbell month rows",
+                                    "displayNameKey": "comparison_style_rows"
+                                }
+                            ]
+                        },
+                        "displayNameKey": "comparison_style"
+                    },
+                    "polarity": {
+                        "displayName": "Actual above forecast is",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "good",
+                                    "displayName": "Good",
+                                    "displayNameKey": "comparison_polarity_good"
+                                },
+                                {
+                                    "value": "bad",
+                                    "displayName": "Bad",
+                                    "displayNameKey": "comparison_polarity_bad"
+                                },
+                                {
+                                    "value": "neutral",
+                                    "displayName": "Neutral",
+                                    "displayNameKey": "comparison_polarity_neutral"
+                                }
+                            ]
+                        },
+                        "displayNameKey": "comparison_polarity"
+                    },
+                    "showBias": {
+                        "displayName": "Show bias",
+                        "type": {
+                            "bool": true
+                        },
+                        "displayNameKey": "comparison_showBias"
+                    },
+                    "showLegend": {
+                        "displayName": "Show legend",
+                        "type": {
+                            "bool": true
+                        },
+                        "displayNameKey": "comparison_showLegend"
+                    },
+                    "labelLast": {
+                        "displayName": "Label last actual",
+                        "type": {
+                            "bool": true
+                        },
+                        "displayNameKey": "comparison_labelLast"
+                    },
+                    "fontSize": {
+                        "displayName": "Label font size",
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayNameKey": "comparison_fontSize"
+                    },
+                    "labelDensity": {
+                        "displayName": "Label density",
+                        "displayNameKey": "comparison_labelDensity",
+                        "description": "Lines and Columns: how many gap labels to show, from 0 (none) to 100 (as many as fit). Larger gaps are labelled first; labels never overlap each other, the marks or the axes. Rows always shows every gap in its Gap column.",
+                        "descriptionKey": "comparison_labelDensity_Desc",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "displayUnits": {
+                        "displayName": "Display units",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto",
+                                    "displayNameKey": "comparison_displayUnits_auto"
+                                },
+                                {
+                                    "value": "none",
+                                    "displayName": "None",
+                                    "displayNameKey": "comparison_displayUnits_none"
+                                },
+                                {
+                                    "value": "thousands",
+                                    "displayName": "Thousands",
+                                    "displayNameKey": "comparison_displayUnits_thousands"
+                                },
+                                {
+                                    "value": "millions",
+                                    "displayName": "Millions",
+                                    "displayNameKey": "comparison_displayUnits_millions"
+                                },
+                                {
+                                    "value": "billions",
+                                    "displayName": "Billions",
+                                    "displayNameKey": "comparison_displayUnits_billions"
+                                }
+                            ]
+                        },
+                        "displayNameKey": "comparison_displayUnits"
+                    },
+                    "actualColor": {
+                        "displayName": "Actual",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        },
+                        "displayNameKey": "comparison_actualColor"
+                    },
+                    "forecastColor": {
+                        "displayName": "Forecast",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        },
+                        "displayNameKey": "comparison_forecastColor"
+                    },
+                    "positiveColor": {
+                        "displayName": "Positive",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        },
+                        "displayNameKey": "comparison_positiveColor"
+                    },
+                    "negativeColor": {
+                        "displayName": "Negative",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        },
+                        "displayNameKey": "comparison_negativeColor"
+                    },
+                    "neutralColor": {
+                        "displayName": "Neutral",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        },
+                        "displayNameKey": "comparison_neutralColor"
+                    },
+                    "textColor": {
+                        "displayName": "Text",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        },
+                        "displayNameKey": "comparison_textColor"
+                    },
+                    "secondaryTextColor": {
+                        "displayName": "Secondary text",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        },
+                        "displayNameKey": "comparison_secondaryTextColor"
+                    },
+                    "labelPosition": {
+                        "displayName": "Gap label position",
+                        "displayNameKey": "comparison_labelPosition",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "top",
+                                    "displayName": "Top band",
+                                    "displayNameKey": "comparison_labelPosition_top"
+                                },
+                                {
+                                    "value": "along",
+                                    "displayName": "Along the lines",
+                                    "displayNameKey": "comparison_labelPosition_along"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "displayNameKey": "comparison"
+            },
+            "contentPadding": {
+                "displayName": "Content padding",
+                "properties": {
+                    "top": {
+                        "displayName": "Top",
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayNameKey": "contentPadding_top"
+                    },
+                    "right": {
+                        "displayName": "Right",
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayNameKey": "contentPadding_right"
+                    },
+                    "bottom": {
+                        "displayName": "Bottom",
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayNameKey": "contentPadding_bottom"
+                    },
+                    "left": {
+                        "displayName": "Left",
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayNameKey": "contentPadding_left"
+                    }
+                },
+                "displayNameKey": "contentPadding"
+            },
+            "cardSignature": {
+                "displayName": "Corner Accents",
+                "properties": {
+                    "show": {
+                        "displayName": "Show",
+                        "type": {
+                            "bool": true
+                        },
+                        "displayNameKey": "cardSignature_show"
+                    },
+                    "style": {
+                        "displayName": "Style",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Corner Brackets",
+                                    "value": "cornerBracket",
+                                    "displayNameKey": "cardSignature_style_cornerBracket"
+                                },
+                                {
+                                    "displayName": "Accent Bar",
+                                    "value": "flatBar",
+                                    "displayNameKey": "cardSignature_style_flatBar"
+                                },
+                                {
+                                    "displayName": "Glass Tube",
+                                    "value": "glassTube",
+                                    "displayNameKey": "cardSignature_style_glassTube"
+                                }
+                            ]
+                        },
+                        "displayNameKey": "cardSignature_style"
+                    },
+                    "autoColor": {
+                        "displayName": "Auto Color",
+                        "type": {
+                            "bool": true
+                        },
+                        "displayNameKey": "cardSignature_autoColor"
+                    },
+                    "color": {
+                        "displayName": "Custom Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        },
+                        "displayNameKey": "cardSignature_color"
+                    },
+                    "cornerRadius": {
+                        "displayName": "Corner Radius",
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayNameKey": "cardSignature_cornerRadius"
+                    },
+                    "thickness": {
+                        "displayName": "Thickness",
+                        "displayNameKey": "cardSignature_thickness",
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "mirrorCorners": {
+                        "displayName": "Both Corners",
+                        "type": {
+                            "bool": true
+                        },
+                        "displayNameKey": "cardSignature_mirrorCorners"
+                    }
+                },
+                "displayNameKey": "cardSignature"
+            },
+            "visualBorder": {
+                "displayName": "Border",
+                "properties": {
+                    "show": {
+                        "displayName": "Show",
+                        "type": {
+                            "bool": true
+                        },
+                        "displayNameKey": "visualBorder_show"
+                    },
+                    "color": {
+                        "displayName": "Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        },
+                        "displayNameKey": "visualBorder_color"
+                    },
+                    "transparency": {
+                        "displayName": "Transparency",
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayNameKey": "visualBorder_transparency"
+                    },
+                    "width": {
+                        "displayName": "Width (px)",
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayNameKey": "visualBorder_width"
+                    },
+                    "radius": {
+                        "displayName": "Corner Radius (px)",
+                        "type": {
+                            "numeric": true
+                        },
+                        "displayNameKey": "visualBorder_radius"
+                    }
+                },
+                "displayNameKey": "visualBorder"
+            },
+            "licence": {
+                "displayName": "Licence",
+                "properties": {
+                    "key": {
+                        "displayName": "Suite key",
+                        "type": {
+                            "text": true
+                        },
+                        "displayNameKey": "licence_key"
+                    }
+                },
+                "displayNameKey": "licence"
+            },
+            "summary": {
+                "displayName": "Summary",
+                "displayNameKey": "summary",
+                "properties": {
+                    "metric": {
+                        "displayName": "Error measure",
+                        "displayNameKey": "summary_metric",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "mape",
+                                    "displayName": "Avg. forecast error (MAPE)",
+                                    "displayNameKey": "summary_metric_mape"
+                                },
+                                {
+                                    "value": "wape",
+                                    "displayName": "Weighted forecast error (WAPE)",
+                                    "displayNameKey": "summary_metric_wape"
+                                }
+                            ]
+                        }
+                    },
+                    "showAs": {
+                        "displayName": "Show as",
+                        "displayNameKey": "summary_showAs",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "error",
+                                    "displayName": "Error",
+                                    "displayNameKey": "summary_showAs_error"
+                                },
+                                {
+                                    "value": "accuracy",
+                                    "displayName": "Accuracy",
+                                    "displayNameKey": "summary_showAs_accuracy"
+                                }
+                            ]
+                        }
+                    },
+                    "headlineFontFamily": {
+                        "displayName": "Font family",
+                        "displayNameKey": "summary_headlineFontFamily",
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "headlineFontSize": {
+                        "displayName": "Font size",
+                        "displayNameKey": "summary_headlineFontSize",
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "headlineBold": {
+                        "displayName": "Bold",
+                        "displayNameKey": "summary_headlineBold",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "headlineColor": {
+                        "displayName": "Headline colour",
+                        "displayNameKey": "summary_headlineColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "subFontFamily": {
+                        "displayName": "Font family",
+                        "displayNameKey": "summary_subFontFamily",
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "subFontSize": {
+                        "displayName": "Font size",
+                        "displayNameKey": "summary_subFontSize",
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "subBold": {
+                        "displayName": "Bold",
+                        "displayNameKey": "summary_subBold",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "subColor": {
+                        "displayName": "Sub-line colour",
+                        "displayNameKey": "summary_subColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "lines": {
+                "displayName": "Lines",
+                "displayNameKey": "lines",
+                "properties": {
+                    "actualWidth": {
+                        "displayName": "Actual width",
+                        "displayNameKey": "lines_actualWidth",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "forecastWidth": {
+                        "displayName": "Forecast width",
+                        "displayNameKey": "lines_forecastWidth",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "forecastStyle": {
+                        "displayName": "Forecast line style",
+                        "displayNameKey": "lines_forecastStyle",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "dashed",
+                                    "displayName": "Dashed",
+                                    "displayNameKey": "lines_forecastStyle_dashed"
+                                },
+                                {
+                                    "value": "solid",
+                                    "displayName": "Solid",
+                                    "displayNameKey": "lines_forecastStyle_solid"
+                                },
+                                {
+                                    "value": "dotted",
+                                    "displayName": "Dotted",
+                                    "displayNameKey": "lines_forecastStyle_dotted"
+                                }
+                            ]
+                        }
+                    },
+                    "actualMarkers": {
+                        "displayName": "Actual markers",
+                        "displayNameKey": "lines_actualMarkers",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto",
+                                    "displayNameKey": "lines_actualMarkers_auto"
+                                },
+                                {
+                                    "value": "on",
+                                    "displayName": "On",
+                                    "displayNameKey": "lines_actualMarkers_on"
+                                },
+                                {
+                                    "value": "off",
+                                    "displayName": "Off",
+                                    "displayNameKey": "lines_actualMarkers_off"
+                                }
+                            ]
+                        }
+                    },
+                    "forecastMarkers": {
+                        "displayName": "Forecast markers",
+                        "displayNameKey": "lines_forecastMarkers",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto",
+                                    "displayNameKey": "lines_forecastMarkers_auto"
+                                },
+                                {
+                                    "value": "on",
+                                    "displayName": "On",
+                                    "displayNameKey": "lines_forecastMarkers_on"
+                                },
+                                {
+                                    "value": "off",
+                                    "displayName": "Off",
+                                    "displayNameKey": "lines_forecastMarkers_off"
+                                }
+                            ]
+                        }
+                    },
+                    "markerShape": {
+                        "displayName": "Marker shape",
+                        "displayNameKey": "lines_markerShape",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "circle",
+                                    "displayName": "Circle",
+                                    "displayNameKey": "lines_markerShape_circle"
+                                },
+                                {
+                                    "value": "square",
+                                    "displayName": "Square",
+                                    "displayNameKey": "lines_markerShape_square"
+                                },
+                                {
+                                    "value": "diamond",
+                                    "displayName": "Diamond",
+                                    "displayNameKey": "lines_markerShape_diamond"
+                                }
+                            ]
+                        }
+                    },
+                    "markerSize": {
+                        "displayName": "Marker size",
+                        "displayNameKey": "lines_markerSize",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "gapTransparency": {
+                        "displayName": "Gap shading transparency",
+                        "displayNameKey": "lines_gapTransparency",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "actualArea": {
+                        "displayName": "Fill area under Actual",
+                        "displayNameKey": "lines_actualArea",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "actualAreaColor": {
+                        "displayName": "Actual area colour",
+                        "displayNameKey": "lines_actualAreaColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "actualAreaTransparency": {
+                        "displayName": "Actual area transparency",
+                        "displayNameKey": "lines_actualAreaTransparency",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "actualAreaGradient": {
+                        "displayName": "Actual area fades to the axis",
+                        "displayNameKey": "lines_actualAreaGradient",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "forecastArea": {
+                        "displayName": "Fill area under Forecast",
+                        "displayNameKey": "lines_forecastArea",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "forecastAreaColor": {
+                        "displayName": "Forecast area colour",
+                        "displayNameKey": "lines_forecastAreaColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "forecastAreaTransparency": {
+                        "displayName": "Forecast area transparency",
+                        "displayNameKey": "lines_forecastAreaTransparency",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "forecastAreaGradient": {
+                        "displayName": "Forecast area fades to the axis",
+                        "displayNameKey": "lines_forecastAreaGradient",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "xAxis": {
+                "displayName": "X axis",
+                "displayNameKey": "xAxis",
+                "properties": {
+                    "show": {
+                        "displayName": "Show X axis",
+                        "displayNameKey": "xAxis_show",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontFamily": {
+                        "displayName": "Font family",
+                        "displayNameKey": "xAxis_fontFamily",
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "fontSize": {
+                        "displayName": "Font size",
+                        "displayNameKey": "xAxis_fontSize",
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "color": {
+                        "displayName": "Colour",
+                        "displayNameKey": "xAxis_color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "showTitle": {
+                        "displayName": "Title",
+                        "displayNameKey": "xAxis_showTitle",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "yAxis": {
+                "displayName": "Y axis",
+                "displayNameKey": "yAxis",
+                "properties": {
+                    "show": {
+                        "displayName": "Show Y axis",
+                        "displayNameKey": "yAxis_show",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontFamily": {
+                        "displayName": "Font family",
+                        "displayNameKey": "yAxis_fontFamily",
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "fontSize": {
+                        "displayName": "Font size",
+                        "displayNameKey": "yAxis_fontSize",
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "color": {
+                        "displayName": "Colour",
+                        "displayNameKey": "yAxis_color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "showTitle": {
+                        "displayName": "Title",
+                        "displayNameKey": "yAxis_showTitle",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "start": {
+                        "displayName": "Start",
+                        "displayNameKey": "yAxis_start",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "end": {
+                        "displayName": "End",
+                        "displayNameKey": "yAxis_end",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "decimals": {
+                        "displayName": "Decimal places",
+                        "displayNameKey": "yAxis_decimals",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "invert": {
+                        "displayName": "Invert range",
+                        "displayNameKey": "yAxis_invert",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "gridlines": {
+                "displayName": "Gridlines",
+                "displayNameKey": "gridlines",
+                "properties": {
+                    "show": {
+                        "displayName": "Show gridlines",
+                        "displayNameKey": "gridlines_show",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "color": {
+                        "displayName": "Colour",
+                        "displayNameKey": "gridlines_color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "width": {
+                        "displayName": "Width",
+                        "displayNameKey": "gridlines_width",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "style": {
+                        "displayName": "Style",
+                        "displayNameKey": "gridlines_style",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "dashed",
+                                    "displayName": "Dashed",
+                                    "displayNameKey": "gridlines_style_dashed"
+                                },
+                                {
+                                    "value": "solid",
+                                    "displayName": "Solid",
+                                    "displayNameKey": "gridlines_style_solid"
+                                },
+                                {
+                                    "value": "dotted",
+                                    "displayName": "Dotted",
+                                    "displayNameKey": "gridlines_style_dotted"
+                                }
+                            ]
+                        }
+                    },
+                    "transparency": {
+                        "displayName": "Transparency",
+                        "displayNameKey": "gridlines_transparency",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "legend": {
+                "displayName": "Legend",
+                "displayNameKey": "legend",
+                "properties": {
+                    "position": {
+                        "displayName": "Position",
+                        "displayNameKey": "legend_position",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "top",
+                                    "displayName": "Top",
+                                    "displayNameKey": "legend_position_top"
+                                },
+                                {
+                                    "value": "bottom",
+                                    "displayName": "Bottom",
+                                    "displayNameKey": "legend_position_bottom"
+                                }
+                            ]
+                        }
+                    },
+                    "fontFamily": {
+                        "displayName": "Font family",
+                        "displayNameKey": "legend_fontFamily",
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "fontSize": {
+                        "displayName": "Font size",
+                        "displayNameKey": "legend_fontSize",
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "color": {
+                        "displayName": "Colour",
+                        "displayNameKey": "legend_color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "dataLabels": {
+                "displayName": "Data labels",
+                "displayNameKey": "dataLabels",
+                "properties": {
+                    "fontFamily": {
+                        "displayName": "Font family",
+                        "displayNameKey": "dataLabels_fontFamily",
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "color": {
+                        "displayName": "Colour",
+                        "displayNameKey": "dataLabels_color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "decimals": {
+                        "displayName": "Decimal places",
+                        "displayNameKey": "dataLabels_decimals",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "background": {
+                        "displayName": "Background",
+                        "displayNameKey": "dataLabels_background",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "backgroundColor": {
+                        "displayName": "Background colour",
+                        "displayNameKey": "dataLabels_backgroundColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "backgroundTransparency": {
+                        "displayName": "Background transparency",
+                        "displayNameKey": "dataLabels_backgroundTransparency",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "events": {
+                "displayName": "Event notes",
+                "displayNameKey": "events",
+                "properties": {
+                    "show": {
+                        "displayName": "Show event notes",
+                        "displayNameKey": "events_show",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "style": {
+                        "displayName": "Show notes as",
+                        "displayNameKey": "events_style",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "pins",
+                                    "displayName": "Pins (tooltip)",
+                                    "displayNameKey": "events_style_pins"
+                                },
+                                {
+                                    "value": "list",
+                                    "displayName": "Pins and a list",
+                                    "displayNameKey": "events_style_list"
+                                }
+                            ]
+                        }
+                    },
+                    "color": {
+                        "displayName": "Pin colour",
+                        "displayNameKey": "events_color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "shiftBands": {
+                "displayName": "Shift bands",
+                "displayNameKey": "shiftBands",
+                "properties": {
+                    "show": {
+                        "displayName": "Show shift bands",
+                        "displayNameKey": "shiftBands_show",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "color1": {
+                        "displayName": "First colour",
+                        "displayNameKey": "shiftBands_color1",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "color2": {
+                        "displayName": "Second colour",
+                        "displayNameKey": "shiftBands_color2",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "transparency": {
+                        "displayName": "Transparency",
+                        "displayNameKey": "shiftBands_transparency",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "showLabels": {
+                        "displayName": "Show shift names",
+                        "displayNameKey": "shiftBands_showLabels",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "staffing": {
+                "displayName": "Staffing strip",
+                "displayNameKey": "staffing",
+                "properties": {
+                    "show": {
+                        "displayName": "Show staffing strip",
+                        "displayNameKey": "staffing_show",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "onQueueColor": {
+                        "displayName": "On-queue colour",
+                        "displayNameKey": "staffing_onQueueColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "offQueueColor": {
+                        "displayName": "Off-queue colour",
+                        "displayNameKey": "staffing_offQueueColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "scheduledColor": {
+                        "displayName": "Scheduled colour",
+                        "displayNameKey": "staffing_scheduledColor",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "height": {
+                        "displayName": "Height (%)",
+                        "displayNameKey": "staffing_height",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "keyPosition": {
+                        "displayName": "Key position",
+                        "displayNameKey": "staffing_keyPosition",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "top",
+                                    "displayName": "Top",
+                                    "displayNameKey": "staffing_keyPosition_top"
+                                },
+                                {
+                                    "value": "bottom",
+                                    "displayName": "Bottom",
+                                    "displayNameKey": "staffing_keyPosition_bottom"
+                                },
+                                {
+                                    "value": "off",
+                                    "displayName": "Off",
+                                    "displayNameKey": "staffing_keyPosition_off"
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "privileges": [],
+        "supportsHighlight": true,
+        "supportsKeyboardFocus": true,
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "supportsMultiVisualSelection": true,
+        "tooltips": {
+            "supportedTypes": {
+                "default": true
+            }
+        },
+        "sorting": {
+            "default": {}
+        }
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
