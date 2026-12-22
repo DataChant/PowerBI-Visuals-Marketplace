@@ -1,0 +1,348 @@
+{
+    "visual": {
+        "name": "xource3D",
+        "displayName": "Xource 3D",
+        "guid": "Xource3D8C41A7E2F05B4D7C9B1E",
+        "visualClassName": "Visual",
+        "version": "1.5.1.0",
+        "description": "Xource 3D: an interactive 3D ring that drills from teams to projects to employees, with revenue share, % profit, cross-filtering and export.",
+        "supportUrl": "https://www.techcronus.com/contact-us",
+        "gitHubUrl": "https://github.com/Techcronus-Business-Solutions/xource-3d-bi.git"
+    },
+    "author": {
+        "name": "Mohit Chavda",
+        "email": "mohit@techcronus.com"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {
+        "en-US": {
+            "Pro_FeatureBlocked": "{0} is part of Xource 3D Pro. Start a one-month free trial or get a licence on Microsoft AppSource.",
+            "Pro_Feature_Export": "Export",
+            "Pro_Feature_SmartAsk": "This Smart Ask question",
+            "Pro_Feature_Bench": "Bench forecast",
+            "Pro_Feature_Employee": "Employee resource planning",
+            "Landing_ProNote": "Employee level, bench forecast and export are part of Xource 3D Pro, available on Microsoft AppSource.",
+            "Note_HiddenItems": "{0} with zero or negative revenue hidden"
+        }
+    },
+    "capabilities": {
+        "dataRoles": [
+            {
+                "name": "team",
+                "kind": "Grouping",
+                "displayName": "Team",
+                "description": "Level 1 slices"
+            },
+            {
+                "name": "project",
+                "kind": "Grouping",
+                "displayName": "Project",
+                "description": "Level 2 slices (inside a team)"
+            },
+            {
+                "name": "employeeId",
+                "kind": "Grouping",
+                "displayName": "Employee ID",
+                "description": "Level 3 \u2013 one row per employee"
+            },
+            {
+                "name": "employeeName",
+                "kind": "Grouping",
+                "displayName": "Employee name"
+            },
+            {
+                "name": "details",
+                "kind": "Grouping",
+                "displayName": "Employee details",
+                "description": "Optional extra text columns shown in the employee panel (role, location\u2026)"
+            },
+            {
+                "name": "revenue",
+                "kind": "Measure",
+                "displayName": "Revenue",
+                "description": "Sizes team and project slices"
+            },
+            {
+                "name": "profit",
+                "kind": "Measure",
+                "displayName": "Profit",
+                "description": "Used for % profit = Profit / Revenue"
+            },
+            {
+                "name": "occurrences",
+                "kind": "Measure",
+                "displayName": "Effort",
+                "description": "Effort of the employee on the project, e.g. hours logged, tasks or sprints. Sizes the employee crystals; if empty, each row counts as 1."
+            },
+            {
+                "name": "startDate",
+                "kind": "Grouping",
+                "displayName": "Allocation start",
+                "description": "Date the employee started on the project (with Allocation end: worked = start \u2192 today)"
+            },
+            {
+                "name": "endDate",
+                "kind": "Grouping",
+                "displayName": "Allocation end",
+                "description": "Date the allocation ends; also the 'Free from' date"
+            },
+            {
+                "name": "allocatedMonths",
+                "kind": "Measure",
+                "displayName": "Allocated months",
+                "description": "Total months the employee is allocated to the project (instead of start/end dates)"
+            },
+            {
+                "name": "workedMonths",
+                "kind": "Measure",
+                "displayName": "Months worked",
+                "description": "Months already worked on the project (instead of the start date)"
+            },
+            {
+                "name": "allocationPct",
+                "kind": "Measure",
+                "displayName": "Allocation %",
+                "description": "Share of the employee's time on this project (e.g. 50% or 0.5). Adds utilisation and over-allocation."
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "team": {
+                            "max": 1
+                        },
+                        "project": {
+                            "max": 1
+                        },
+                        "employeeId": {
+                            "max": 1
+                        },
+                        "employeeName": {
+                            "max": 1
+                        },
+                        "details": {
+                            "max": 5
+                        },
+                        "revenue": {
+                            "max": 1
+                        },
+                        "profit": {
+                            "max": 1
+                        },
+                        "occurrences": {
+                            "max": 1
+                        },
+                        "startDate": {
+                            "max": 1
+                        },
+                        "endDate": {
+                            "max": 1
+                        },
+                        "allocatedMonths": {
+                            "max": 1
+                        },
+                        "workedMonths": {
+                            "max": 1
+                        },
+                        "allocationPct": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "categorical": {
+                    "categories": {
+                        "select": [
+                            {
+                                "bind": {
+                                    "to": "team"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "project"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "employeeId"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "employeeName"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "details"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "startDate"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "endDate"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "top": {
+                                "count": 30000
+                            }
+                        }
+                    },
+                    "values": {
+                        "select": [
+                            {
+                                "bind": {
+                                    "to": "revenue"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "profit"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "occurrences"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "allocatedMonths"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "workedMonths"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "allocationPct"
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "ring": {
+                "properties": {
+                    "innerRadius": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "thickness": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "tilt": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "gap": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "autoRotate": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "rotateSpeed": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "themeColors": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "labels": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "minPercent": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "color": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "dataOptions": {
+                "properties": {
+                    "revenueMode": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "perProject",
+                                    "displayName": "Repeated per project (take one value)"
+                                },
+                                {
+                                    "value": "sum",
+                                    "displayName": "Allocated per row (sum)"
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "tooltips": {
+            "supportedTypes": {
+                "default": true,
+                "canvas": true
+            },
+            "roles": []
+        },
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "supportsMultiVisualSelection": true,
+        "privileges": [
+            {
+                "name": "ExportContent",
+                "essential": false
+            }
+        ],
+        "supportsKeyboardFocus": true
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
