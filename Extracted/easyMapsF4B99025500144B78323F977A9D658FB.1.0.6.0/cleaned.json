@@ -1,0 +1,394 @@
+{
+    "visual": {
+        "name": "easyMaps",
+        "displayName": "EasyMaps",
+        "guid": "easyMapsF4B99025500144B78323F977A9D658FB",
+        "visualClassName": "Visual",
+        "version": "1.0.6.0",
+        "description": "Carte interactive (MapLibre GL, fonds OpenFreeMap) : points, clusters, choropl\u00e8the et hexagones H3, avec menu de r\u00e9glages int\u00e9gr\u00e9.",
+        "supportUrl": "https://www.galigeo.com",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "Galigeo",
+        "email": "jhu@galigeo.com"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {
+        "en-US": {
+            "Format_Connection": "Galigeo API",
+            "Format_ApiKey": "API key",
+            "Format_GisUrl": "gis service URL",
+            "Role_Category": "Category or Geometry/WKT",
+            "Role_Category_Description": "Area codes or names, any grouping, or WKT / GeoJSON geometries (recognised by their content)",
+            "Role_Latitude": "Latitude",
+            "Role_Longitude": "Longitude",
+            "Role_Measure": "Measure"
+        },
+        "es-ES": {
+            "Format_Connection": "API de Galigeo",
+            "Format_ApiKey": "Clave API",
+            "Format_GisUrl": "URL del servicio gis",
+            "Role_Category": "Categor\u00eda o geometr\u00eda/WKT",
+            "Role_Category_Description": "C\u00f3digos o nombres de zonas, cualquier agrupaci\u00f3n, o geometr\u00edas WKT / GeoJSON (reconocidas por su contenido)",
+            "Role_Latitude": "Latitud",
+            "Role_Longitude": "Longitud",
+            "Role_Measure": "Medida"
+        },
+        "fr-FR": {
+            "Format_Connection": "API Galigeo",
+            "Format_ApiKey": "Cl\u00e9 API",
+            "Format_GisUrl": "URL du service gis",
+            "Role_Category": "Cat\u00e9gorie ou g\u00e9om\u00e9trie/WKT",
+            "Role_Category_Description": "Codes ou noms de zones, tout regroupement, ou g\u00e9om\u00e9tries WKT / GeoJSON (reconnues \u00e0 leur contenu)",
+            "Role_Latitude": "Latitude",
+            "Role_Longitude": "Longitude",
+            "Role_Measure": "Mesure"
+        }
+    },
+    "capabilities": {
+        "privileges": [
+            {
+                "name": "WebAccess",
+                "essential": true,
+                "parameters": [
+                    "https://tiles.openfreemap.org",
+                    "https://*.arcgisonline.com",
+                    "https://app-dev.galigeo.com",
+                    "https://app-staging.galigeo.com",
+                    "https://app.galigeo.com",
+                    "http://localhost:8082"
+                ]
+            },
+            {
+                "name": "LocalStorage",
+                "essential": false
+            }
+        ],
+        "dataRoles": [
+            {
+                "displayName": "Category or Geometry/WKT",
+                "displayNameKey": "Role_Category",
+                "name": "category",
+                "kind": "Grouping",
+                "description": "Area codes or names, any grouping, or WKT / GeoJSON geometries (recognised by their content)",
+                "descriptionKey": "Role_Category_Description"
+            },
+            {
+                "displayName": "Latitude",
+                "displayNameKey": "Role_Latitude",
+                "name": "latitude",
+                "kind": "Grouping",
+                "requiredTypes": [
+                    {
+                        "numeric": true
+                    },
+                    {
+                        "integer": true
+                    }
+                ],
+                "preferredTypes": [
+                    {
+                        "geography": {
+                            "latitude": true
+                        }
+                    }
+                ]
+            },
+            {
+                "displayName": "Longitude",
+                "displayNameKey": "Role_Longitude",
+                "name": "longitude",
+                "kind": "Grouping",
+                "requiredTypes": [
+                    {
+                        "numeric": true
+                    },
+                    {
+                        "integer": true
+                    }
+                ],
+                "preferredTypes": [
+                    {
+                        "geography": {
+                            "longitude": true
+                        }
+                    }
+                ]
+            },
+            {
+                "displayName": "Measure",
+                "displayNameKey": "Role_Measure",
+                "name": "measure",
+                "kind": "Measure"
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "categorical": {
+                    "categories": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "category"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "latitude"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "longitude"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "window": {
+                                "count": 30000
+                            }
+                        }
+                    },
+                    "values": {
+                        "select": [
+                            {
+                                "bind": {
+                                    "to": "measure"
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "map": {
+                "properties": {
+                    "mapType": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "interactionMode": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "basemap": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "fillColor": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "radius": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "clusterRadius": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "colorLow": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "colorHigh": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "colorMid": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "colorCustom": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "colorSteps": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "classMethod": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "classBreaks": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "sizeScale": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "pointShape": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "reference": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "extrude": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "elevationKm": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "aggregation": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "h3ResolutionOffset": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "opacity": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "preset": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "placeBy": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "crs": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "areaType": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "areaField": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "parentField": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "country": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "valueField": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "colorField": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "labelField": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "showLegend": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showLabels": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "valueFormat": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "uiScale": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "dataExtent": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "general": {
+                "properties": {
+                    "filter": {
+                        "type": {
+                            "filter": true
+                        }
+                    }
+                }
+            },
+            "connection": {
+                "properties": {
+                    "apiKey": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "gisUrl": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            }
+        },
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "supportsKeyboardFocus": true,
+        "supportsMultiVisualSelection": true,
+        "tooltips": {
+            "supportedTypes": {
+                "default": true,
+                "canvas": true
+            },
+            "roles": [
+                "category"
+            ]
+        }
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}

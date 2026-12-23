@@ -1,0 +1,965 @@
+{
+    "visual": {
+        "name": "statTable",
+        "displayName": "StatTable",
+        "guid": "statTableF3A91C42D8E647B5A120E9C7B48D3612",
+        "visualClassName": "Visual",
+        "version": "1.2.1.0",
+        "description": "Editorial Stat Table with per-column dynamic heatmap pills, external color drivers, 2-period comparison arrows, and 13 themes + Custom Theme.",
+        "supportUrl": "https://storytellit.app/support.html#stattable",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "W Must AB",
+        "email": "support@storytellit.app"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {
+        "en-US": {
+            "Visual_LandingTitle": "StatTable \u2014 Quick Start",
+            "Visual_LandingSubtitle": "Editorial stat table with per-column heatmaps and 2-period arrows.",
+            "Visual_Step1": "1. Add Rows (Entity / Item) and Columns (Values).",
+            "Visual_Step2": "2. Optional: Add Comparison Values or Compare Period for \u25b2 / \u25bc / = arrows.",
+            "Visual_Step3": "3. Style individual columns under Format \u2192 Column Formatting.",
+            "Visual_DocsLink": "Open setup guide on storytellit.app",
+            "locale": "en-US",
+            "values": {
+                "Visual_LandingTitle": "StatTable \u2014 Quick Start",
+                "Visual_LandingSubtitle": "Editorial stat table with per-column heatmaps and 2-period arrows.",
+                "Visual_Step1": "1. Add Rows (Entity / Item) and Columns (Values).",
+                "Visual_Step2": "2. Optional: Add Comparison Values or Compare Period for \u25b2 / \u25bc / = arrows.",
+                "Visual_Step3": "3. Style individual columns under Format \u2192 Column Formatting.",
+                "Visual_DocsLink": "Open setup guide on storytellit.app"
+            }
+        },
+        "sv-SE": {
+            "Visual_LandingTitle": "StatTable \u2014 Snabbstart",
+            "Visual_LandingSubtitle": "Redaktionell tabell med dynamiska f\u00e4rgrutor och j\u00e4mf\u00f6relsepilar.",
+            "Visual_Step1": "1. L\u00e4gg till Rows (Entity / Item) och Columns (Values).",
+            "Visual_Step2": "2. Valfritt: L\u00e4gg till Comparison Values eller Compare Period f\u00f6r \u25b2 / \u25bc / =.",
+            "Visual_Step3": "3. Styla varje kolumn separat under Formatera \u2192 Column Formatting.",
+            "Visual_DocsLink": "\u00d6ppna guiden p\u00e5 storytellit.app",
+            "locale": "sv-SE",
+            "values": {
+                "Visual_LandingTitle": "StatTable \u2014 Snabbstart",
+                "Visual_LandingSubtitle": "Redaktionell tabell med dynamiska f\u00e4rgrutor och j\u00e4mf\u00f6relsepilar.",
+                "Visual_Step1": "1. L\u00e4gg till Rows (Entity / Item) och Columns (Values).",
+                "Visual_Step2": "2. Valfritt: L\u00e4gg till Comparison Values eller Compare Period f\u00f6r \u25b2 / \u25bc / =.",
+                "Visual_Step3": "3. Styla varje kolumn separat under Formatera \u2192 Column Formatting.",
+                "Visual_DocsLink": "\u00d6ppna guiden p\u00e5 storytellit.app"
+            }
+        }
+    },
+    "capabilities": {
+        "dataRoles": [
+            {
+                "displayName": "Rows (Entity / Item)",
+                "name": "rows",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Row Subtitle / Tag (Optional)",
+                "name": "rowSubtitle",
+                "kind": "GroupingOrMeasure"
+            },
+            {
+                "displayName": "Row Image / Logo (Optional)",
+                "name": "rowImage",
+                "kind": "GroupingOrMeasure"
+            },
+            {
+                "displayName": "Compare Period / Season (Optional)",
+                "name": "period",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Columns (Values)",
+                "name": "values",
+                "kind": "GroupingOrMeasure"
+            },
+            {
+                "displayName": "Comparison Values (Optional)",
+                "name": "compareValues",
+                "kind": "GroupingOrMeasure"
+            },
+            {
+                "displayName": "Color / Heatmap Driver (Optional)",
+                "name": "colorValues",
+                "kind": "GroupingOrMeasure"
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "rowSubtitle": {
+                            "max": 1
+                        },
+                        "rowImage": {
+                            "max": 1
+                        },
+                        "period": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "table": {
+                    "rows": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "rows"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "rowSubtitle"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "rowImage"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "period"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "values"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "compareValues"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "colorValues"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "top": {
+                                "count": 5000
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "chartStyle": {
+                "displayName": "Table Style & Theme",
+                "properties": {
+                    "theme": {
+                        "displayName": "Color Theme",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Power BI Report Theme (Auto)",
+                                    "value": "reportTheme"
+                                },
+                                {
+                                    "displayName": "Custom Theme (Own Colors)",
+                                    "value": "custom"
+                                },
+                                {
+                                    "displayName": "Editorial Minimal (Clean)",
+                                    "value": "editorial"
+                                },
+                                {
+                                    "displayName": "The Athletic (Classic)",
+                                    "value": "athletic"
+                                },
+                                {
+                                    "displayName": "FiveThirtyEight (538)",
+                                    "value": "fivethirtyeight"
+                                },
+                                {
+                                    "displayName": "The Economist",
+                                    "value": "economist"
+                                },
+                                {
+                                    "displayName": "Financial Times (FT)",
+                                    "value": "ft"
+                                },
+                                {
+                                    "displayName": "Dark Broadcast",
+                                    "value": "dark"
+                                },
+                                {
+                                    "displayName": "Okabe-Ito (Colorblind-Safe)",
+                                    "value": "okabeIto"
+                                },
+                                {
+                                    "displayName": "Nordic Minimal",
+                                    "value": "nord"
+                                },
+                                {
+                                    "displayName": "New York Times (NYT)",
+                                    "value": "nyt"
+                                },
+                                {
+                                    "displayName": "Viridis (Scientific)",
+                                    "value": "viridis"
+                                },
+                                {
+                                    "displayName": "Classic Sports (Team Colors)",
+                                    "value": "sportsClassic"
+                                }
+                            ]
+                        }
+                    },
+                    "useThemeBackground": {
+                        "displayName": "Use Theme Background",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "customBgColor": {
+                        "displayName": "Custom Background",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "customSurfaceColor": {
+                        "displayName": "Custom Header / Zebra Surface",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "customTextColor": {
+                        "displayName": "Custom Primary Text",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "customMutedColor": {
+                        "displayName": "Custom Muted Text",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "customGridColor": {
+                        "displayName": "Custom Borders & Dividers",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "customAccent1": {
+                        "displayName": "Custom Accent 1 (Primary)",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "customAccent2": {
+                        "displayName": "Custom Accent 2",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "customAccent3": {
+                        "displayName": "Custom Accent 3 (High / Positive)",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "customAccent4": {
+                        "displayName": "Custom Accent 4 (Mid / Highlight)",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "customAccent5": {
+                        "displayName": "Custom Accent 5",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "customAccent6": {
+                        "displayName": "Custom Accent 6 (Low / Negative)",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "fontFamily": {
+                        "displayName": "Global Font",
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "tabularNumbers": {
+                        "displayName": "Tabular / Monospace Numbers",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "zebraStriping": {
+                        "displayName": "Alternate Row Shading",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "rowPadding": {
+                        "displayName": "Row Vertical Padding (px)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "showRowImages": {
+                        "displayName": "Show Row Logos / Images",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showRankColumn": {
+                        "displayName": "Show Rank Column (#1, #2, #3)",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "footerNote": {
+                        "displayName": "Footer / Legend Note",
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "comparisonDefaults": {
+                "displayName": "Period Comparison",
+                "properties": {
+                    "periodOrder": {
+                        "displayName": "2-Period Compare Order",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Latest vs Previous",
+                                    "value": "latestVsPrev"
+                                },
+                                {
+                                    "displayName": "Previous vs Latest",
+                                    "value": "prevVsLatest"
+                                },
+                                {
+                                    "displayName": "Latest vs First",
+                                    "value": "latestVsFirst"
+                                }
+                            ]
+                        }
+                    },
+                    "defaultCompareStyle": {
+                        "displayName": "Default Comparison Layout",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Value \u25b2 Baseline (8.8 \u25b2 5.8)",
+                                    "value": "arrow"
+                                },
+                                {
+                                    "displayName": "Value  Baseline (81%  66%)",
+                                    "value": "sideBySide"
+                                },
+                                {
+                                    "displayName": "Value (+Delta \u25b2)",
+                                    "value": "deltaOnly"
+                                }
+                            ]
+                        }
+                    },
+                    "arrowStyle": {
+                        "displayName": "Indicator Symbols",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Triangles (\u25b2 \u25bc =)",
+                                    "value": "triangles"
+                                },
+                                {
+                                    "displayName": "Arrows (\u2191 \u2193 =)",
+                                    "value": "arrows"
+                                },
+                                {
+                                    "displayName": "Chevrons (\u2303 \u2304 =)",
+                                    "value": "chevrons"
+                                }
+                            ]
+                        }
+                    },
+                    "tolerancePercent": {
+                        "displayName": "Equal (=) Deadzone (%)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "autoPeriodSubtitle": {
+                        "displayName": "Auto Period Header Subtitle",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "sparkline": {
+                "displayName": "Trend Sparkline",
+                "properties": {
+                    "show": {
+                        "displayName": "Show Trend Sparkline",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "sourceColumn": {
+                        "displayName": "Trend Metric (Column)",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "headerTitle": {
+                        "displayName": "Column Header Title",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "showMetricSubtitle": {
+                        "displayName": "Show Metric Name Subtitle",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "width": {
+                        "displayName": "Sparkline Width (px)",
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "colorDefaults": {
+                "displayName": "Badge & Heatmap Defaults",
+                "properties": {
+                    "defaultStyle": {
+                        "displayName": "Default Column Style",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Plain Text / Number",
+                                    "value": "plain"
+                                },
+                                {
+                                    "displayName": "Background Badge (Pill)",
+                                    "value": "pill"
+                                },
+                                {
+                                    "displayName": "Full Cell Heatmap",
+                                    "value": "heatmap"
+                                },
+                                {
+                                    "displayName": "Colored Text",
+                                    "value": "coloredText"
+                                },
+                                {
+                                    "displayName": "Subtle Data Bar",
+                                    "value": "dataBar"
+                                }
+                            ]
+                        }
+                    },
+                    "badgeRadius": {
+                        "displayName": "Badge Corner Radius (px)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "badgeMinWidth": {
+                        "displayName": "Badge Min Width (px)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "lowColor": {
+                        "displayName": "Low Value Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "midColor": {
+                        "displayName": "Mid Value Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "highColor": {
+                        "displayName": "High Value Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "columnFormat": {
+                "displayName": "Column Formatting",
+                "properties": {
+                    "subtitle": {
+                        "displayName": "Header Subtitle",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "displayStyle": {
+                        "displayName": "Cell Display Style",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Use Default",
+                                    "value": "default"
+                                },
+                                {
+                                    "displayName": "Plain Text / Number",
+                                    "value": "plain"
+                                },
+                                {
+                                    "displayName": "Background Badge (Pill)",
+                                    "value": "pill"
+                                },
+                                {
+                                    "displayName": "Full Cell Heatmap",
+                                    "value": "heatmap"
+                                },
+                                {
+                                    "displayName": "Colored Text",
+                                    "value": "coloredText"
+                                },
+                                {
+                                    "displayName": "Subtle Data Bar",
+                                    "value": "dataBar"
+                                }
+                            ]
+                        }
+                    },
+                    "numberFormat": {
+                        "displayName": "Number Format",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Use Table Default",
+                                    "value": "default"
+                                },
+                                {
+                                    "displayName": "Spaces (80 321 123)",
+                                    "value": "spaces"
+                                },
+                                {
+                                    "displayName": "Abbreviated (80.3M / 1.4B)",
+                                    "value": "compact"
+                                },
+                                {
+                                    "displayName": "Commas (80,321,123)",
+                                    "value": "comma"
+                                },
+                                {
+                                    "displayName": "None / Raw (80321123)",
+                                    "value": "none"
+                                }
+                            ]
+                        }
+                    },
+                    "colorSource": {
+                        "displayName": "Color Driven By",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "colorPalette": {
+                        "displayName": "Color Scale",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Editorial Red \u2192 Amber \u2192 Green",
+                                    "value": "editorial"
+                                },
+                                {
+                                    "displayName": "Theme Low \u2192 Mid \u2192 High",
+                                    "value": "theme"
+                                },
+                                {
+                                    "displayName": "Green Sequential (Light \u2192 Dark)",
+                                    "value": "greenSeq"
+                                },
+                                {
+                                    "displayName": "Blue Sequential (Light \u2192 Dark)",
+                                    "value": "blueSeq"
+                                },
+                                {
+                                    "displayName": "Red \u2192 Neutral \u2192 Blue",
+                                    "value": "redBlue"
+                                },
+                                {
+                                    "displayName": "Custom Colors (Low / Mid / High)",
+                                    "value": "custom"
+                                }
+                            ]
+                        }
+                    },
+                    "scaleMode": {
+                        "displayName": "Color Scale Range",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Auto (Column Min \u2013 Max)",
+                                    "value": "auto"
+                                },
+                                {
+                                    "displayName": "Zero-Centered (Neg / 0 / Pos)",
+                                    "value": "zeroCentered"
+                                },
+                                {
+                                    "displayName": "Decimal (0.0 \u2013 1.0)",
+                                    "value": "percent01"
+                                },
+                                {
+                                    "displayName": "Percent (0 \u2013 100)",
+                                    "value": "percent100"
+                                },
+                                {
+                                    "displayName": "Custom Min / Mid / Max",
+                                    "value": "custom"
+                                }
+                            ]
+                        }
+                    },
+                    "customMin": {
+                        "displayName": "Scale Min",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "customMid": {
+                        "displayName": "Scale Mid",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "customMax": {
+                        "displayName": "Scale Max",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "lowColor": {
+                        "displayName": "Custom Low Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "midColor": {
+                        "displayName": "Custom Mid Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "highColor": {
+                        "displayName": "Custom High Color",
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "invertDirection": {
+                        "displayName": "Lower Is Better (Invert)",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "compareWith": {
+                        "displayName": "Compare With",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "compareStyle": {
+                        "displayName": "Comparison Layout",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Use Default",
+                                    "value": "default"
+                                },
+                                {
+                                    "displayName": "Value \u25b2 Baseline (8.8 \u25b2 5.8)",
+                                    "value": "arrow"
+                                },
+                                {
+                                    "displayName": "Value  Baseline (81%  66%)",
+                                    "value": "sideBySide"
+                                },
+                                {
+                                    "displayName": "Value (+Delta \u25b2)",
+                                    "value": "deltaOnly"
+                                }
+                            ]
+                        }
+                    },
+                    "compareTolerance": {
+                        "displayName": "Equal (=) Abs Tolerance (-1 = Auto)",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "alignment": {
+                        "displayName": "Alignment",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Auto",
+                                    "value": "auto"
+                                },
+                                {
+                                    "displayName": "Left",
+                                    "value": "left"
+                                },
+                                {
+                                    "displayName": "Center",
+                                    "value": "center"
+                                },
+                                {
+                                    "displayName": "Right",
+                                    "value": "right"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "headers": {
+                "displayName": "Column Headers",
+                "properties": {
+                    "uppercase": {
+                        "displayName": "Uppercase Headers",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "rowHeaderLabel": {
+                        "displayName": "Row Column Title Override",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "fontFamily": {
+                        "displayName": "Font Family",
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "fontSize": {
+                        "displayName": "Font Size",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "fontBold": {
+                        "displayName": "Bold",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontItalic": {
+                        "displayName": "Italic",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "rowText": {
+                "displayName": "Row Text",
+                "properties": {
+                    "boldRowNames": {
+                        "displayName": "Bold Row Names",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "numberFormat": {
+                        "displayName": "Number Formatting",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Spaces (80 321 123)",
+                                    "value": "spaces"
+                                },
+                                {
+                                    "displayName": "Abbreviated (80.3M / 1.4B)",
+                                    "value": "compact"
+                                },
+                                {
+                                    "displayName": "Commas (80,321,123)",
+                                    "value": "comma"
+                                },
+                                {
+                                    "displayName": "None / Raw (80321123)",
+                                    "value": "none"
+                                }
+                            ]
+                        }
+                    },
+                    "rowSubtitleFormat": {
+                        "displayName": "Row Subtitle Number Format",
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "Use Table Default",
+                                    "value": "default"
+                                },
+                                {
+                                    "displayName": "Spaces (80 321 123)",
+                                    "value": "spaces"
+                                },
+                                {
+                                    "displayName": "Abbreviated (80.3M / 1.4B)",
+                                    "value": "compact"
+                                },
+                                {
+                                    "displayName": "Commas (80,321,123)",
+                                    "value": "comma"
+                                },
+                                {
+                                    "displayName": "None / Raw (80321123)",
+                                    "value": "none"
+                                }
+                            ]
+                        }
+                    },
+                    "fontFamily": {
+                        "displayName": "Font Family",
+                        "type": {
+                            "formatting": {
+                                "fontFamily": true
+                            }
+                        }
+                    },
+                    "fontSize": {
+                        "displayName": "Font Size",
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "fontBold": {
+                        "displayName": "Bold Values",
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fontItalic": {
+                        "displayName": "Italic",
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            }
+        },
+        "privileges": [
+            {
+                "name": "WebAccess",
+                "essential": false,
+                "parameters": [
+                    "*"
+                ]
+            }
+        ],
+        "supportsHighlight": true,
+        "supportsMultiVisualSelection": true,
+        "supportsKeyboardFocus": true,
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "tooltips": {
+            "supportedTypes": {
+                "default": true,
+                "canvas": true
+            }
+        }
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}

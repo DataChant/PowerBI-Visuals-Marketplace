@@ -1,0 +1,173 @@
+{
+    "visual": {
+        "name": "CV5WartosciMatrixProd",
+        "displayName": "Controlling Planning - Planning Matrix",
+        "guid": "CV5WartosciMatrixProd",
+        "visualClassName": "Visual",
+        "version": "1.1.0.5",
+        "description": "Controlling.pl \u2014 Macierz planistyczna CV5 po\u0142\u0105czona z FastAPI.",
+        "supportUrl": "https://controlling.pl/power-bi-planning-support/",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "Controlling",
+        "email": "diagnostics@example.invalid"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {
+        "en-US": {
+            "Role_WybranyLokal": "Selected Location",
+            "Role_WybranyOkres": "Selected Period"
+        },
+        "pl-PL": {
+            "Role_WybranyLokal": "Wybrany Lokal",
+            "Role_WybranyOkres": "Wybrany Okres"
+        }
+    },
+    "capabilities": {
+        "dataRoles": [
+            {
+                "displayName": "Selected Location",
+                "name": "WybranyLokal",
+                "kind": "Grouping",
+                "displayNameKey": "Role_WybranyLokal"
+            },
+            {
+                "displayName": "Selected Period",
+                "name": "WybranyOkres",
+                "kind": "Grouping",
+                "displayNameKey": "Role_WybranyOkres"
+            }
+        ],
+        "objects": {
+            "dataPoint": {
+                "properties": {
+                    "defaultColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "showAllDataPoints": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "fill": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "fillRule": {
+                        "type": {
+                            "fill": {}
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    }
+                }
+            },
+            "planningSettings": {
+                "displayName": "Planning settings",
+                "properties": {
+                    "operatingMode": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "DEMO (offline)",
+                                    "value": "demo"
+                                },
+                                {
+                                    "displayName": "PROD (production)",
+                                    "value": "prod"
+                                }
+                            ]
+                        },
+                        "displayName": "Operating mode"
+                    },
+                    "language": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "English",
+                                    "value": "en"
+                                },
+                                {
+                                    "displayName": "Polish",
+                                    "value": "pl"
+                                }
+                            ]
+                        },
+                        "displayName": "Language"
+                    }
+                }
+            }
+        },
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "WybranyLokal": {
+                            "max": 1
+                        },
+                        "WybranyOkres": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "table": {
+                    "rows": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "WybranyLokal"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "WybranyOkres"
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        ],
+        "privileges": [
+            {
+                "name": "AADAuthentication",
+                "essential": false,
+                "parameters": {
+                    "COM": "https://controlling.pl/planning-prod"
+                }
+            },
+            {
+                "name": "WebAccess",
+                "essential": true,
+                "parameters": [
+                    "https://planning.controlling.pl"
+                ]
+            }
+        ],
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}

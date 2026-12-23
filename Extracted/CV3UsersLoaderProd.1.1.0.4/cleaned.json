@@ -1,0 +1,150 @@
+{
+    "visual": {
+        "name": "CV3UsersLoaderProd",
+        "displayName": "Controlling Planning - Users Loader",
+        "guid": "CV3UsersLoaderProd",
+        "visualClassName": "Visual",
+        "version": "1.1.0.4",
+        "description": "Controlling.pl \u2014 Wybrani u\u017cytkownicy do za\u0142adowania \u2013 FastAPI PROD.",
+        "supportUrl": "https://controlling.pl/power-bi-planning-support/",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "Controlling",
+        "email": "diagnostics@example.invalid"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {
+        "en-US": {
+            "Role_WybranyUzytkownik": "Selected User",
+            "Role_WybranyLokal": "Selected Location",
+            "Role_WybranyOkres": "Selected Period"
+        },
+        "pl-PL": {
+            "Role_WybranyUzytkownik": "Wybrany U\u017cytkownik",
+            "Role_WybranyLokal": "Wybrany Lokal",
+            "Role_WybranyOkres": "Wybrany Okres"
+        }
+    },
+    "capabilities": {
+        "dataRoles": [
+            {
+                "name": "WybranyUzytkownik",
+                "kind": "Grouping",
+                "displayName": "Selected User",
+                "displayNameKey": "Role_WybranyUzytkownik"
+            },
+            {
+                "name": "WybranyLokal",
+                "kind": "Grouping",
+                "displayName": "Selected Location",
+                "displayNameKey": "Role_WybranyLokal"
+            },
+            {
+                "name": "WybranyOkres",
+                "kind": "Grouping",
+                "displayName": "Selected Period",
+                "displayNameKey": "Role_WybranyOkres"
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "WybranyUzytkownik": {
+                            "max": 1
+                        },
+                        "WybranyLokal": {
+                            "max": 1
+                        },
+                        "WybranyOkres": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "table": {
+                    "rows": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "WybranyUzytkownik"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "WybranyLokal"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "WybranyOkres"
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        ],
+        "privileges": [
+            {
+                "name": "AADAuthentication",
+                "essential": false,
+                "parameters": {
+                    "COM": "https://controlling.pl/planning-prod"
+                }
+            },
+            {
+                "name": "WebAccess",
+                "essential": true,
+                "parameters": [
+                    "https://planning.controlling.pl"
+                ]
+            }
+        ],
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "objects": {
+            "planningSettings": {
+                "displayName": "Planning settings",
+                "properties": {
+                    "operatingMode": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "DEMO (offline)",
+                                    "value": "demo"
+                                },
+                                {
+                                    "displayName": "PROD (production)",
+                                    "value": "prod"
+                                }
+                            ]
+                        },
+                        "displayName": "Operating mode"
+                    },
+                    "language": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "displayName": "English",
+                                    "value": "en"
+                                },
+                                {
+                                    "displayName": "Polish",
+                                    "value": "pl"
+                                }
+                            ]
+                        },
+                        "displayName": "Language"
+                    }
+                }
+            }
+        }
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
