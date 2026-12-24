@@ -1,0 +1,318 @@
+{
+    "visual": {
+        "name": "kae-spc",
+        "displayName": "KAE SPC",
+        "guid": "kaeSpc0a1d6f1a5363647fafc2e9ee086893f7",
+        "visualClassName": "Visual",
+        "version": "1.0.11.0",
+        "description": "Statistical Process Control charts (XmR, Xbar-R, p, np, c, u) with Western Electric rule detection",
+        "supportUrl": "https://kaelabs.dev",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "KAE Visuals",
+        "email": "kayla@kaelabs.dev"
+    },
+    "apiVersion": "5.10.0",
+    "style": "style/visual.less",
+    "stringResources": {},
+    "capabilities": {
+        "dataRoles": [
+            {
+                "name": "axis",
+                "kind": "Grouping",
+                "displayName": "Sample / Time"
+            },
+            {
+                "name": "value",
+                "kind": "Measure",
+                "displayName": "Measurement"
+            },
+            {
+                "name": "subgroup",
+                "kind": "Grouping",
+                "displayName": "Subgroup (Xbar charts)"
+            },
+            {
+                "name": "sampleSize",
+                "kind": "Measure",
+                "displayName": "Sample Size (p/u charts)"
+            },
+            {
+                "name": "phase",
+                "kind": "Grouping",
+                "displayName": "Phase / Stage (limit recalcs)"
+            },
+            {
+                "name": "tooltips",
+                "kind": "Measure",
+                "displayName": "Tooltip Fields"
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "categorical": {
+                    "categories": {
+                        "for": {
+                            "in": "axis"
+                        },
+                        "dataReductionAlgorithm": {
+                            "window": {
+                                "count": 30000
+                            }
+                        }
+                    },
+                    "values": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "value"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "sampleSize"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "tooltips"
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "license": {
+                "properties": {
+                    "key": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "chart": {
+                "properties": {
+                    "type": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "imr",
+                                    "displayName": "I-MR"
+                                },
+                                {
+                                    "value": "xbarR",
+                                    "displayName": "Xbar-R"
+                                },
+                                {
+                                    "value": "xbarS",
+                                    "displayName": "Xbar-S"
+                                },
+                                {
+                                    "value": "p",
+                                    "displayName": "p-chart"
+                                },
+                                {
+                                    "value": "np",
+                                    "displayName": "np-chart"
+                                },
+                                {
+                                    "value": "c",
+                                    "displayName": "c-chart"
+                                },
+                                {
+                                    "value": "u",
+                                    "displayName": "u-chart"
+                                }
+                            ]
+                        }
+                    },
+                    "subgroupSize": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "limits": {
+                "properties": {
+                    "sigma": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "freeze": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "recalcOnPhase": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "rules": {
+                "properties": {
+                    "westernElectric": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "nelson": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "enabledSet": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "style": {
+                "properties": {
+                    "showZones": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "text": {
+                "properties": {
+                    "fontFamily": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "Segoe UI",
+                                    "displayName": "Segoe UI"
+                                },
+                                {
+                                    "value": "Arial",
+                                    "displayName": "Arial"
+                                },
+                                {
+                                    "value": "Calibri",
+                                    "displayName": "Calibri"
+                                },
+                                {
+                                    "value": "Tahoma",
+                                    "displayName": "Tahoma"
+                                },
+                                {
+                                    "value": "Verdana",
+                                    "displayName": "Verdana"
+                                },
+                                {
+                                    "value": "Georgia",
+                                    "displayName": "Georgia"
+                                },
+                                {
+                                    "value": "Times New Roman",
+                                    "displayName": "Times New Roman"
+                                },
+                                {
+                                    "value": "Trebuchet MS",
+                                    "displayName": "Trebuchet MS"
+                                },
+                                {
+                                    "value": "Courier New",
+                                    "displayName": "Courier New"
+                                },
+                                {
+                                    "value": "Consolas",
+                                    "displayName": "Consolas"
+                                }
+                            ]
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "colors": {
+                "properties": {
+                    "dataLineColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "centerLineColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "limitLineColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "violationColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "zoneAColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "zoneBColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "zoneCColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "supportsKeyboardFocus": true,
+        "privileges": []
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}

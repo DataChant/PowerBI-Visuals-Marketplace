@@ -1,0 +1,262 @@
+{
+    "visual": {
+        "name": "kae-mta",
+        "displayName": "KAE Milestone Trend",
+        "guid": "kaeMta0c021d1c6adc5b3e05bff38a336798a4",
+        "visualClassName": "Visual",
+        "version": "1.0.4.0",
+        "description": "Milestone Trend Analysis (MTA) for Power BI. Plots each milestone's forecast date at every report date so you can see which milestones keep slipping.",
+        "supportUrl": "https://kaelabs.dev",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "KAE Visuals",
+        "email": "kayla@kaelabs.dev"
+    },
+    "apiVersion": "5.10.0",
+    "style": "style/visual.less",
+    "stringResources": {},
+    "capabilities": {
+        "privileges": [],
+        "dataRoles": [
+            {
+                "name": "milestone",
+                "kind": "Grouping",
+                "displayName": "Milestone"
+            },
+            {
+                "name": "reportDate",
+                "kind": "Grouping",
+                "displayName": "Report Date",
+                "description": "The status / snapshot date the forecast was made on. Use the date field itself, not its Date Hierarchy."
+            },
+            {
+                "name": "forecastDate",
+                "kind": "Measure",
+                "displayName": "Forecast Date",
+                "description": "The milestone's forecast finish as of the report date (e.g. Latest of Forecast Date)."
+            },
+            {
+                "name": "baselineDate",
+                "kind": "Measure",
+                "displayName": "Baseline Date (Pro)"
+            },
+            {
+                "name": "tooltips",
+                "kind": "Measure",
+                "displayName": "Tooltips"
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "milestone": {
+                            "max": 1
+                        },
+                        "reportDate": {
+                            "max": 1
+                        },
+                        "forecastDate": {
+                            "max": 1
+                        },
+                        "baselineDate": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "table": {
+                    "rows": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "milestone"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "reportDate"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "forecastDate"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "baselineDate"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "tooltips"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "top": {
+                                "count": 30000
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "license": {
+                "properties": {
+                    "key": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "trend": {
+                "properties": {
+                    "thresholdDays": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "colorSlipping": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "colorImproving": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "highlight": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showBaseline": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showSlipLabels": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "lines": {
+                "properties": {
+                    "lineWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "showMarkers": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "diagonalColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "legend": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "text": {
+                "properties": {
+                    "fontFamily": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "Segoe UI",
+                                    "displayName": "Segoe UI"
+                                },
+                                {
+                                    "value": "Arial",
+                                    "displayName": "Arial"
+                                },
+                                {
+                                    "value": "Calibri",
+                                    "displayName": "Calibri"
+                                },
+                                {
+                                    "value": "Tahoma",
+                                    "displayName": "Tahoma"
+                                },
+                                {
+                                    "value": "Verdana",
+                                    "displayName": "Verdana"
+                                },
+                                {
+                                    "value": "Georgia",
+                                    "displayName": "Georgia"
+                                },
+                                {
+                                    "value": "Times New Roman",
+                                    "displayName": "Times New Roman"
+                                },
+                                {
+                                    "value": "Trebuchet MS",
+                                    "displayName": "Trebuchet MS"
+                                },
+                                {
+                                    "value": "Courier New",
+                                    "displayName": "Courier New"
+                                },
+                                {
+                                    "value": "Consolas",
+                                    "displayName": "Consolas"
+                                }
+                            ]
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "summary": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            }
+        },
+        "supportsKeyboardFocus": true
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
