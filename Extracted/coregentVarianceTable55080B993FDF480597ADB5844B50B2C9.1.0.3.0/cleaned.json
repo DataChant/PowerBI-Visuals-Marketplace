@@ -1,0 +1,226 @@
+{
+    "visual": {
+        "name": "coregentVarianceTable",
+        "displayName": "Variance Table by Coregent",
+        "guid": "coregentVarianceTable55080B993FDF480597ADB5844B50B2C9",
+        "visualClassName": "Visual",
+        "version": "1.0.3.0",
+        "description": "Actual vs plan (or budget, or prior year) table with absolute and % variance bars in IBCS-style notation. Free.",
+        "supportUrl": "https://coregentdevspace.github.io/variance-table/support",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "Coregent Digital Studio",
+        "email": "support@coregent.com.au"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {},
+    "capabilities": {
+        "dataRoles": [
+            {
+                "displayName": "Category",
+                "name": "category",
+                "kind": "Grouping"
+            },
+            {
+                "displayName": "Actual",
+                "name": "actual",
+                "kind": "Measure"
+            },
+            {
+                "displayName": "Plan / budget / prior year",
+                "name": "plan",
+                "kind": "Measure"
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "category": {
+                            "max": 1
+                        },
+                        "actual": {
+                            "max": 1
+                        },
+                        "plan": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "categorical": {
+                    "categories": {
+                        "for": {
+                            "in": "category"
+                        },
+                        "dataReductionAlgorithm": {
+                            "top": {
+                                "count": 1000
+                            }
+                        }
+                    },
+                    "values": {
+                        "select": [
+                            {
+                                "bind": {
+                                    "to": "actual"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "plan"
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "variance": {
+                "properties": {
+                    "comparisonLabel": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "higherIsWorse": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showPercent": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "goodColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "badColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "neutralColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "numbers": {
+                "properties": {
+                    "displayUnits": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "auto",
+                                    "displayName": "Auto"
+                                },
+                                {
+                                    "value": "none",
+                                    "displayName": "None"
+                                },
+                                {
+                                    "value": "K",
+                                    "displayName": "Thousands"
+                                },
+                                {
+                                    "value": "M",
+                                    "displayName": "Millions"
+                                },
+                                {
+                                    "value": "B",
+                                    "displayName": "Billions"
+                                }
+                            ]
+                        }
+                    },
+                    "decimals": {
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "percentDecimals": {
+                        "type": {
+                            "integer": true
+                        }
+                    }
+                }
+            },
+            "table": {
+                "properties": {
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "actualLabel": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "showTotal": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "totalLabel": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "totalMode": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "all",
+                                    "displayName": "All rows"
+                                },
+                                {
+                                    "value": "comparable",
+                                    "displayName": "Comparable rows only"
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "supportsHighlight": true,
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "supportsKeyboardFocus": true,
+        "supportsMultiVisualSelection": true,
+        "privileges": [],
+        "tooltips": {
+            "supportedTypes": {
+                "default": true,
+                "canvas": true
+            }
+        }
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
