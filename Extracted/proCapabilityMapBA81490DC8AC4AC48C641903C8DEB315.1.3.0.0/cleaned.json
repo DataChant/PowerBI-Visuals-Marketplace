@@ -1,0 +1,891 @@
+{
+    "visual": {
+        "name": "proCapabilityMap",
+        "displayName": "Capability Map Pro",
+        "guid": "proCapabilityMapBA81490DC8AC4AC48C641903C8DEB315",
+        "visualClassName": "Visual",
+        "version": "1.3.0.0",
+        "description": "Tailored Power BI visual: Capability Map Pro lays out nested business capabilities colored by health, investment or coverage, with the applications that support each one.",
+        "supportUrl": "https://visuals.beonpurpose.co/support",
+        "gitHubUrl": "https://github.com/beon-andrew/power-bi-capability-map"
+    },
+    "author": {
+        "name": "Be On Purpose Corp",
+        "email": "support@beonpurpose.co"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {
+        "en-US": {}
+    },
+    "capabilities": {
+        "dataRoles": [
+            {
+                "name": "capability",
+                "displayName": "Capability",
+                "description": "Tiles: one column per level (L1 to L6), or one column with Parent. Use a value stream, process or org hierarchy to flip the map",
+                "kind": "Grouping"
+            },
+            {
+                "name": "parent",
+                "displayName": "Parent capability",
+                "description": "Optional. The item each tile sits under, when Capability holds one column",
+                "kind": "Grouping"
+            },
+            {
+                "name": "lensType",
+                "displayName": "Layer",
+                "description": "Optional. Element type (Applications, Data, Process, People, Technology, Objectives, Initiatives): the layer bar switches between them",
+                "kind": "Grouping"
+            },
+            {
+                "name": "lensItem",
+                "displayName": "Element",
+                "description": "Optional. Items linked to each tile, shown as chips: one column per level (up to 3)",
+                "kind": "Grouping"
+            },
+            {
+                "name": "relationship",
+                "displayName": "Relationship",
+                "description": "Optional. How an element relates to the tile: CRUD or RACI letters, or a type such as supports",
+                "kind": "Grouping"
+            },
+            {
+                "name": "via",
+                "displayName": "Linked via",
+                "description": "Optional. The element an indirect link passes through (for example the application between a technology and a capability)",
+                "kind": "Grouping"
+            },
+            {
+                "name": "owner",
+                "displayName": "Owner",
+                "description": "Optional. The org unit that owns each tile, drawn as a band",
+                "kind": "Grouping"
+            },
+            {
+                "name": "color",
+                "displayName": "Color by",
+                "description": "Optional. Health, maturity or spend: colors each tile on a scale",
+                "kind": "Measure"
+            },
+            {
+                "name": "target",
+                "displayName": "Target",
+                "description": "Optional. Target value for Color by, for the maturity gap colors",
+                "kind": "Measure"
+            },
+            {
+                "name": "importance",
+                "displayName": "Importance",
+                "description": "Optional. Strategic importance: thicker tile borders for higher values",
+                "kind": "Measure"
+            },
+            {
+                "name": "status",
+                "displayName": "Status",
+                "description": "Optional. Status text per tile: TIME (Tolerate, Invest, Migrate, Eliminate) or red, amber, green",
+                "kind": "GroupingOrMeasure"
+            },
+            {
+                "name": "size",
+                "displayName": "Size",
+                "description": "Optional. Spend, headcount or count: sizes tiles in proportion",
+                "kind": "Measure"
+            },
+            {
+                "name": "order",
+                "displayName": "Sort order",
+                "description": "Optional. Orders tiles (value stream stages left to right); otherwise by name",
+                "kind": "Measure"
+            },
+            {
+                "name": "itemColor",
+                "displayName": "Element color",
+                "description": "Optional. Colors each element chip on a scale (for example application health)",
+                "kind": "Measure"
+            },
+            {
+                "name": "itemStatus",
+                "displayName": "Element status",
+                "description": "Optional. Status text per element: TIME or red, amber, green",
+                "kind": "GroupingOrMeasure"
+            },
+            {
+                "name": "endOfSupport",
+                "displayName": "End of support",
+                "description": "Optional. End of support date of each technology element: drives the Technology risk view",
+                "kind": "GroupingOrMeasure"
+            },
+            {
+                "name": "lifecycle",
+                "displayName": "Element lifecycle",
+                "description": "Optional. Lifecycle of each element (Active, Phase out, End of life): the Technology risk view reads it when there is no date",
+                "kind": "GroupingOrMeasure"
+            },
+            {
+                "name": "period",
+                "displayName": "Period",
+                "description": "Optional. Date, quarter or period: plays the map over time",
+                "kind": "Grouping"
+            },
+            {
+                "name": "tooltips",
+                "displayName": "Tooltips",
+                "description": "Fields shown in the tooltip instead of the default lines",
+                "kind": "Measure"
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "capability": {
+                            "max": 6
+                        },
+                        "parent": {
+                            "max": 1
+                        },
+                        "lensType": {
+                            "max": 1
+                        },
+                        "lensItem": {
+                            "max": 3
+                        },
+                        "relationship": {
+                            "max": 1
+                        },
+                        "via": {
+                            "max": 1
+                        },
+                        "owner": {
+                            "max": 1
+                        },
+                        "color": {
+                            "max": 1
+                        },
+                        "target": {
+                            "max": 1
+                        },
+                        "importance": {
+                            "max": 1
+                        },
+                        "status": {
+                            "max": 1
+                        },
+                        "size": {
+                            "max": 1
+                        },
+                        "order": {
+                            "max": 1
+                        },
+                        "itemColor": {
+                            "max": 1
+                        },
+                        "itemStatus": {
+                            "max": 1
+                        },
+                        "period": {
+                            "max": 1
+                        },
+                        "endOfSupport": {
+                            "max": 1
+                        },
+                        "lifecycle": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "table": {
+                    "rows": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "capability"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "parent"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "lensType"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "lensItem"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "relationship"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "via"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "owner"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "color"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "target"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "importance"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "status"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "size"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "order"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "itemColor"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "itemStatus"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "endOfSupport"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "lifecycle"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "period"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "tooltips"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "window": {
+                                "count": 30000
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "layout": {
+                "properties": {
+                    "minColumnWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "minTileWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "gap": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "view": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "map",
+                                    "displayName": "Capability map"
+                                },
+                                {
+                                    "value": "valueStream",
+                                    "displayName": "Value stream"
+                                }
+                            ]
+                        }
+                    },
+                    "tileSize": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "equal",
+                                    "displayName": "Equal"
+                                },
+                                {
+                                    "value": "size",
+                                    "displayName": "By Size"
+                                }
+                            ]
+                        }
+                    },
+                    "depth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "capabilities": {
+                "properties": {
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "headerFill": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "tileFill": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "lowColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "highColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "colorMode": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "scale",
+                                    "displayName": "Scale"
+                                },
+                                {
+                                    "value": "status",
+                                    "displayName": "Status"
+                                },
+                                {
+                                    "value": "rules",
+                                    "displayName": "Rules"
+                                },
+                                {
+                                    "value": "gap",
+                                    "displayName": "Maturity gap"
+                                },
+                                {
+                                    "value": "count",
+                                    "displayName": "Element count"
+                                }
+                            ]
+                        }
+                    },
+                    "lowThreshold": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "highThreshold": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "higherIsBetter": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "gapColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "onTargetColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "importanceBorders": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "colorSteps": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "applications": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "chipFill": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "level": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "layerColors": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "theme",
+                                    "displayName": "Report theme"
+                                },
+                                {
+                                    "value": "ea",
+                                    "displayName": "Architecture layers"
+                                }
+                            ]
+                        }
+                    },
+                    "itemLow": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "itemHigh": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "showRelationship": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "statusColors": {
+                "properties": {
+                    "tolerate": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "invest": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "migrate": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "eliminate": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "red": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "amber": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "green": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "layerBar": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "defaultLayer": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "style": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "guided",
+                                    "displayName": "Guided views"
+                                },
+                                {
+                                    "value": "complete",
+                                    "displayName": "Everything on one map"
+                                }
+                            ]
+                        }
+                    },
+                    "defaultView": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "color",
+                                    "displayName": "Color by"
+                                },
+                                {
+                                    "value": "gap",
+                                    "displayName": "Gap to target"
+                                },
+                                {
+                                    "value": "status",
+                                    "displayName": "Status"
+                                },
+                                {
+                                    "value": "size",
+                                    "displayName": "Size"
+                                },
+                                {
+                                    "value": "owner",
+                                    "displayName": "Owner"
+                                },
+                                {
+                                    "value": "risk",
+                                    "displayName": "Technology risk"
+                                },
+                                {
+                                    "value": "layer",
+                                    "displayName": "Default layer"
+                                },
+                                {
+                                    "value": "details",
+                                    "displayName": "All details"
+                                }
+                            ]
+                        }
+                    },
+                    "question": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "profile": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "coverage": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "dots": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "redundancy": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "ownership": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "legend": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "position": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "top",
+                                    "displayName": "Top"
+                                },
+                                {
+                                    "value": "bottom",
+                                    "displayName": "Bottom"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "risk": {
+                "properties": {
+                    "months": {
+                        "type": {
+                            "integer": true
+                        }
+                    },
+                    "layer": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "supportedColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "soonColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "outColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "compare": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "baseline": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "target": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "layout": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "difference",
+                                    "displayName": "Differences on one map"
+                                },
+                                {
+                                    "value": "sideBySide",
+                                    "displayName": "Side by side"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "view": {
+                "properties": {
+                    "drillPath": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "playFrame": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "playSpeed": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "about": {
+                "properties": {
+                    "token": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseStatus": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseOrg": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseEmail": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseType": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "licenseExpiry": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            }
+        },
+        "tooltips": {
+            "supportedTypes": {
+                "default": true,
+                "canvas": true
+            },
+            "roles": [
+                "tooltips"
+            ]
+        },
+        "supportsKeyboardFocus": true,
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "supportsMultiVisualSelection": true,
+        "privileges": []
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
