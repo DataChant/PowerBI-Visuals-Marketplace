@@ -1,0 +1,397 @@
+{
+    "visual": {
+        "name": "logoAnimator",
+        "displayName": "Logo Animator",
+        "guid": "logoAnimator3DFEDF41F2944DA8A499B87270E9BB81",
+        "visualClassName": "Visual",
+        "version": "1.2.1.0",
+        "description": "Displays an SVG or raster logo (Base64 data URI or SVG markup) with 15 GPU-friendly animations, flexible triggers and data-driven effects.",
+        "supportUrl": "https://www.formulatedigital.co.uk",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "Formulate Digital",
+        "email": "owen@formulatedigital.co.uk"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {},
+    "capabilities": {
+        "dataRoles": [
+            {
+                "displayName": "Logo (SVG / Base64)",
+                "description": "Optional. A column or measure returning a Base64 data URI or raw SVG markup. Overrides the Format pane value so the logo can follow slicer selections.",
+                "name": "LogoUrl",
+                "kind": "GroupingOrMeasure"
+            },
+            {
+                "displayName": "Measure value",
+                "description": "Optional. Drives the Liquid / Wave Fill level or triggers the Threshold Alert Shake.",
+                "name": "MeasureValue",
+                "kind": "Measure",
+                "requiredTypes": [
+                    {
+                        "numeric": true
+                    },
+                    {
+                        "integer": true
+                    }
+                ]
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "LogoUrl": {
+                            "max": 1
+                        },
+                        "MeasureValue": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "table": {
+                    "rows": {
+                        "select": [
+                            {
+                                "for": {
+                                    "in": "LogoUrl"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "MeasureValue"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "top": {
+                                "count": 1
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "logoSource": {
+                "properties": {
+                    "imageUrl": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "padding": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "animation": {
+                "properties": {
+                    "animationType": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "none",
+                                    "displayName": "None (static)"
+                                },
+                                {
+                                    "value": "rotate",
+                                    "displayName": "Rotate (2D spin)"
+                                },
+                                {
+                                    "value": "coinFlip",
+                                    "displayName": "3D coin flip"
+                                },
+                                {
+                                    "value": "wipe",
+                                    "displayName": "Wipe reveal"
+                                },
+                                {
+                                    "value": "iris",
+                                    "displayName": "Iris / circle reveal"
+                                },
+                                {
+                                    "value": "shine",
+                                    "displayName": "Shine"
+                                },
+                                {
+                                    "value": "sparkle",
+                                    "displayName": "Sparkle"
+                                },
+                                {
+                                    "value": "gradientShift",
+                                    "displayName": "Colour gradient shift"
+                                },
+                                {
+                                    "value": "pathDraw",
+                                    "displayName": "SVG path draw"
+                                },
+                                {
+                                    "value": "blurFocus",
+                                    "displayName": "Blur to focus"
+                                },
+                                {
+                                    "value": "pulse",
+                                    "displayName": "Subtle pulse (heartbeat)"
+                                },
+                                {
+                                    "value": "levitate",
+                                    "displayName": "Levitate / float"
+                                },
+                                {
+                                    "value": "waveFill",
+                                    "displayName": "Liquid / wave fill"
+                                },
+                                {
+                                    "value": "hoverTilt",
+                                    "displayName": "Hover tilt (3D parallax)"
+                                },
+                                {
+                                    "value": "thresholdShake",
+                                    "displayName": "Threshold alert shake"
+                                },
+                                {
+                                    "value": "confetti",
+                                    "displayName": "Click to confetti"
+                                }
+                            ]
+                        }
+                    },
+                    "wipeDirection": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "ltr",
+                                    "displayName": "Left to right"
+                                },
+                                {
+                                    "value": "rtl",
+                                    "displayName": "Right to left"
+                                },
+                                {
+                                    "value": "ttb",
+                                    "displayName": "Top to bottom"
+                                },
+                                {
+                                    "value": "btt",
+                                    "displayName": "Bottom to top"
+                                }
+                            ]
+                        }
+                    },
+                    "rotateDirection": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "cw",
+                                    "displayName": "Clockwise"
+                                },
+                                {
+                                    "value": "ccw",
+                                    "displayName": "Counter-clockwise"
+                                }
+                            ]
+                        }
+                    },
+                    "sparkleCount": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "confettiCount": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "floorShadow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "duration": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "delay": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "easing": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "linear",
+                                    "displayName": "Linear"
+                                },
+                                {
+                                    "value": "ease",
+                                    "displayName": "Ease"
+                                },
+                                {
+                                    "value": "easeInOut",
+                                    "displayName": "Ease-in-out"
+                                },
+                                {
+                                    "value": "bounce",
+                                    "displayName": "Bounce"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "playback": {
+                "properties": {
+                    "triggerMode": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "load",
+                                    "displayName": "Play once on load"
+                                },
+                                {
+                                    "value": "loop",
+                                    "displayName": "Loop continuously"
+                                },
+                                {
+                                    "value": "loopPause",
+                                    "displayName": "Loop with pause interval"
+                                },
+                                {
+                                    "value": "hover",
+                                    "displayName": "Trigger on hover"
+                                },
+                                {
+                                    "value": "click",
+                                    "displayName": "Trigger on click"
+                                },
+                                {
+                                    "value": "dataUpdate",
+                                    "displayName": "Trigger on data/filter update"
+                                }
+                            ]
+                        }
+                    },
+                    "pauseInterval": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "respectReducedMotion": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "styling": {
+                "properties": {
+                    "accentColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "secondaryColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "dropShadow": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "shadowColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "shadowBlur": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "shadowDistance": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "dataBinding": {
+                "properties": {
+                    "fillMin": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "fillMax": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "defaultFill": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "threshold": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "alertWhen": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "above",
+                                    "displayName": "Value is above threshold"
+                                },
+                                {
+                                    "value": "below",
+                                    "displayName": "Value is below threshold"
+                                }
+                            ]
+                        }
+                    },
+                    "alertColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "supportsEmptyDataView": true,
+        "supportsLandingPage": false,
+        "supportsKeyboardFocus": true,
+        "privileges": []
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}

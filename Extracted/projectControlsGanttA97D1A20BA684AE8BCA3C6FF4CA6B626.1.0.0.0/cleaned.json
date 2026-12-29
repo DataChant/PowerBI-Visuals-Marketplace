@@ -1,0 +1,571 @@
+{
+    "visual": {
+        "name": "projectControlsGantt",
+        "displayName": "Project Controls Gantt",
+        "guid": "projectControlsGanttA97D1A20BA684AE8BCA3C6FF4CA6B626",
+        "visualClassName": "Visual",
+        "version": "1.0.0.0",
+        "description": "Schedule Gantt for project controls: baseline vs forecast bars, finish variance, critical path and float, data date line, milestones and WBS roll-ups with % complete.",
+        "supportUrl": "https://github.com/RathanRaju/project-controls-gantt",
+        "gitHubUrl": "https://github.com/RathanRaju/project-controls-gantt"
+    },
+    "author": {
+        "name": "DataBert",
+        "email": "rathanr51@gmail.com"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {},
+    "capabilities": {
+        "dataRoles": [
+            {
+                "displayName": "WBS / Phase (up to 3 levels)",
+                "name": "wbs",
+                "kind": "Grouping",
+                "description": "Optional. Add up to three WBS levels (e.g. Phase, Work package). Activities are grouped and rolled up into summary bars."
+            },
+            {
+                "displayName": "Activity ID",
+                "name": "taskId",
+                "kind": "Grouping",
+                "description": "Optional. The schedule activity ID (e.g. from P6 or MS Project)."
+            },
+            {
+                "displayName": "Activity name",
+                "name": "task",
+                "kind": "Grouping",
+                "description": "Required. One row is drawn per activity."
+            },
+            {
+                "displayName": "Status (colour)",
+                "name": "status",
+                "kind": "Grouping",
+                "description": "Optional. Used to colour bars when 'Colour bars by' is set to Status. RAG values (Red/Amber/Green) get matching colours."
+            },
+            {
+                "displayName": "Start (forecast / actual)",
+                "name": "start",
+                "kind": "Measure",
+                "description": "Current start date. Use 'Earliest' aggregation for date columns."
+            },
+            {
+                "displayName": "Finish (forecast / actual)",
+                "name": "finish",
+                "kind": "Measure",
+                "description": "Current finish date."
+            },
+            {
+                "displayName": "Baseline start",
+                "name": "baselineStart",
+                "kind": "Measure"
+            },
+            {
+                "displayName": "Baseline finish",
+                "name": "baselineFinish",
+                "kind": "Measure",
+                "description": "Used for finish variance (days late / early)."
+            },
+            {
+                "displayName": "% complete",
+                "name": "percentComplete",
+                "kind": "Measure",
+                "requiredTypes": [
+                    {
+                        "numeric": true
+                    },
+                    {
+                        "integer": true
+                    }
+                ],
+                "description": "0\u20131 or 0\u2013100; the scale is detected automatically."
+            },
+            {
+                "displayName": "Total float (days)",
+                "name": "totalFloat",
+                "kind": "Measure",
+                "requiredTypes": [
+                    {
+                        "numeric": true
+                    },
+                    {
+                        "integer": true
+                    }
+                ],
+                "description": "Activities with float at or below the critical threshold are shown as critical."
+            },
+            {
+                "displayName": "Critical flag",
+                "name": "isCritical",
+                "kind": "Measure",
+                "description": "Optional. 1/0, True/False or Yes/No."
+            },
+            {
+                "displayName": "Milestone flag",
+                "name": "isMilestone",
+                "kind": "Measure",
+                "description": "Optional. 1/0, True/False or Yes/No. Without it, activities whose start equals finish are drawn as milestones."
+            },
+            {
+                "displayName": "Data date",
+                "name": "dataDate",
+                "kind": "Measure",
+                "description": "Schedule data date / status date. Drawn as a vertical line."
+            },
+            {
+                "displayName": "Tooltips",
+                "name": "tooltips",
+                "kind": "Measure"
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "wbs": {
+                            "max": 3
+                        },
+                        "taskId": {
+                            "max": 1
+                        },
+                        "task": {
+                            "max": 1
+                        },
+                        "status": {
+                            "max": 1
+                        },
+                        "start": {
+                            "max": 1
+                        },
+                        "finish": {
+                            "max": 1
+                        },
+                        "baselineStart": {
+                            "max": 1
+                        },
+                        "baselineFinish": {
+                            "max": 1
+                        },
+                        "percentComplete": {
+                            "max": 1
+                        },
+                        "totalFloat": {
+                            "max": 1
+                        },
+                        "isCritical": {
+                            "max": 1
+                        },
+                        "isMilestone": {
+                            "max": 1
+                        },
+                        "dataDate": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "categorical": {
+                    "categories": {
+                        "select": [
+                            {
+                                "bind": {
+                                    "to": "wbs"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "taskId"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "task"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "status"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "top": {
+                                "count": 30000
+                            }
+                        }
+                    },
+                    "values": {
+                        "select": [
+                            {
+                                "bind": {
+                                    "to": "start"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "finish"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "baselineStart"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "baselineFinish"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "percentComplete"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "totalFloat"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "isCritical"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "isMilestone"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "dataDate"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "tooltips"
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "layout": {
+                "properties": {
+                    "rowHeight": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "fontSize": {
+                        "type": {
+                            "formatting": {
+                                "fontSize": true
+                            }
+                        }
+                    },
+                    "gridWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "sortBy": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "start",
+                                    "displayName": "Start date"
+                                },
+                                {
+                                    "value": "id",
+                                    "displayName": "Activity ID / WBS code"
+                                },
+                                {
+                                    "value": "name",
+                                    "displayName": "Name"
+                                },
+                                {
+                                    "value": "data",
+                                    "displayName": "Data order"
+                                }
+                            ]
+                        }
+                    },
+                    "rowBanding": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showLegend": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "columns": {
+                "properties": {
+                    "showId": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showStart": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showFinish": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showBaselineFinish": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showVariance": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showPercent": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showFloat": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "bars": {
+                "properties": {
+                    "colorBy": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "single",
+                                    "displayName": "Single colour"
+                                },
+                                {
+                                    "value": "status",
+                                    "displayName": "Status"
+                                }
+                            ]
+                        }
+                    },
+                    "barColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "highlightCritical": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "criticalColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "floatThreshold": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "milestoneColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "inclusiveFinish": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "barLabel": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "none",
+                                    "displayName": "None"
+                                },
+                                {
+                                    "value": "percent",
+                                    "displayName": "% complete"
+                                },
+                                {
+                                    "value": "variance",
+                                    "displayName": "Finish variance"
+                                },
+                                {
+                                    "value": "name",
+                                    "displayName": "Activity name"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "baseline": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "baselineColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "lateColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "earlyColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "summary": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "summaryColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "startCollapsed": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            },
+            "timeline": {
+                "properties": {
+                    "scale": {
+                        "type": {
+                            "enumeration": [
+                                {
+                                    "value": "fit",
+                                    "displayName": "Fit to width"
+                                },
+                                {
+                                    "value": "day",
+                                    "displayName": "Days"
+                                },
+                                {
+                                    "value": "week",
+                                    "displayName": "Weeks"
+                                },
+                                {
+                                    "value": "month",
+                                    "displayName": "Months"
+                                },
+                                {
+                                    "value": "quarter",
+                                    "displayName": "Quarters"
+                                },
+                                {
+                                    "value": "year",
+                                    "displayName": "Years"
+                                }
+                            ]
+                        }
+                    },
+                    "showDataDate": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "todayIfNoDataDate": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "dataDateColor": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "shadeWeekends": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showGridlines": {
+                        "type": {
+                            "bool": true
+                        }
+                    }
+                }
+            }
+        },
+        "tooltips": {
+            "supportedTypes": {
+                "default": true,
+                "canvas": true
+            },
+            "roles": [
+                "tooltips"
+            ]
+        },
+        "supportsHighlight": true,
+        "supportsKeyboardFocus": true,
+        "supportsMultiVisualSelection": true,
+        "supportsLandingPage": true,
+        "suppressDefaultTitle": false,
+        "privileges": []
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
