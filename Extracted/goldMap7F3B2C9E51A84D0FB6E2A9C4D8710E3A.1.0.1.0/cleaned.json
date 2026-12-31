@@ -1,0 +1,1125 @@
+{
+    "visual": {
+        "name": "goldMap",
+        "displayName": "Gold Map",
+        "guid": "goldMap7F3B2C9E51A84D0FB6E2A9C4D8710E3A",
+        "visualClassName": "Visual",
+        "version": "1.0.1.0",
+        "description": "Points, lines and areas on one Power BI map, from your data or a Shapefile, with lasso and click filters across the report page. Free for up to 3,000 features.",
+        "supportUrl": "https://goldnetgroup.com.au/contact",
+        "gitHubUrl": ""
+    },
+    "author": {
+        "name": "GoldNet Engineering Group",
+        "email": "enquiries@goldnetgroup.com.au"
+    },
+    "apiVersion": "5.11.0",
+    "style": "style/visual.less",
+    "stringResources": {
+        "en-US": {}
+    },
+    "capabilities": {
+        "privileges": [
+            {
+                "name": "WebAccess",
+                "essential": false,
+                "parameters": [
+                    "https://tiles.goldnetgroup.com.au",
+                    "https://base.maps.vic.gov.au",
+                    "https://basemap.nationalmap.gov",
+                    "https://*"
+                ]
+            }
+        ],
+        "dataRoles": [
+            {
+                "name": "category",
+                "displayName": "ID",
+                "kind": "Grouping",
+                "description": "One value for each thing on the map, such as a crash number or road segment ID"
+            },
+            {
+                "name": "latitude",
+                "displayName": "Latitude",
+                "kind": "GroupingOrMeasure",
+                "description": "Decimal degrees. Set to Don't summarize"
+            },
+            {
+                "name": "longitude",
+                "displayName": "Longitude",
+                "kind": "GroupingOrMeasure",
+                "description": "Decimal degrees. Set to Don't summarize"
+            },
+            {
+                "name": "geometry",
+                "displayName": "Geometry",
+                "kind": "Grouping",
+                "description": "The line or area as WKT, GeoJSON or an encoded polyline. It can come from a table related to the points. For one with no relationship, use Extra layers in the format settings"
+            },
+            {
+                "name": "colour",
+                "displayName": "Colour",
+                "kind": "GroupingOrMeasure",
+                "description": "A category, a number, or a column of colour codes such as #C8860D"
+            },
+            {
+                "name": "size",
+                "displayName": "Size",
+                "kind": "Measure",
+                "description": "Sets dot size and line thickness"
+            },
+            {
+                "name": "featureKey",
+                "displayName": "Feature key",
+                "kind": "Grouping",
+                "description": "For a loaded Shapefile: the column whose values match a property of the file's features, such as a road ID. Matched features take this row's colour, size, tooltip and selection"
+            },
+            {
+                "name": "label",
+                "displayName": "Label",
+                "kind": "GroupingOrMeasure",
+                "description": "Text to write on each feature, such as a road name or a count"
+            },
+            {
+                "name": "tooltips",
+                "displayName": "Tooltips",
+                "kind": "GroupingOrMeasure",
+                "description": "Fields to show when the pointer is over a feature"
+            }
+        ],
+        "dataViewMappings": [
+            {
+                "conditions": [
+                    {
+                        "category": {
+                            "max": 1
+                        },
+                        "latitude": {
+                            "max": 1
+                        },
+                        "longitude": {
+                            "max": 1
+                        },
+                        "geometry": {
+                            "max": 1
+                        },
+                        "colour": {
+                            "max": 1
+                        },
+                        "size": {
+                            "max": 1
+                        },
+                        "featureKey": {
+                            "max": 1
+                        },
+                        "label": {
+                            "max": 1
+                        }
+                    }
+                ],
+                "table": {
+                    "rows": {
+                        "select": [
+                            {
+                                "bind": {
+                                    "to": "category"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "latitude"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "longitude"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "geometry"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "colour"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "size"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "featureKey"
+                                }
+                            },
+                            {
+                                "bind": {
+                                    "to": "label"
+                                }
+                            },
+                            {
+                                "for": {
+                                    "in": "tooltips"
+                                }
+                            }
+                        ],
+                        "dataReductionAlgorithm": {
+                            "window": {
+                                "count": 30000
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "objects": {
+            "general": {
+                "properties": {
+                    "filter": {
+                        "type": {
+                            "filter": true
+                        }
+                    }
+                }
+            },
+            "map": {
+                "properties": {
+                    "basemap": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    },
+                    "basemapOpacity": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "draw": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    },
+                    "fitOnChange": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showReset": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "showZoom": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "customUrl": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "customCredit": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "customMaxZoom": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "colours": {
+                "properties": {
+                    "fill": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "by": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    },
+                    "low": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "high": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "points": {
+                "properties": {
+                    "minSize": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "maxSize": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "opacity": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "outline": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "group": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "groupRadius": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "groupUntil": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "groupColour": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "shapes": {
+                "properties": {
+                    "minWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "maxWidth": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "opacity": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "fillOpacity": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "shared": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "legend": {
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "title": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "interaction": {
+                "properties": {
+                    "rest": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    },
+                    "tooltips": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "lasso": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "dim": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "filtered": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    }
+                }
+            },
+            "layers": {
+                "displayName": "Extra layers",
+                "properties": {
+                    "shapes1": {
+                        "displayName": "Shapes",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "name1": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "colour1": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "width1": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "opacity1": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "fillOpacity1": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "reach1": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "shapes2": {
+                        "displayName": "Shapes",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "name2": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "colour2": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "width2": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "opacity2": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "fillOpacity2": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "reach2": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "shapes3": {
+                        "displayName": "Shapes",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "name3": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "colour3": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "width3": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "opacity3": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "fillOpacity3": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "reach3": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "more1": {
+                        "displayName": "More shapes",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "names1": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "nameZoom1": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "more2": {
+                        "displayName": "More shapes",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "names2": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "nameZoom2": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "more3": {
+                        "displayName": "More shapes",
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "names3": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "nameZoom3": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "fileLayer": {
+                "properties": {
+                    "meta": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c0": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c1": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c2": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c3": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c4": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c5": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c6": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c7": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c8": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c9": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c10": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c11": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c12": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c13": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c14": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c15": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c16": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c17": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c18": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c19": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c20": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c21": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c22": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c23": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c24": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c25": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c26": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c27": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c28": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c29": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c30": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c31": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c32": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c33": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c34": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c35": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c36": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c37": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c38": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c39": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c40": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c41": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c42": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c43": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c44": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c45": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c46": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c47": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c48": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c49": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c50": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c51": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c52": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c53": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c54": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c55": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c56": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c57": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c58": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c59": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c60": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c61": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c62": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c63": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c64": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c65": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c66": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c67": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c68": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c69": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c70": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c71": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c72": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c73": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c74": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c75": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c76": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c77": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c78": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c79": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c80": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c81": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c82": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c83": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c84": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c85": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c86": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c87": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c88": {
+                        "type": {
+                            "text": true
+                        }
+                    },
+                    "c89": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            },
+            "fileLook": {
+                "properties": {
+                    "unmatched": {
+                        "type": {
+                            "enumeration": []
+                        }
+                    },
+                    "colour": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "width": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "opacity": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "fillOpacity": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "labels": {
+                "displayName": "Labels",
+                "properties": {
+                    "show": {
+                        "type": {
+                            "bool": true
+                        }
+                    },
+                    "size": {
+                        "type": {
+                            "numeric": true
+                        }
+                    },
+                    "colour": {
+                        "type": {
+                            "fill": {
+                                "solid": {
+                                    "color": true
+                                }
+                            }
+                        }
+                    },
+                    "minZoom": {
+                        "type": {
+                            "numeric": true
+                        }
+                    }
+                }
+            },
+            "kept": {
+                "properties": {
+                    "categories": {
+                        "type": {
+                            "text": true
+                        }
+                    }
+                }
+            }
+        },
+        "tooltips": {
+            "supportedTypes": {
+                "default": true,
+                "canvas": true
+            },
+            "roles": [
+                "tooltips"
+            ],
+            "supportEnhancedTooltips": true
+        },
+        "sorting": {
+            "default": {}
+        },
+        "suppressDefaultTitle": true,
+        "supportsLandingPage": true,
+        "supportsEmptyDataView": true,
+        "supportsKeyboardFocus": true,
+        "supportsMultiVisualSelection": true
+    },
+    "visualEntryPoint": "",
+    "externalJS": [],
+    "assets": {
+        "icon": "assets/icon.png"
+    }
+}
